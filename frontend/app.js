@@ -563,6 +563,7 @@ function setupNavigation() {
             requestAnimationFrame(updateNavIndicator);
         }
         document.body.classList.toggle('view-financials', view === 'financials');
+        document.body.classList.toggle('view-inventory', view === 'inventory');
 
         // Reset scroll position to top of main content immediately on any page/view switch
         const mainContainer = document.querySelector('.main-content');

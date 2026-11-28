@@ -1603,136 +1603,151 @@ body:not(.light-mode) {
 
             <!-- Inventory Database View -->
             <div class="inventory-content" id="inventoryView" style="display: none;">
-                <header class="page-header">
-                    <h1>Global Inventory Database</h1>
-                    <p class="subtitle">Live tracking of all SKUs and supply chain metrics.</p>
+                <header class="page-header inv-page-header">
+                    <div class="inv-header-main">
+                        <h1>Global Inventory Database</h1>
+                        <p class="subtitle">Live tracking of all SKUs and supply chain metrics.</p>
+                    </div>
                 </header>
 
                 <!-- Live Stock Health KPI Grid -->
-                <div class="inventory-kpi-grid"
-                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                <div class="inventory-kpi-grid">
 
                     <!-- KPI 1: Overall Stock Health -->
-                    <div class="kpi-card glass-panel interactive" id="kpiStockHealthCard">
-                        <div class="kpi-icon success-icon"
-                            style="background: rgba(16, 185, 129, 0.15); color: var(--status-success);"><i
-                                class="fa-solid fa-heart-pulse"></i></div>
-                        <div class="kpi-details">
-                            <span class="kpi-label">
-                                <div class="info-tooltip" style="margin-left: 0; margin-right: 0.35rem;">
-                                    <i class="fa-solid fa-circle-info"></i>
-                                    <span class="tooltip-text">Percentage of active SKUs that are currently fully
-                                        stocked.</span>
-                                </div>
+                    <div class="kpi-card glass-panel interactive inv-kpi-card" id="kpiStockHealthCard">
+                        <div class="inv-kpi-top">
+                            <span class="kpi-label inv-kpi-label">
                                 Stock Health Index
+                                <div class="info-tooltip inv-tooltip">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span class="tooltip-text">Percentage of active SKUs that are currently fully stocked.</span>
+                                </div>
                             </span>
-                            <h3 class="kpi-value" id="inv-health-index">0%</h3>
-                            <span class="trend neutral" id="inv-health-sub">Awaiting catalog data</span>
+                            <span class="inv-kpi-glyph" aria-hidden="true">
+                                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="kpi-details inv-kpi-body">
+                            <h3 class="kpi-value inv-kpi-value" id="inv-health-index">0%</h3>
+                            <span class="trend neutral inv-kpi-sub" id="inv-health-sub">Awaiting catalog data</span>
                         </div>
                     </div>
 
                     <!-- KPI 2: Active Out-of-Stocks -->
-                    <div class="kpi-card glass-panel interactive" id="kpiOutOfStockCard">
-                        <div class="kpi-icon warning-icon"
-                            style="background: rgba(239, 68, 68, 0.15); color: var(--status-danger);"><i
-                                class="fa-solid fa-circle-exclamation"></i></div>
-                        <div class="kpi-details">
-                            <span class="kpi-label">
-                                <div class="info-tooltip" style="margin-left: 0; margin-right: 0.35rem;">
-                                    <i class="fa-solid fa-circle-info"></i>
-                                    <span class="tooltip-text">The number of unique products currently sitting at a zero
-                                        physical count.</span>
-                                </div>
+                    <div class="kpi-card glass-panel interactive inv-kpi-card inv-kpi-card-risk" id="kpiOutOfStockCard">
+                        <div class="inv-kpi-top">
+                            <span class="kpi-label inv-kpi-label">
                                 Active Out-of-Stocks
+                                <div class="info-tooltip inv-tooltip">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span class="tooltip-text">The number of unique products currently sitting at a zero physical count.</span>
+                                </div>
                             </span>
-                            <h3 class="kpi-value" id="inv-out-of-stock" style="color: var(--status-danger);">0</h3>
-                            <span class="trend neutral" id="inv-out-of-stock-sub">Procurement action required</span>
+                            <span class="inv-kpi-glyph inv-glyph-risk" aria-hidden="true">
+                                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                    <line x1="12" y1="9" x2="12" y2="13"/>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="kpi-details inv-kpi-body">
+                            <h3 class="kpi-value inv-kpi-value inv-value-danger" id="inv-out-of-stock">0</h3>
+                            <span class="trend negative inv-kpi-sub" id="inv-out-of-stock-sub">Procurement action required</span>
                         </div>
                     </div>
 
                     <!-- KPI 3: Dead Stock Capital (Wholesale) -->
-                    <div class="kpi-card glass-panel interactive" id="kpiDeadStockCard">
-                        <div class="kpi-icon info-icon"
-                            style="background: rgba(245, 158, 11, 0.15); color: var(--status-warning);"><i
-                                class="fa-solid fa-boxes-packing"></i></div>
-                        <div class="kpi-details">
-                            <span class="kpi-label">
-                                <div class="info-tooltip" style="margin-left: 0; margin-right: 0.35rem;">
-                                    <i class="fa-solid fa-circle-info"></i>
-                                    <span class="tooltip-text">Wholesale capital currently tied up in physical inventory
-                                        with zero forecasted demand over the next 7 days.</span>
-                                </div>
+                    <div class="kpi-card glass-panel interactive inv-kpi-card" id="kpiDeadStockCard">
+                        <div class="inv-kpi-top">
+                            <span class="kpi-label inv-kpi-label">
                                 Dead Stock Capital
+                                <div class="info-tooltip inv-tooltip">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span class="tooltip-text">Wholesale capital currently tied up in physical inventory with zero forecasted demand over the next 7 days.</span>
+                                </div>
                             </span>
-                            <h3 class="kpi-value" id="inv-dead-capital">৳0</h3>
-                            <span class="trend neutral" id="inv-dead-skus">0 inactive SKUs</span>
+                            <span class="inv-kpi-glyph" aria-hidden="true">
+                                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                    <path d="M2 17l10 5 10-5"/>
+                                    <path d="M2 12l10 5 10-5"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="kpi-details inv-kpi-body">
+                            <h3 class="kpi-value inv-kpi-value" id="inv-dead-capital">৳0</h3>
+                            <span class="trend neutral inv-kpi-sub" id="inv-dead-skus">0 inactive SKUs</span>
                         </div>
                     </div>
 
                     <!-- KPI 4: Reorder Urgency Index -->
-                    <div class="kpi-card glass-panel interactive" id="kpiReorderUrgencyCard">
-                        <div class="kpi-icon action-icon"
-                            style="background: rgba(139, 92, 246, 0.15); color: var(--accent-primary);"><i
-                                class="fa-solid fa-truck-ramp-box"></i></div>
-                        <div class="kpi-details">
-                            <span class="kpi-label">
-                                <div class="info-tooltip" style="margin-left: 0; margin-right: 0.35rem;">
-                                    <i class="fa-solid fa-circle-info"></i>
-                                    <span class="tooltip-text">SKUs currently under-stocked or at risk of depletion
-                                        based on forecasted demand and supplier lead times.</span>
-                                </div>
+                    <div class="kpi-card glass-panel interactive inv-kpi-card" id="kpiReorderUrgencyCard">
+                        <div class="inv-kpi-top">
+                            <span class="kpi-label inv-kpi-label">
                                 Reorder Urgency
+                                <div class="info-tooltip inv-tooltip">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span class="tooltip-text">SKUs currently under-stocked or at risk of depletion based on forecasted demand and supplier lead times.</span>
+                                </div>
                             </span>
-                            <h3 class="kpi-value" id="inv-reorder-urgency">0</h3>
-                            <span class="trend neutral" id="inv-reorder-sub">SKUs require attention</span>
+                            <span class="inv-kpi-glyph" aria-hidden="true">
+                                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="kpi-details inv-kpi-body">
+                            <h3 class="kpi-value inv-kpi-value" id="inv-reorder-urgency">0</h3>
+                            <span class="trend neutral inv-kpi-sub" id="inv-reorder-sub">SKUs require attention</span>
                         </div>
                     </div>
                 </div>
 
-                <section class="inventory-table-container glass-panel">
-                    <div class="table-header-actions"
-                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; gap: 1rem; flex-wrap: wrap;">
-                        <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
-                            <h3 style="margin: 0; display: flex; align-items: center; gap: 0.5rem;">All Products <span
-                                    class="badge" id="inventoryCountBadge"
-                                    style="background: rgba(255,255,255,0.1); display: inline-flex;">0</span></h3>
-                            <!-- Glassmorphic Live Table Search -->
-                            <div class="table-search-wrapper"
-                                style="position: relative; display: flex; align-items: center;">
-                                <i class="fa-solid fa-magnifying-glass"
-                                    style="position: absolute; left: 12px; color: var(--text-muted); font-size: 0.85rem;"></i>
-                                <input type="text" id="inventorySearchInput" placeholder="Search SKU or product..."
-                                    style="padding: 0 1rem 0 2.25rem; height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.04); color: #fff; font-size: 0.85rem; width: 240px; outline: none; transition: all 0.3s ease; box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);">
-                            </div>
+                <section class="inventory-table-container glass-panel inv-section-card inv-catalog-card">
+                    <div class="section-header inv-section-header table-header-actions">
+                        <div class="inv-section-title-group">
+                            <h2>All Products</h2>
+                            <span class="badge inv-meta-tag" id="inventoryCountBadge">0</span>
                         </div>
-                        <div class="table-filters"
-                            style="display: flex; gap: 0.5rem; position: relative; align-items: center; flex-wrap: wrap;">
-                            <div class="capsule-filters" style="display: flex; gap: 0.35rem; margin-right: 0.5rem;">
-                                <button class="capsule-filter-btn active" data-filter="all"><i
-                                        class="fa-solid fa-border-all"></i> All</button>
-                                <button class="capsule-filter-btn" data-filter="low-stock"><i
-                                        class="fa-solid fa-triangle-exclamation"></i> Low Stock</button>
-                                <button class="capsule-filter-btn" data-filter="out-of-stock"><i
-                                        class="fa-solid fa-circle-xmark"></i> Out of Stock</button>
-                                <button class="capsule-filter-btn" data-filter="high-value"><i
-                                        class="fa-solid fa-dollar-sign"></i> High Capital</button>
-                            </div>
-                            <button class="secondary-btn" id="inventorySyncBtn"
-                                style="height: 36px; padding: 0 1rem; font-size: 0.85rem; border: 1px solid rgba(139, 92, 246, 0.35); color: #a78bfa; background: rgba(139, 92, 246, 0.06); display: none; align-items: center; gap: 0.5rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.05);"
-                                onmouseover="this.style.background='rgba(139, 92, 246, 0.12)'; this.style.borderColor='rgba(139, 92, 246, 0.55)';"
-                                onmouseout="this.style.background='rgba(139, 92, 246, 0.06)'; this.style.borderColor='rgba(139, 92, 246, 0.35)';"><i
-                                    class="fa-solid fa-rotate"></i> Update Data</button>
-                            <button class="primary-btn" id="createConsolidatedPoBtn"
-                                style="height: 36px; padding: 0 1rem; font-size: 0.85rem; display: none; background: linear-gradient(135deg, var(--accent-primary), #6d28d9); box-shadow: 0 0 10px rgba(139, 92, 246, 0.3); align-items: center; gap: 0.5rem;"><i
-                                    class="fa-solid fa-file-invoice"></i> Create PO (<span
-                                    id="consolidatedPoCount">0</span>)</button>
-                            <button class="primary-btn" id="inventoryAddBtn"
-                                style="height: 36px; padding: 0 1rem; font-size: 0.85rem;"><i
-                                    class="fa-solid fa-plus"></i> Add Item</button>
-                            <button class="icon-btn glass-panel" id="inventoryFilterBtn" title="Filter Inventory"
-                                style="width: 36px; height: 36px;"><i class="fa-solid fa-filter"></i></button>
-                            <button class="icon-btn glass-panel" id="inventoryDownloadBtn" title="Export to CSV"
-                                style="width: 36px; height: 36px;"><i class="fa-solid fa-download"></i></button>
+                        <!-- Pill Live Table Search -->
+                        <div class="inv-pill-search-bar table-search-wrapper">
+                            <i class="fa-solid fa-magnifying-glass inv-search-leading-icon"></i>
+                            <input type="text" id="inventorySearchInput" class="inv-search-input" placeholder="Search SKU or product...">
+                        </div>
+                    </div>
+
+                    <div class="inv-toolbar-row">
+                        <div class="capsule-filters inv-capsule-filters">
+                            <button class="capsule-filter-btn active" data-filter="all"><i
+                                    class="fa-solid fa-border-all"></i> All</button>
+                            <button class="capsule-filter-btn" data-filter="low-stock"><i
+                                    class="fa-solid fa-triangle-exclamation"></i> Low Stock</button>
+                            <button class="capsule-filter-btn" data-filter="out-of-stock"><i
+                                    class="fa-solid fa-circle-xmark"></i> Out of Stock</button>
+                            <button class="capsule-filter-btn" data-filter="high-value"><i
+                                    class="fa-solid fa-dollar-sign"></i> High Capital</button>
+                        </div>
+                        <div class="table-filters inv-action-cluster">
+                            <button class="secondary-btn inv-action-btn" id="inventorySyncBtn" style="display: none;">
+                                <i class="fa-solid fa-rotate"></i> Update Data
+                            </button>
+                            <button class="primary-btn inv-primary-btn" id="createConsolidatedPoBtn" style="display: none;">
+                                <i class="fa-solid fa-file-invoice"></i> Create PO (<span id="consolidatedPoCount">0</span>)
+                            </button>
+                            <button class="primary-btn inv-primary-btn" id="inventoryAddBtn">
+                                <i class="fa-solid fa-plus"></i> Add Item
+                            </button>
+                            <button class="icon-btn glass-panel inv-icon-btn" id="inventoryFilterBtn" title="Filter Inventory">
+                                <i class="fa-solid fa-filter"></i>
+                            </button>
+                            <button class="icon-btn glass-panel inv-icon-btn" id="inventoryDownloadBtn" title="Export to CSV">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
 
                             <!-- Filter Dropdown (Hidden by default) -->
                             <div class="filter-dropdown glass-panel" id="inventoryFilterDropdown"
@@ -1764,8 +1779,9 @@ body:not(.light-mode) {
                             </div>
                         </div>
                     </div>
-                    <div class="table-wrapper">
-                        <table class="inventory-table">
+
+                    <div class="table-wrapper inv-table-wrapper">
+                        <table class="inventory-table inv-data-table">
                             <thead>
                                 <tr>
                                     <th style="width: 40px; text-align: center; white-space: nowrap;"><input
@@ -1800,24 +1816,21 @@ body:not(.light-mode) {
                 </section>
 
                 <!-- Purchase Order Ledger (Persistent DB-Backed Ledger) -->
-                <section class="inventory-table-container glass-panel" style="margin-top: 2rem;" id="poLedgerSection">
-                    <div class="table-header-actions"
-                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                        <h3 style="cursor: pointer; display: flex; align-items: center; gap: 0.5rem;"
-                            onclick="const content = document.getElementById('poLedgerBodyContainer'); const chevron = document.getElementById('poLedgerChevron'); if (content.style.display === 'none') { content.style.display = 'block'; chevron.className = 'fa-solid fa-chevron-up'; } else { content.style.display = 'none'; chevron.className = 'fa-solid fa-chevron-down'; }">
-                            <i class="fa-solid fa-file-contract" style="color: var(--accent-primary);"></i> Persistent
-                            Purchase Order Ledger
-                            <i class="fa-solid fa-chevron-up" id="poLedgerChevron"
-                                style="font-size: 0.8rem; color: var(--text-muted); margin-left: 0.5rem;"></i>
-                        </h3>
-                        <span class="badge" id="poCountBadge"
-                            style="background: rgba(139, 92, 246, 0.15); color: var(--accent-primary); border-color: rgba(139, 92, 246, 0.3);">0
-                            Orders</span>
+                <section class="inventory-table-container glass-panel inv-section-card inv-ledger-card" id="poLedgerSection">
+                    <div class="section-header inv-section-header inv-header-compact table-header-actions">
+                        <div class="inv-section-title-group">
+                            <h2 class="inv-ledger-toggle"
+                                onclick="const content = document.getElementById('poLedgerBodyContainer'); const chevron = document.getElementById('poLedgerChevron'); if (content.style.display === 'none') { content.style.display = 'block'; chevron.className = 'fa-solid fa-chevron-up'; } else { content.style.display = 'none'; chevron.className = 'fa-solid fa-chevron-down'; }">
+                                Persistent Purchase Order Ledger
+                                <i class="fa-solid fa-chevron-up inv-ledger-chevron" id="poLedgerChevron"></i>
+                            </h2>
+                        </div>
+                        <span class="badge inv-meta-tag inv-ledger-badge" id="poCountBadge">0 Orders</span>
                     </div>
 
                     <div id="poLedgerBodyContainer" style="display: block;">
-                        <div class="table-wrapper">
-                            <table class="inventory-table">
+                        <div class="table-wrapper inv-table-wrapper">
+                            <table class="inventory-table inv-data-table">
                                 <thead>
                                     <tr>
                                         <th>Order ID</th>
@@ -1831,10 +1844,8 @@ body:not(.light-mode) {
                                 </thead>
                                 <tbody id="poLedgerTableBody">
                                     <tr>
-                                        <td colspan="7"
-                                            style="text-align:center; color: var(--text-muted); padding: 2rem;">
-                                            <i class="fa-solid fa-folder-open"
-                                                style="font-size: 1.5rem; display: block; margin-bottom: 0.5rem; color: var(--accent-primary);"></i>
+                                        <td colspan="7" class="inv-table-empty">
+                                            <i class="fa-solid fa-folder-open inv-empty-icon"></i>
                                             No purchase orders logged in database yet.
                                         </td>
                                     </tr>

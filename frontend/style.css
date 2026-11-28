@@ -2429,8 +2429,7 @@ body.light-mode #profitDriversCard .profit-sku {
     width: 100%;
 }
 
-/* ============================================
-   CHART HEADER CONTROLS (Legend + Filter)
+/* =====================================   CHART HEADER CONTROLS (Legend + Filter)
    ============================================ */
 .chart-header-controls {
     display: flex;
@@ -3747,8 +3746,7 @@ body.light-mode .filter-toggle-switch input:checked+.filter-toggle-track::after 
     padding: 0.75rem 1.5rem;
 }
 
-/* ============================================================
-   AI STRATEGIC ASSISTANT â€” COCKPIT & DUAL PANE UPGRADES
+/* =====================================================   AI STRATEGIC ASSISTANT â€” COCKPIT & DUAL PANE UPGRADES
    ============================================================ */
 
 .insights-layout-grid {
@@ -4207,8 +4205,7 @@ body.light-mode .card-stock strong {
     }
 }
 
-/* ============================================================
-   SETTINGS PAGE â€” MODERN PROFESSIONAL REDESIGN
+/* =====================================================   SETTINGS PAGE â€” MODERN PROFESSIONAL REDESIGN
    ============================================================ */
 
 /* Settings content wrapper override (already set in base, extend here) */
@@ -5080,8 +5077,7 @@ input:checked+.slider:before {
 }
 
 
-/* ============================================================
-   APP FOOTER
+/* =====================================================   APP FOOTER
    ============================================================ */
 
 .app-footer {
@@ -5858,8 +5854,7 @@ body.light-mode .promo-card .promo-card-footer {
     border-top-color: rgba(0, 0, 0, 0.06) !important;
 }
 
-/* ============================================================
-   PRIVACY POLICY & TERMS OF SERVICE (HIGH-END CORPORATE STANDARDS)
+/* =====================================================   PRIVACY POLICY & TERMS OF SERVICE (HIGH-END CORPORATE STANDARDS)
    ============================================================ */
 
 .privacy-content,
@@ -6114,8 +6109,7 @@ body.light-mode .promo-card .promo-card-footer {
     }
 }
 
-/* ============================================================
-   FEATURES VIEW (PREMIUM ENTERPRISE SHOWCASE)
+/* =====================================================   FEATURES VIEW (PREMIUM ENTERPRISE SHOWCASE)
    ============================================================ */
 
 .features-content {
@@ -6304,8 +6298,7 @@ body.light-mode .promo-card .promo-card-footer {
     box-shadow: 0 8px 24px rgba(139, 92, 246, 0.2);
 }
 
-/* ============================================
-   CHART SCROLL ARCHITECTURE
+/* =====================================   CHART SCROLL ARCHITECTURE
    ============================================ */
 .chart-container-relative {
     position: relative;
@@ -6518,8 +6511,7 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
     }
 }
 
-/* =====================================================
-   HOW IT WORKS PAGE
+/* ==============================================   HOW IT WORKS PAGE
    ===================================================== */
 
 .hiw-content {
@@ -7100,8 +7092,7 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
     }
 }
 
-/* =====================================================
-   PRICING PAGE
+/* ==============================================   PRICING PAGE
    ===================================================== */
 
 .pricing-content {
@@ -7280,8 +7271,7 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
 
 }
 
-/* =====================================================
-   MOBILE & TABLET RESPONSIVENESS OVERRIDES
+/* ==============================================   MOBILE & TABLET RESPONSIVENESS OVERRIDES
    ===================================================== */
 
 @media (max-width: 992px) {
@@ -7849,8 +7839,7 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
     }
 }
 
-/* ==========================================
-   About Us Page Styles
+/* ===================================   About Us Page Styles
    ========================================== */
 .about-content {
     display: flex;
@@ -8073,8 +8062,7 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
     }
 }
 
-/* ==========================================
-   Contact Us Page Styles
+/* ===================================   Contact Us Page Styles
    ========================================== */
 .contact-content {
     display: flex;
@@ -8576,8 +8564,7 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
 }
 
 
-/* =====================================================
-   Holiday Calendar Modal Styles
+/* ==============================================   Holiday Calendar Modal Styles
    ===================================================== */
 
 /* Stat chips row */
@@ -8730,8 +8717,7 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
     }
 }
 
-/* ==========================================
-   Dashboard Search Autocomplete Suggestions
+/* ===================================   Dashboard Search Autocomplete Suggestions
    ========================================== */
 .search-suggestions-dropdown {
     position: absolute;
@@ -8901,8 +8887,7 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
 }
 
 
-/* ============================================================
-   A+ GRADE ENTERPRISE AUTHENTICATION SYSTEM (STRIPE / LINEAR STYLE)
+/* =====================================================   A+ GRADE ENTERPRISE AUTHENTICATION SYSTEM (STRIPE / LINEAR STYLE)
    ============================================================ */
 
 .auth-screen-wrapper {
@@ -9462,15 +9447,12 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
     }
 }
 
-/* ==========================================
-   AI Help Chatbot Premium Glassmorphic Styles
+/* ===================================   AI Help Chatbot Premium Glassmorphic Styles
    ========================================== */
-/* ============================================================
-   Floating AI Chat Widget â€” Professional Redesign
+/* =====================================================   Floating AI Chat Widget â€” Professional Redesign
    ============================================================ */
 
-/* ============================================================
-   Floating AI Chat Widget â€” Professional Redesign
+/* =====================================================   Floating AI Chat Widget â€” Professional Redesign
    ============================================================ */
 
 .ai-help-container {
@@ -10049,8 +10031,7 @@ body.light-mode .ai-help-input:focus {
     box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.1);
 }
 
-/* ====================================================
-   Product Telemetry Side-Drawer Glassmorphic Panel Styles
+/* =============================================   Product Telemetry Side-Drawer Glassmorphic Panel Styles
    ==================================================== */
 .product-telemetry-drawer {
     position: fixed;
@@ -10301,8 +10282,7 @@ body.light-mode #roiBufferSlider::-moz-range-thumb {
     border: 2px solid #ffffff;
 }
 
-/* ==========================================
-   Inventory KPI Grid & Glowing Highlights
+/* ===================================   Inventory KPI Grid & Glowing Highlights
    ========================================== */
 
 .inventory-kpi-grid {
@@ -11122,8 +11102,7 @@ body.light-mode .theme-toggle-btn:hover {
     box-shadow: 0 0 12px rgba(124, 58, 237, 0.15) !important;
 }
 
-/* ============================================================
-   CHATGPT CHATTING PAGE INSPIRED STYLE OVERRIDES
+/* =====================================================   CHATGPT CHATTING PAGE INSPIRED STYLE OVERRIDES
    ============================================================ */
 
 /* Make AI Insights view full screen */
@@ -12624,8 +12603,7 @@ body.light-mode .chat-modal-item-title {
     pointer-events: all;
 }
 
-/* ============================================================
-   Custom Confirm Modal  (replaces native browser confirm())
+/* =====================================================   Custom Confirm Modal  (replaces native browser confirm())
    ============================================================ */
 .custom-confirm-overlay {
     display: none;
@@ -12765,8 +12743,7 @@ body.light-mode .custom-confirm-cancel:hover {
     border: none;
 }
 
-/* ============================================================
-   Custom Confirm Modal  (replaces native browser confirm())
+/* =====================================================   Custom Confirm Modal  (replaces native browser confirm())
    ============================================================ */
 .custom-confirm-overlay {
     display: none;
@@ -12937,8 +12914,7 @@ body.light-mode .custom-confirm-cancel:hover {
     filter: brightness(1.1);
 }
 
-/* ============================================================
-   No CSV State Styling (Premium Glassmorphic Welcome Card)
+/* =====================================================   No CSV State Styling (Premium Glassmorphic Welcome Card)
    High-specificity rules scoped to #insightsView .chat-messages
    to override all existing parent rules.
    ============================================================ */
@@ -13105,8 +13081,7 @@ body.light-mode #insightsView .chat-messages .no-csv-card h3 {
     }
 }
 
-/* ============================================================
-   VIBRANT COLORED KPI CARDS (Dashboard Overview)
+/* =====================================================   VIBRANT COLORED KPI CARDS (Dashboard Overview)
    ============================================================ */
 
 /* Generic card border enhancement */
@@ -13888,8 +13863,7 @@ body.light-mode #toggle-all-drivers:hover {
 }
 
 
-/* ====================================================
-   Dynamic Safety Stock & Adaptive ROP Engine UI Elements
+/* =============================================   Dynamic Safety Stock & Adaptive ROP Engine UI Elements
    ==================================================== */
 .rop-indicator-badge {
     transition: all 0.2s ease;
@@ -13926,8 +13900,7 @@ body.light-mode #toggle-all-drivers:hover {
     font-weight: 600;
 }
 
-/* ==========================================================================
-   FINANCIALS PAGE ONLY — Apple Liquid XDR & Pearl Design System
+/* ===================================================================   FINANCIALS PAGE ONLY — Apple Liquid XDR & Pearl Design System
    Strictly Scoped to #financialsView | Zero AI Slop | Light & Dark Optimized
    ========================================================================== */
 
@@ -14891,8 +14864,7 @@ body.light-mode #financialsView .fin-roi-summary-tray {
     }
 }
 
-/* ==========================================================================
-   TOP NAVBAR & UTILITY BAR — Nothing OS Inspired Light Hardware UI
+/* ===================================================================   TOP NAVBAR & UTILITY BAR — Nothing OS Inspired Light Hardware UI
    Brushed silver bezel, crisp white bar, jet-black active pill, signal orange
    ========================================================================== */
 
@@ -15391,8 +15363,7 @@ body.light-mode #topNavbar .logo-icon img {
     }
 }
 
-/* ==========================================================================
-   UTILITY BAR (.main-content > .top-bar) — Matching Nothing OS Light Pills
+/* ===================================================================   UTILITY BAR (.main-content > .top-bar) — Matching Nothing OS Light Pills
    ========================================================================== */
 
 .main-content {
@@ -15627,8 +15598,7 @@ body.light-mode #topNavbar .logo-icon img {
     }
 }
 
-/* ==========================================================================
-   GLOBAL PURE WHITE PAGE CANVAS & UNIFIED COMPONENT BORDERS (Nothing OS)
+/* ===================================================================   GLOBAL PURE WHITE PAGE CANVAS & UNIFIED COMPONENT BORDERS (Nothing OS)
    ========================================================================== */
 
 body.light-mode {
@@ -15765,4 +15735,1147 @@ body.light-mode .app-footer {
 
 body.light-mode .app-footer .footer-inner {
     border-bottom: 1px solid #cbd5e1 !important;
+}
+
+/* ===================================================================   INVENTORY PAGE ONLY — Apple Liquid XDR & Pearl Design System
+   Mirrors #financialsView tokens, card tints, typography & table anatomy
+   Strictly Scoped to #inventoryView | Light & Dark Optimized
+   ========================================================================== */
+
+body.view-inventory::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000000 40%, transparent 100%);
+}
+
+body.view-inventory::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+}
+
+body.light-mode.view-inventory::before {
+    background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+}
+
+body.light-mode.view-inventory::after {
+    opacity: 0.024;
+}
+
+#inventoryView {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 0 0 2.5rem 0;
+    background: transparent;
+    --inv-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --inv-surface: rgba(24, 25, 32, 0.88);
+    --inv-surface-hover: rgba(32, 34, 44, 0.94);
+    --inv-tray: rgba(255, 255, 255, 0.055);
+    --inv-card: rgba(255, 255, 255, 0.075);
+    --inv-border: rgba(255, 255, 255, 0.14);
+    --inv-border-hover: rgba(255, 255, 255, 0.24);
+    --inv-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+    --inv-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.72);
+    --inv-shadow-hover: 0 20px 44px -14px rgba(0, 0, 0, 0.85);
+    --inv-blur: blur(28px) saturate(165%);
+    --inv-text-1: #ffffff;
+    --inv-text-2: #cbd5e1;
+    --inv-text-3: #94a3b8;
+    --inv-accent: #38bdf8;
+    --inv-positive: #34d399;
+    --inv-danger: #fb7185;
+    --inv-warning: #fbbf24;
+    --inv-divider: rgba(255, 255, 255, 0.12);
+    --inv-track: rgba(255, 255, 255, 0.14);
+    --inv-field: rgba(255, 255, 255, 0.07);
+}
+
+body.light-mode #inventoryView {
+    background: transparent;
+    --inv-surface: #ffffff;
+    --inv-surface-hover: #ffffff;
+    --inv-tray: #ffffff;
+    --inv-card: #ffffff;
+    --inv-border: #27272a;
+    --inv-border-hover: #111111;
+    --inv-specular: none;
+    --inv-shadow: none;
+    --inv-shadow-hover: none;
+    --inv-text-1: #000000;
+    --inv-text-2: #18181b;
+    --inv-text-3: #3f3f46;
+    --inv-accent: #ff5500;
+    --inv-positive: #15803d;
+    --inv-danger: #dc2626;
+    --inv-warning: #b45309;
+    --inv-divider: #52525b;
+    --inv-track: #e4e4e7;
+    --inv-field: #ffffff;
+}
+
+/* Editorial Header (Matches .fin-page-header) */
+#inventoryView .inv-page-header {
+    margin-bottom: 0.25rem;
+    padding: 0.15rem 0.1rem;
+}
+
+#inventoryView .inv-page-header h1 {
+    font-size: clamp(1.7rem, 2.3vw, 2.15rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    margin: 0 0 0.35rem 0;
+    color: var(--inv-text-1);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+#inventoryView .inv-page-header .subtitle {
+    font-size: 0.94rem;
+    color: var(--inv-text-2);
+    font-weight: 400;
+    margin: 0;
+}
+
+/* Unified Surfaces (Matches #financialsView .glass-panel / .kpi-card) */
+#inventoryView .glass-panel,
+body.light-mode #inventoryView .glass-panel,
+#inventoryView .kpi-card,
+body.light-mode #inventoryView .kpi-card {
+    background: var(--inv-surface) !important;
+    backdrop-filter: var(--inv-blur) !important;
+    -webkit-backdrop-filter: var(--inv-blur) !important;
+    border: 1px solid var(--inv-border) !important;
+    border-radius: 20px !important;
+    box-shadow: var(--inv-shadow), var(--inv-specular) !important;
+    transition: transform 0.3s var(--inv-ease), box-shadow 0.3s var(--inv-ease), border-color 0.3s var(--inv-ease), background 0.3s var(--inv-ease) !important;
+}
+
+/* KPI Row (Matches .financials-kpi-grid & .fin-kpi-card) */
+#inventoryView .inventory-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin-bottom: 0;
+}
+
+#inventoryView .inv-kpi-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0 !important;
+    padding: 1.35rem 1.45rem !important;
+    border-radius: 16px !important;
+}
+
+body.light-mode #inventoryView .inv-kpi-card {
+    background: #f4f4f6 !important;
+    border: 1.5px solid #a1a1aa !important;
+}
+
+body.light-mode #inventoryView #kpiStockHealthCard.inv-kpi-card {
+    background: #f0fdf4 !important;
+    border-color: #86efac !important;
+}
+
+body.light-mode #inventoryView #kpiOutOfStockCard.inv-kpi-card {
+    background: #fff7ed !important;
+    border-color: #fdba74 !important;
+}
+
+body.light-mode #inventoryView #kpiDeadStockCard.inv-kpi-card {
+    background: #eef2ff !important;
+    border-color: #a5b4fc !important;
+}
+
+body.light-mode #inventoryView #kpiReorderUrgencyCard.inv-kpi-card {
+    background: #eff6ff !important;
+    border-color: #93c5fd !important;
+}
+
+#inventoryView .inv-kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--inv-border-hover) !important;
+}
+
+body.light-mode #inventoryView .inv-kpi-card:hover {
+    border-color: #71717a !important;
+}
+
+#inventoryView .inv-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.45rem;
+}
+
+#inventoryView .inv-kpi-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.03rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--inv-text-1);
+}
+
+#inventoryView .inv-kpi-card .info-tooltip.inv-tooltip {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+#inventoryView .inv-tooltip i {
+    color: var(--inv-text-3) !important;
+    font-size: 0.9rem;
+}
+
+#inventoryView .inv-tooltip:hover i {
+    color: var(--inv-accent) !important;
+}
+
+#inventoryView .inv-kpi-glyph {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--inv-text-1);
+    background: var(--inv-card);
+    border: 1.5px solid var(--inv-border);
+    flex-shrink: 0;
+}
+
+#inventoryView .inv-kpi-glyph svg {
+    width: 21px;
+    height: 21px;
+}
+
+body.light-mode #inventoryView .inv-kpi-glyph {
+    color: #111111;
+    background: #ffffff;
+    border-color: #52525b;
+}
+
+#inventoryView .inv-glyph-risk,
+body.light-mode #inventoryView .inv-glyph-risk {
+    color: #ffffff;
+    background: #ff5500;
+    border-color: #ff5500;
+}
+
+body.light-mode #inventoryView #kpiStockHealthCard .inv-kpi-glyph {
+    background: #dcfce7;
+    border-color: #4ade80;
+    color: #166534;
+}
+
+body.light-mode #inventoryView #kpiDeadStockCard .inv-kpi-glyph {
+    background: #e0e7ff;
+    border-color: #818cf8;
+    color: #3730a3;
+}
+
+body.light-mode #inventoryView #kpiReorderUrgencyCard .inv-kpi-glyph {
+    background: #dbeafe;
+    border-color: #60a5fa;
+    color: #1e40af;
+}
+
+#inventoryView .inv-kpi-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding-top: 0.25rem;
+}
+
+#inventoryView .inv-kpi-value {
+    font-size: clamp(1.75rem, 2.25vw, 2.1rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.035em !important;
+    font-variant-numeric: tabular-nums;
+    color: var(--inv-text-1) !important;
+    line-height: 1.08;
+    margin: 0;
+}
+
+#inventoryView .inv-value-danger {
+    color: var(--inv-danger) !important;
+}
+
+#inventoryView .inv-kpi-sub {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--inv-text-3);
+    line-height: 1.3;
+}
+
+#inventoryView .inv-kpi-card-risk .inv-kpi-sub {
+    color: var(--inv-danger);
+    opacity: 1;
+}
+
+/* Section Cards (Matches .fin-section-card, .fin-matrix-card, .fin-roi-card) */
+#inventoryView .inv-section-card {
+    padding: 1.65rem !important;
+    margin-bottom: 0 !important;
+}
+
+body.light-mode #inventoryView .inv-catalog-card.glass-panel {
+    background: #f0f9ff !important;
+    border: 1.5px solid #bae6fd !important;
+}
+
+body.light-mode #inventoryView .inv-ledger-card.glass-panel {
+    background: #faf5ff !important;
+    border: 1.5px solid #d8b4fe !important;
+}
+
+#inventoryView .inv-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 1.1rem;
+}
+
+#inventoryView .inv-header-compact {
+    margin-bottom: 1.15rem;
+}
+
+#inventoryView .inv-section-title-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+#inventoryView .inv-section-title-group h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--inv-text-1);
+    margin: 0;
+}
+
+#inventoryView .inv-meta-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.78rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--inv-text-2);
+    background: var(--inv-card);
+    border: 1px solid var(--inv-border);
+}
+
+body.light-mode #inventoryView .inv-catalog-card .inv-meta-tag {
+    background: #e0f2fe !important;
+    color: #0369a1 !important;
+    border: 1px solid #7dd3fc !important;
+}
+
+body.light-mode #inventoryView .inv-ledger-card .inv-meta-tag {
+    background: #ffffff !important;
+    color: #6b21a8 !important;
+    border: 1px solid #d8b4fe !important;
+}
+
+/* Pill Search Bar (Matches .fin-pill-search-bar) */
+#inventoryView .inv-pill-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.25rem 0.85rem;
+    border-radius: 14px;
+    background: var(--inv-field);
+    border: 1px solid var(--inv-divider);
+    min-width: 280px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+#inventoryView .inv-pill-search-bar:focus-within {
+    border-color: var(--inv-accent);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+}
+
+body.light-mode #inventoryView .inv-pill-search-bar {
+    background: #ffffff !important;
+    border: 1.5px solid #bae6fd !important;
+}
+
+body.light-mode #inventoryView .inv-pill-search-bar:focus-within {
+    border-color: #0284c7 !important;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12) !important;
+}
+
+#inventoryView .inv-search-leading-icon {
+    color: var(--inv-text-3);
+    font-size: 0.88rem;
+    flex-shrink: 0;
+}
+
+body.light-mode #inventoryView .inv-search-leading-icon {
+    color: #0369a1;
+}
+
+#inventoryView #inventorySearchInput.inv-search-input {
+    flex: 1;
+    width: 100% !important;
+    height: 32px;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0.25rem 0.2rem !important;
+    font-size: 0.9rem !important;
+    color: var(--inv-text-1) !important;
+    outline: none !important;
+    margin: 0 !important;
+}
+
+#inventoryView #inventorySearchInput.inv-search-input::placeholder {
+    color: var(--inv-text-3);
+}
+
+/* Toolbar & Capsule Filters */
+#inventoryView .inv-toolbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.15rem;
+}
+
+#inventoryView .inv-capsule-filters {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+#inventoryView .capsule-filter-btn {
+    background: var(--inv-card);
+    border: 1.5px solid var(--inv-border);
+    color: var(--inv-text-2);
+    padding: 0 0.9rem;
+    height: 34px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s var(--inv-ease);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+}
+
+#inventoryView .capsule-filter-btn i {
+    opacity: 1;
+}
+
+/* Dark Mode Semantic Pill Colors */
+#inventoryView .capsule-filter-btn[data-filter="all"] {
+    background: rgba(99, 102, 241, 0.14);
+    border-color: rgba(129, 140, 248, 0.45);
+    color: #c7d2fe;
+}
+#inventoryView .capsule-filter-btn[data-filter="all"]:hover,
+#inventoryView .capsule-filter-btn[data-filter="all"].active {
+    background: #4f46e5;
+    border-color: #6366f1;
+    color: #ffffff;
+}
+
+#inventoryView .capsule-filter-btn[data-filter="low-stock"] {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(251, 191, 36, 0.45);
+    color: #fde68a;
+}
+#inventoryView .capsule-filter-btn[data-filter="low-stock"]:hover,
+#inventoryView .capsule-filter-btn[data-filter="low-stock"].active {
+    background: #ea580c;
+    border-color: #fb923c;
+    color: #ffffff;
+}
+
+#inventoryView .capsule-filter-btn[data-filter="out-of-stock"] {
+    background: rgba(244, 63, 94, 0.14);
+    border-color: rgba(251, 113, 133, 0.45);
+    color: #fecdd3;
+}
+#inventoryView .capsule-filter-btn[data-filter="out-of-stock"]:hover,
+#inventoryView .capsule-filter-btn[data-filter="out-of-stock"].active {
+    background: #dc2626;
+    border-color: #f87171;
+    color: #ffffff;
+}
+
+#inventoryView .capsule-filter-btn[data-filter="high-value"] {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #a7f3d0;
+}
+#inventoryView .capsule-filter-btn[data-filter="high-value"]:hover,
+#inventoryView .capsule-filter-btn[data-filter="high-value"].active {
+    background: #16a34a;
+    border-color: #4ade80;
+    color: #ffffff;
+}
+
+/* Light Mode Semantic Pill Colors (Matches Financials Pastel Palette) */
+body.light-mode #inventoryView .capsule-filter-btn[data-filter="all"] {
+    background: #eef2ff !important;
+    border: 1.5px solid #a5b4fc !important;
+    color: #3730a3 !important;
+}
+body.light-mode #inventoryView .capsule-filter-btn[data-filter="all"]:hover {
+    background: #e0e7ff !important;
+    border-color: #818cf8 !important;
+    color: #312e81 !important;
+}
+body.light-mode #inventoryView .capsule-filter-btn[data-filter="all"].active {
+    background: #4f46e5 !important;
+    border-color: #4338ca !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #inventoryView .capsule-filter-btn[data-filter="low-stock"] {
+    background: #fff7ed !important;
+    border: 1.5px solid #fdba74 !important;
+    color: #c2410c !important;
+}
+body.light-mode #inventoryView .capsule-filter-btn[data-filter="low-stock"]:hover {
+    background: #ffedd5 !important;
+    border-color: #fb923c !important;
+    color: #9a3412 !important;
+}
+body.light-mode #inventoryView .capsule-filter-btn[data-filter="low-stock"].active {
+    background: #ff5500 !important;
+    border-color: #ea580c !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #inventoryView .capsule-filter-btn[data-filter="out-of-stock"] {
+    background: #fef2f2 !important;
+    border: 1.5px solid #fca5a5 !important;
+    color: #b91c1c !important;
+}
+body.light-mode #inventoryView .capsule-filter-btn[data-filter="out-of-stock"]:hover {
+    background: #fee2e2 !important;
+    border-color: #f87171 !important;
+    color: #991b1b !important;
+}
+body.light-mode #inventoryView .capsule-filter-btn[data-filter="out-of-stock"].active {
+    background: #dc2626 !important;
+    border-color: #b91c1c !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #inventoryView .capsule-filter-btn[data-filter="high-value"] {
+    background: #f0fdf4 !important;
+    border: 1.5px solid #86efac !important;
+    color: #15803d !important;
+}
+body.light-mode #inventoryView .capsule-filter-btn[data-filter="high-value"]:hover {
+    background: #dcfce7 !important;
+    border-color: #4ade80 !important;
+    color: #166534 !important;
+}
+body.light-mode #inventoryView .capsule-filter-btn[data-filter="high-value"].active {
+    background: #16a34a !important;
+    border-color: #15803d !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+#inventoryView .inv-action-cluster {
+    display: flex;
+    gap: 0.5rem;
+    position: relative;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#inventoryView .inv-primary-btn {
+    height: 36px;
+    padding: 0 1.05rem !important;
+    border-radius: 10px !important;
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    border: none !important;
+    background: var(--inv-accent) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    transition: opacity 0.2s ease, transform 0.2s var(--inv-ease) !important;
+}
+
+#inventoryView .inv-primary-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+}
+
+#inventoryView .inv-action-btn {
+    height: 36px;
+    padding: 0 0.95rem !important;
+    border-radius: 10px !important;
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    background: var(--inv-card) !important;
+    border: 1.5px solid var(--inv-border) !important;
+    color: var(--inv-text-1) !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+#inventoryView .inv-icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.light-mode #inventoryView .inv-icon-btn {
+    background: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
+    color: #18181b !important;
+}
+
+body.light-mode #inventoryView .inv-icon-btn:hover {
+    border-color: #111111 !important;
+    color: #000000 !important;
+}
+
+body.light-mode #inventoryView .filter-dropdown {
+    background: #ffffff !important;
+    border: 1.5px solid #a1a1aa !important;
+    border-radius: 14px !important;
+    box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.16) !important;
+}
+
+/* Tables (Matches .fin-table-wrapper & .fin-matrix-table) */
+#inventoryView .inv-table-wrapper {
+    overflow-x: auto;
+    border-radius: 14px;
+    background: var(--inv-tray);
+    border: 1px solid var(--inv-divider);
+}
+
+body.light-mode #inventoryView .inv-table-wrapper {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+}
+
+#inventoryView .inv-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+#inventoryView .inv-data-table thead th {
+    padding: 0.8rem 1rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--inv-text-2);
+    background: var(--inv-card);
+    border-bottom: 1px solid var(--inv-divider);
+}
+
+body.light-mode #inventoryView .inv-data-table thead th {
+    color: #111111 !important;
+    background: #e0f2fe !important;
+    border-bottom: 1.5px solid #bae6fd !important;
+}
+
+body.light-mode #inventoryView .inv-ledger-card .inv-data-table thead th {
+    background: #f3e8ff !important;
+    border-bottom: 1.5px solid #d8b4fe !important;
+}
+
+#inventoryView .inv-data-table tbody td {
+    padding: 0.8rem 0.9rem;
+    font-size: 0.85rem;
+    color: var(--inv-text-1);
+    border-bottom: 1px solid var(--inv-divider);
+}
+
+body.light-mode #inventoryView .inv-data-table tbody td {
+    color: #000000 !important;
+    border-bottom: 1px solid #e4e4e7 !important;
+}
+
+#inventoryView .inv-data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#inventoryView .inv-data-table tbody tr:hover td {
+    background: var(--inv-card);
+}
+
+body.light-mode #inventoryView .inv-data-table tbody tr:hover td {
+    background: #f8fafc !important;
+}
+
+#inventoryView .inv-ledger-toggle {
+    cursor: pointer;
+}
+
+#inventoryView .inv-ledger-chevron {
+    font-size: 0.8rem;
+    color: var(--inv-text-3);
+    margin-left: 0.35rem;
+}
+
+#inventoryView .inv-table-empty {
+    text-align: center;
+    color: var(--inv-text-3) !important;
+    padding: 2.25rem !important;
+}
+
+#inventoryView .inv-empty-icon {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--inv-accent);
+}
+
+/* Status Column Pills — Matched 1:1 with Upper Capsule Filter Pills */
+#inventoryView .status-pill {
+    padding: 0.28rem 0.72rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    border-width: 1.5px;
+    border-style: solid;
+}
+
+#inventoryView .status-pill.in-stock {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #a7f3d0;
+}
+#inventoryView .status-pill.in-stock::before {
+    background: #34d399;
+}
+
+#inventoryView .status-pill.low-stock,
+#inventoryView .status-pill.warning {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(251, 191, 36, 0.45);
+    color: #fde68a;
+}
+#inventoryView .status-pill.low-stock::before,
+#inventoryView .status-pill.warning::before {
+    background: #fbbf24;
+}
+
+#inventoryView .status-pill.out-of-stock {
+    background: rgba(244, 63, 94, 0.14);
+    border-color: rgba(251, 113, 133, 0.45);
+    color: #fecdd3;
+}
+#inventoryView .status-pill.out-of-stock::before {
+    background: #fb7185;
+}
+
+body.light-mode #inventoryView .status-pill.in-stock {
+    background: #f0fdf4 !important;
+    border-color: #86efac !important;
+    color: #15803d !important;
+}
+body.light-mode #inventoryView .status-pill.in-stock::before {
+    background: #16a34a !important;
+}
+
+body.light-mode #inventoryView .status-pill.low-stock,
+body.light-mode #inventoryView .status-pill.warning {
+    background: #fff7ed !important;
+    border-color: #fdba74 !important;
+    color: #c2410c !important;
+}
+body.light-mode #inventoryView .status-pill.low-stock::before,
+body.light-mode #inventoryView .status-pill.warning::before {
+    background: #ff5500 !important;
+}
+
+body.light-mode #inventoryView .status-pill.out-of-stock {
+    background: #fef2f2 !important;
+    border-color: #fca5a5 !important;
+    color: #b91c1c !important;
+}
+body.light-mode #inventoryView .status-pill.out-of-stock::before {
+    background: #dc2626 !important;
+}
+
+/* Responsive Breakpoints (Matches #financialsView) */
+@media (max-width: 1200px) {
+    #inventoryView .inventory-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    #inventoryView {
+        padding: 1.15rem 1rem 2rem 1rem;
+    }
+
+    #inventoryView .inventory-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #inventoryView .inv-pill-search-bar {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* ===================================================================   DEVELOPER B — SECONDARY PAGES PEARL AURORA STYLING SUITE
+   Pages: Drawers/Modals, AI Cockpit, Settings,
+          Pricing, Contact, Privacy, Terms
+   All styles strictly use existing Pearl Aurora design tokens and glass tiers.
+   No global design tokens, sidebar, header, or dashboard components modified.
+   ========================================================================== */
+
+/* ── 2. Inventory Drawers, Modals & Scorecard (Page 2) ─────────────────────── */
+body.light-mode .product-telemetry-drawer .drawer-inner {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-left: 1px solid rgba(99, 102, 241, 0.15) !important;
+    backdrop-filter: blur(30px) !important;
+    -webkit-backdrop-filter: blur(30px) !important;
+    box-shadow: -12px 0 40px rgba(80, 90, 150, 0.12) !important;
+}
+
+body.light-mode .product-telemetry-drawer .drawer-title {
+    color: var(--color-text-primary) !important;
+}
+
+body.light-mode .product-telemetry-drawer .drawer-stat-card {
+    background: rgba(245, 247, 255, 0.85) !important;
+    border: 1px solid rgba(99, 102, 241, 0.10) !important;
+}
+
+body.light-mode .product-telemetry-drawer .stat-value {
+    color: var(--color-text-primary) !important;
+}
+
+body.light-mode .product-telemetry-drawer .drawer-chart-wrapper {
+    background: rgba(248, 250, 255, 0.8) !important;
+    border: 1px solid rgba(99, 102, 241, 0.10) !important;
+}
+
+body.light-mode .product-telemetry-drawer .drawer-rop-breakdown {
+    background: rgba(233, 234, 254, 0.45) !important;
+    border: 1px solid rgba(99, 102, 241, 0.15) !important;
+}
+
+body.light-mode .product-telemetry-drawer .drawer-rop-breakdown div[style*="background: rgba(0,0,0,0.2)"] {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border: 1px solid rgba(99, 102, 241, 0.08) !important;
+}
+
+body.light-mode .product-telemetry-drawer .drawer-status-card {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid rgba(99, 102, 241, 0.12) !important;
+}
+
+body.light-mode .product-telemetry-drawer #drawerStatusText {
+    color: var(--color-text-primary) !important;
+}
+
+body.light-mode .product-telemetry-drawer .supplier-performance-card {
+    background: rgba(245, 247, 255, 0.8) !important;
+    border: 1px solid rgba(99, 102, 241, 0.10) !important;
+}
+
+body.light-mode #accuracyScorecardModal .sku-modal-container {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 24px 60px rgba(80, 90, 150, 0.16) !important;
+    backdrop-filter: blur(28px) !important;
+    -webkit-backdrop-filter: blur(28px) !important;
+}
+
+body.light-mode #accuracyScorecardModal .sku-modal-header h2 {
+    color: var(--color-text-primary) !important;
+}
+
+body.light-mode #accuracyScorecardModal div[style*="background: rgba(0,0,0,0.2)"] {
+    background: rgba(245, 247, 255, 0.6) !important;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.10) !important;
+}
+
+body.light-mode #accuracyScorecardModal .scorecard-filter-btn {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid rgba(99, 102, 241, 0.15) !important;
+    color: var(--color-text-secondary) !important;
+}
+
+body.light-mode #accuracyScorecardModal .scorecard-filter-btn.active {
+    background: var(--gradient-primary) !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+}
+
+/* ── 3. AI Strategic Assistant Cockpit (Page 3) ────────────────────────────── */
+body.light-mode #insightsView .chat-sidebar {
+    background: rgba(255, 255, 255, 0.82) !important;
+    border-right: 1px solid rgba(99, 102, 241, 0.10) !important;
+    backdrop-filter: blur(24px) !important;
+}
+
+body.light-mode #insightsView .chat-pane {
+    background: rgba(255, 255, 255, 0.65) !important;
+}
+
+body.light-mode #insightsView .chat-messages {
+    background: transparent !important;
+}
+
+body.light-mode #insightsView .message.assistant .msg-bubble {
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: var(--color-text-primary) !important;
+    border: 1px solid rgba(99, 102, 241, 0.12) !important;
+    box-shadow: 0 4px 16px rgba(80, 90, 150, 0.06) !important;
+}
+
+body.light-mode #insightsView .message.user .msg-bubble {
+    background: var(--gradient-primary) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25) !important;
+}
+
+body.light-mode #insightsView .chat-input-area {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border: 1px solid rgba(99, 102, 241, 0.15) !important;
+    box-shadow: 0 8px 30px rgba(80, 90, 150, 0.08) !important;
+}
+
+/* ── 4. Enterprise Settings & Profile Management (Page 4) ──────────────────── */
+body.light-mode #settingsView .settings-hero {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 10px 32px rgba(80, 90, 150, 0.07) !important;
+    border-radius: var(--radius-lg);
+}
+
+body.light-mode #settingsView .settings-hero-title {
+    color: var(--color-text-primary) !important;
+}
+
+body.light-mode #settingsView .settings-hero-subtitle {
+    color: var(--color-text-secondary) !important;
+}
+
+body.light-mode #settingsView .settings-tab-nav {
+    background: rgba(233, 234, 254, 0.5) !important;
+    border: 1px solid rgba(99, 102, 241, 0.12) !important;
+}
+
+body.light-mode #settingsView .settings-tab {
+    color: var(--color-text-secondary) !important;
+}
+
+body.light-mode #settingsView .settings-tab.active {
+    background: #FFFFFF !important;
+    color: var(--color-indigo) !important;
+    box-shadow: 0 3px 12px rgba(80, 90, 150, 0.10) !important;
+}
+
+body.light-mode #settingsView .settings-section-card {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 8px 28px rgba(80, 90, 150, 0.06) !important;
+    border-radius: var(--radius-lg);
+}
+
+body.light-mode #settingsView .settings-section-header h3 {
+    color: var(--color-text-primary) !important;
+}
+
+body.light-mode #settingsView .settings-section-desc {
+    color: var(--color-text-secondary) !important;
+}
+
+body.light-mode #settingsView .settings-field label {
+    color: var(--color-text-secondary) !important;
+}
+
+body.light-mode #settingsView .service-level-btn {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border: 1px solid rgba(99, 102, 241, 0.15) !important;
+}
+
+body.light-mode #settingsView .service-level-btn div:first-child {
+    color: var(--color-text-primary) !important;
+}
+
+body.light-mode #settingsView .service-level-btn.active {
+    background: rgba(99, 102, 241, 0.12) !important;
+    border-color: var(--color-indigo) !important;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.15) !important;
+}
+
+body.light-mode #settingsView .service-level-btn.active div:first-child {
+    color: var(--color-indigo) !important;
+}
+
+/* ── 5. Pricing & ROI Value Calculator (Page 5) ────────────────────────────── */
+body.light-mode #pricingView .pricing-hero h1 {
+    color: var(--color-text-primary) !important;
+}
+
+body.light-mode #pricingView .pricing-card {
+    background: rgba(255, 255, 255, 0.78) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 10px 36px rgba(80, 90, 150, 0.08) !important;
+    backdrop-filter: blur(24px) !important;
+}
+
+body.light-mode #pricingView .pricing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 44px rgba(99, 102, 241, 0.14) !important;
+}
+
+body.light-mode #pricingView .pricing-card.featured {
+    border: 2px solid var(--color-indigo) !important;
+    box-shadow: 0 14px 40px rgba(99, 102, 241, 0.18) !important;
+}
+
+body.light-mode #pricingView .pricing-name,
+body.light-mode #pricingView .pricing-price {
+    color: var(--color-text-primary) !important;
+}
+
+body.light-mode #pricingView .pricing-features li {
+    color: var(--color-text-secondary) !important;
+}
+
+body.light-mode #pricingView .roi-calculator-card {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 12px 36px rgba(80, 90, 150, 0.08) !important;
+}
+
+body.light-mode #pricingView .roi-result-card {
+    background: rgba(233, 234, 254, 0.6) !important;
+    border: 1px solid rgba(99, 102, 241, 0.20) !important;
+}
+
+body.light-mode #pricingView .roi-savings-amount {
+    color: var(--color-indigo) !important;
+}
+
+/* ── 6. Enterprise Support & Contact (Page 6) ──────────────────────────────── */
+body.light-mode #contactView .contact-hero h1 {
+    color: var(--color-text-primary) !important;
+}
+
+body.light-mode #contactView .contact-hero p {
+    color: var(--color-text-secondary) !important;
+}
+
+body.light-mode #contactView .contact-card {
+    background: rgba(255, 255, 255, 0.78) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 10px 32px rgba(80, 90, 150, 0.08) !important;
+    backdrop-filter: blur(24px) !important;
+}
+
+body.light-mode #contactView .contact-info-item {
+    background: rgba(245, 247, 255, 0.7) !important;
+    border: 1px solid rgba(99, 102, 241, 0.10) !important;
+}
+
+body.light-mode #contactView .contact-info-title {
+    color: var(--color-text-primary) !important;
+}
+
+body.light-mode #contactView .contact-info-val {
+    color: var(--color-indigo) !important;
+}
+
+/* ── 7. Data Sovereignty & Terms of Service (Page 7) ───────────────────────── */
+body.light-mode #privacyView .privacy-doc-container,
+body.light-mode #termsView .legal-doc-container {
+    background: rgba(255, 255, 255, 0.78) !important;
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 12px 36px rgba(80, 90, 150, 0.08) !important;
+    backdrop-filter: blur(24px) !important;
+    border-radius: var(--radius-lg);
+}
+
+body.light-mode #privacyView .privacy-toc-sidebar,
+body.light-mode #termsView .legal-toc-sidebar {
+    background: rgba(245, 247, 255, 0.75) !important;
+    border-right: 1px solid rgba(99, 102, 241, 0.10) !important;
+}
+
+body.light-mode #privacyView .privacy-toc-link,
+body.light-mode #termsView .legal-toc-link {
+    color: var(--color-text-secondary) !important;
+}
+
+body.light-mode #privacyView .privacy-toc-link.active,
+body.light-mode #termsView .legal-toc-link.active {
+    color: var(--color-indigo) !important;
+    background: rgba(99, 102, 241, 0.10) !important;
+    font-weight: 600;
+}
+
+body.light-mode #privacyView h1,
+body.light-mode #privacyView h2,
+body.light-mode #privacyView h3,
+body.light-mode #termsView h1,
+body.light-mode #termsView h2,
+body.light-mode #termsView h3 {
+    color: var(--color-text-primary) !important;
+}
+
+body.light-mode #privacyView p,
+body.light-mode #privacyView li,
+body.light-mode #termsView p,
+body.light-mode #termsView li {
+    color: var(--color-text-secondary) !important;
 }
