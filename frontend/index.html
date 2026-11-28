@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=75">
+    <link rel="stylesheet" href="style.css?v=81">
     <script>
         window.handleIconError = function (img) {
             img.style.display = 'none';
@@ -73,7 +73,7 @@ body:not(.light-mode) {
 }
 
 /* 2. Top-level Glass Panel Elevation (Applies across all cards) */
-#dashboardView .glass-panel {
+body:not(.light-mode) #dashboardView .glass-panel {
     background: var(--ios-glass-card) !important;
     backdrop-filter: var(--ios-glass-blur) !important;
     -webkit-backdrop-filter: var(--ios-glass-blur) !important;
@@ -83,13 +83,13 @@ body:not(.light-mode) {
     transition: transform 0.35s var(--ios-spring-ease), box-shadow 0.35s var(--ios-spring-ease), border-color 0.35s var(--ios-spring-ease) !important;
 }
 
-#dashboardView .glass-panel:hover {
+body:not(.light-mode) #dashboardView .glass-panel:hover {
     border-color: rgba(255, 255, 255, 0.14) !important;
     box-shadow: var(--ios-shadow-floating), var(--ios-glass-specular-active) !important;
 }
 
 /* 3. Dynamic Island-Inspired AI Insight Banner */
-#dashboardView #aiInsightCard {
+body:not(.light-mode) #dashboardView #aiInsightCard {
     background: linear-gradient(135deg, rgba(28, 32, 54, 0.72) 0%, rgba(18, 22, 38, 0.76) 100%) !important;
     backdrop-filter: blur(32px) saturate(200%) !important;
     -webkit-backdrop-filter: blur(32px) saturate(200%) !important;
@@ -101,7 +101,7 @@ body:not(.light-mode) {
     overflow: hidden;
 }
 
-#dashboardView #aiInsightCard::before {
+body:not(.light-mode) #dashboardView #aiInsightCard::before {
     content: '';
     position: absolute;
     top: 0;
@@ -111,14 +111,14 @@ body:not(.light-mode) {
     background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.8), transparent);
 }
 
-#dashboardView #aiInsightCard .insight-icon-pulse {
+body:not(.light-mode) #dashboardView #aiInsightCard .insight-icon-pulse {
     background: rgba(139, 92, 246, 0.2) !important;
     border: 1px solid rgba(167, 139, 250, 0.35) !important;
     border-radius: 14px !important;
     box-shadow: 0 0 16px rgba(139, 92, 246, 0.35) !important;
 }
 
-#dashboardView #aiInsightCard #aiInsightText {
+body:not(.light-mode) #dashboardView #aiInsightCard #aiInsightText {
     color: #f1f5f9 !important;
     font-size: 0.96rem !important;
     line-height: 1.55 !important;
@@ -127,7 +127,7 @@ body:not(.light-mode) {
 }
 
 /* 4. Apple Health / Fitness Unified Overview Widget */
-#dashboardView #kpiUnifiedCard {
+body:not(.light-mode) #dashboardView #kpiUnifiedCard {
     background: var(--ios-glass-card) !important;
     border-radius: 22px !important;
     border: 1px solid rgba(255, 255, 255, 0.09) !important;
@@ -135,13 +135,13 @@ body:not(.light-mode) {
     box-shadow: var(--ios-shadow-subtle), var(--ios-glass-specular) !important;
 }
 
-#dashboardView #kpiUnifiedCard .kpi-unified-header {
+body:not(.light-mode) #dashboardView #kpiUnifiedCard .kpi-unified-header {
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     padding-bottom: 0.9rem;
     margin-bottom: 1.25rem;
 }
 
-#dashboardView #kpiUnifiedCard .kpi-unified-item {
+body:not(.light-mode) #dashboardView #kpiUnifiedCard .kpi-unified-item {
     background: rgba(255, 255, 255, 0.035) !important;
     backdrop-filter: blur(16px) !important;
     -webkit-backdrop-filter: blur(16px) !important;
@@ -153,14 +153,14 @@ body:not(.light-mode) {
     overflow: hidden;
 }
 
-#dashboardView #kpiUnifiedCard .kpi-unified-item:hover {
+body:not(.light-mode) #dashboardView #kpiUnifiedCard .kpi-unified-item:hover {
     background: rgba(255, 255, 255, 0.06) !important;
     border-color: rgba(255, 255, 255, 0.16) !important;
     transform: translateY(-2px);
     box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 
-#dashboardView #kpiUnifiedCard .kpi-unified-icon {
+body:not(.light-mode) #dashboardView #kpiUnifiedCard .kpi-unified-icon {
     width: 44px !important;
     height: 44px !important;
     border-radius: 12px !important;
@@ -171,7 +171,7 @@ body:not(.light-mode) {
     box-shadow: 0 6px 14px -3px rgba(0, 0, 0, 0.35) !important;
 }
 
-#dashboardView #kpiUnifiedCard .kpi-unified-label {
+body:not(.light-mode) #dashboardView #kpiUnifiedCard .kpi-unified-label {
     color: var(--ios-text-secondary) !important;
     font-size: 0.8rem !important;
     text-transform: uppercase !important;
@@ -179,7 +179,7 @@ body:not(.light-mode) {
     font-weight: 600 !important;
 }
 
-#dashboardView #kpiUnifiedCard .kpi-unified-val {
+body:not(.light-mode) #dashboardView #kpiUnifiedCard .kpi-unified-val {
     color: #ffffff !important;
     font-size: 1.45rem !important;
     font-weight: 700 !important;
@@ -188,7 +188,7 @@ body:not(.light-mode) {
 }
 
 /* 5. Demand Forecast Interactive Chart Section */
-#dashboardView #demandForecastCard {
+body:not(.light-mode) #dashboardView #demandForecastCard {
     background: var(--ios-glass-card) !important;
     border-radius: 22px !important;
     border: 1px solid rgba(255, 255, 255, 0.09) !important;
@@ -196,13 +196,13 @@ body:not(.light-mode) {
     box-shadow: var(--ios-shadow-subtle), var(--ios-glass-specular) !important;
 }
 
-#dashboardView #demandForecastCard .section-header {
+body:not(.light-mode) #dashboardView #demandForecastCard .section-header {
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     padding-bottom: 1rem;
     margin-bottom: 1.25rem;
 }
 
-#dashboardView #demandForecastCard .filter-dropdown-menu {
+body:not(.light-mode) #dashboardView #demandForecastCard .filter-dropdown-menu {
     background: rgba(22, 28, 44, 0.88) !important;
     backdrop-filter: blur(36px) saturate(210%) !important;
     -webkit-backdrop-filter: blur(36px) saturate(210%) !important;
@@ -212,10 +212,10 @@ body:not(.light-mode) {
 }
 
 /* 6. Apple Floating Pill Action Buttons */
-#dashboardView .glass-pill-btn,
-#dashboardView .chart-action-btn,
-#dashboardView .filter-dropdown-btn,
-#dashboardView .segmented-pill-btn {
+body:not(.light-mode) #dashboardView .glass-pill-btn,
+body:not(.light-mode) #dashboardView .chart-action-btn,
+body:not(.light-mode) #dashboardView .filter-dropdown-btn,
+body:not(.light-mode) #dashboardView .segmented-pill-btn {
     background: rgba(255, 255, 255, 0.07) !important;
     backdrop-filter: blur(18px) !important;
     -webkit-backdrop-filter: blur(18px) !important;
@@ -230,9 +230,9 @@ body:not(.light-mode) {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 
-#dashboardView .glass-pill-btn:hover,
-#dashboardView .chart-action-btn:hover,
-#dashboardView .filter-dropdown-btn:hover {
+body:not(.light-mode) #dashboardView .glass-pill-btn:hover,
+body:not(.light-mode) #dashboardView .chart-action-btn:hover,
+body:not(.light-mode) #dashboardView .filter-dropdown-btn:hover {
     background: rgba(255, 255, 255, 0.13) !important;
     border-color: rgba(255, 255, 255, 0.22) !important;
     color: #ffffff !important;
@@ -241,7 +241,7 @@ body:not(.light-mode) {
 }
 
 /* 7. Promotional Planner Glass Strip */
-#dashboardView #promo-planner-section {
+body:not(.light-mode) #dashboardView #promo-planner-section {
     background: var(--ios-glass-card) !important;
     border-radius: 22px !important;
     border: 1px solid rgba(255, 255, 255, 0.09) !important;
@@ -249,7 +249,7 @@ body:not(.light-mode) {
     box-shadow: var(--ios-shadow-subtle), var(--ios-glass-specular) !important;
 }
 
-#dashboardView #promo-planner-section .promo-card {
+body:not(.light-mode) #dashboardView #promo-planner-section .promo-card {
     background: rgba(255, 255, 255, 0.04) !important;
     backdrop-filter: blur(20px) !important;
     -webkit-backdrop-filter: blur(20px) !important;
@@ -260,7 +260,7 @@ body:not(.light-mode) {
     transition: all 0.3s var(--ios-spring-ease) !important;
 }
 
-#dashboardView #promo-planner-section .promo-card:hover {
+body:not(.light-mode) #dashboardView #promo-planner-section .promo-card:hover {
     background: rgba(255, 255, 255, 0.07) !important;
     border-color: rgba(255, 255, 255, 0.18) !important;
     transform: translateY(-3px) scale(1.01);
@@ -268,7 +268,7 @@ body:not(.light-mode) {
 }
 
 /* 8. Executive KPI Cards - Frosted Glass Infused with Apple System Glow Tints */
-#dashboardView .kpi-card {
+body:not(.light-mode) #dashboardView .kpi-card {
     border-radius: 20px !important;
     backdrop-filter: var(--ios-glass-blur) !important;
     -webkit-backdrop-filter: var(--ios-glass-blur) !important;
@@ -278,7 +278,7 @@ body:not(.light-mode) {
     transition: all 0.35s var(--ios-spring-ease) !important;
 }
 
-#dashboardView .kpi-card::before {
+body:not(.light-mode) #dashboardView .kpi-card::before {
     content: '';
     position: absolute;
     top: 0;
@@ -288,67 +288,67 @@ body:not(.light-mode) {
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
 }
 
-#dashboardView .kpi-card:hover {
+body:not(.light-mode) #dashboardView .kpi-card:hover {
     transform: translateY(-4px) scale(1.015);
 }
 
 /* Card 1: Today vs Forecast (Indigo Tint) */
-#dashboardView #kpiDailyVsForecastCard {
+body:not(.light-mode) #dashboardView #kpiDailyVsForecastCard {
     background: linear-gradient(145deg, rgba(99, 102, 241, 0.18) 0%, rgba(20, 24, 40, 0.65) 100%) !important;
     border: 1px solid rgba(99, 102, 241, 0.3) !important;
     box-shadow: var(--ios-shadow-subtle), 0 0 25px var(--ios-indigo-glow), var(--ios-glass-specular) !important;
 }
-#dashboardView #kpiDailyVsForecastCard:hover {
+body:not(.light-mode) #dashboardView #kpiDailyVsForecastCard:hover {
     border-color: rgba(99, 102, 241, 0.5) !important;
     box-shadow: var(--ios-shadow-floating), 0 0 35px rgba(99, 102, 241, 0.35), var(--ios-glass-specular-active) !important;
 }
 
 /* Card 2: Cash Flow (Emerald Tint) */
-#dashboardView #kpiCashFlowCard {
+body:not(.light-mode) #dashboardView #kpiCashFlowCard {
     background: linear-gradient(145deg, rgba(16, 185, 129, 0.18) 0%, rgba(18, 30, 30, 0.65) 100%) !important;
     border: 1px solid rgba(16, 185, 129, 0.3) !important;
     box-shadow: var(--ios-shadow-subtle), 0 0 25px var(--ios-emerald-glow), var(--ios-glass-specular) !important;
 }
-#dashboardView #kpiCashFlowCard:hover {
+body:not(.light-mode) #dashboardView #kpiCashFlowCard:hover {
     border-color: rgba(16, 185, 129, 0.5) !important;
     box-shadow: var(--ios-shadow-floating), 0 0 35px rgba(16, 185, 129, 0.35), var(--ios-glass-specular-active) !important;
 }
 
 /* Card 3: Demand Trend (Cyan Tint) */
-#dashboardView #kpiDemandTrendCard {
+body:not(.light-mode) #dashboardView #kpiDemandTrendCard {
     background: linear-gradient(145deg, rgba(6, 182, 212, 0.18) 0%, rgba(18, 28, 36, 0.65) 100%) !important;
     border: 1px solid rgba(6, 182, 212, 0.3) !important;
     box-shadow: var(--ios-shadow-subtle), 0 0 25px var(--ios-cyan-glow), var(--ios-glass-specular) !important;
 }
-#dashboardView #kpiDemandTrendCard:hover {
+body:not(.light-mode) #dashboardView #kpiDemandTrendCard:hover {
     border-color: rgba(6, 182, 212, 0.5) !important;
     box-shadow: var(--ios-shadow-floating), 0 0 35px rgba(6, 182, 212, 0.35), var(--ios-glass-specular-active) !important;
 }
 
 /* Card 4: Next Calendar Event (Amber Tint) */
-#dashboardView #kpiNextEventCard {
+body:not(.light-mode) #dashboardView #kpiNextEventCard {
     background: linear-gradient(145deg, rgba(245, 158, 11, 0.18) 0%, rgba(32, 26, 20, 0.65) 100%) !important;
     border: 1px solid rgba(245, 158, 11, 0.3) !important;
     box-shadow: var(--ios-shadow-subtle), 0 0 25px var(--ios-amber-glow), var(--ios-glass-specular) !important;
 }
-#dashboardView #kpiNextEventCard:hover {
+body:not(.light-mode) #dashboardView #kpiNextEventCard:hover {
     border-color: rgba(245, 158, 11, 0.5) !important;
     box-shadow: var(--ios-shadow-floating), 0 0 35px rgba(245, 158, 11, 0.35), var(--ios-glass-specular-active) !important;
 }
 
 /* Card 5: Profit Margin (Coral / Rose Tint) */
-#dashboardView #kpiMarginCard {
+body:not(.light-mode) #dashboardView #kpiMarginCard {
     background: linear-gradient(145deg, rgba(244, 63, 94, 0.18) 0%, rgba(34, 20, 26, 0.65) 100%) !important;
     border: 1px solid rgba(244, 63, 94, 0.3) !important;
     box-shadow: var(--ios-shadow-subtle), 0 0 25px var(--ios-coral-glow), var(--ios-glass-specular) !important;
 }
-#dashboardView #kpiMarginCard:hover {
+body:not(.light-mode) #dashboardView #kpiMarginCard:hover {
     border-color: rgba(244, 63, 94, 0.5) !important;
     box-shadow: var(--ios-shadow-floating), 0 0 35px rgba(244, 63, 94, 0.35), var(--ios-glass-specular-active) !important;
 }
 
 /* KPI Card Typography & Elements */
-#dashboardView .kpi-card .kpi-card-label {
+body:not(.light-mode) #dashboardView .kpi-card .kpi-card-label {
     color: var(--ios-text-secondary) !important;
     font-size: 0.8rem !important;
     font-weight: 600 !important;
@@ -356,7 +356,7 @@ body:not(.light-mode) {
     text-transform: uppercase !important;
 }
 
-#dashboardView .kpi-card .kpi-value {
+body:not(.light-mode) #dashboardView .kpi-card .kpi-value {
     color: #ffffff !important;
     font-size: 1.65rem !important;
     font-weight: 700 !important;
@@ -364,13 +364,13 @@ body:not(.light-mode) {
     margin: 0.35rem 0 !important;
 }
 
-#dashboardView .kpi-card .kpi-subtext {
+body:not(.light-mode) #dashboardView .kpi-card .kpi-subtext {
     color: var(--ios-text-secondary) !important;
     font-size: 0.82rem !important;
     font-weight: 450 !important;
 }
 
-#dashboardView .kpi-card .kpi-icon-box {
+body:not(.light-mode) #dashboardView .kpi-card .kpi-icon-box {
     width: 44px !important;
     height: 44px !important;
     border-radius: 13px !important;
@@ -382,9 +382,9 @@ body:not(.light-mode) {
 }
 
 /* 9. Bottom Triad Grid: Demand Drivers, Stock Timeline & Profit Drivers */
-#dashboardView #demandDriversCard,
-#dashboardView #stockAlertsTimelineCard,
-#dashboardView #profitDriversCard {
+body:not(.light-mode) #dashboardView #demandDriversCard,
+body:not(.light-mode) #dashboardView #stockAlertsTimelineCard,
+body:not(.light-mode) #dashboardView #profitDriversCard {
     background: var(--ios-glass-card) !important;
     backdrop-filter: var(--ios-glass-blur) !important;
     -webkit-backdrop-filter: var(--ios-glass-blur) !important;
@@ -396,25 +396,25 @@ body:not(.light-mode) {
     overflow: hidden;
 }
 
-#dashboardView #demandDriversCard:hover,
-#dashboardView #stockAlertsTimelineCard:hover,
-#dashboardView #profitDriversCard:hover {
+body:not(.light-mode) #dashboardView #demandDriversCard:hover,
+body:not(.light-mode) #dashboardView #stockAlertsTimelineCard:hover,
+body:not(.light-mode) #dashboardView #profitDriversCard:hover {
     border-color: rgba(255, 255, 255, 0.16) !important;
     box-shadow: var(--ios-shadow-floating), var(--ios-glass-specular-active) !important;
 }
 
-#dashboardView #demandDriversCard .section-header,
-#dashboardView #stockAlertsTimelineCard .section-header,
-#dashboardView #profitDriversCard .section-header {
+body:not(.light-mode) #dashboardView #demandDriversCard .section-header,
+body:not(.light-mode) #dashboardView #stockAlertsTimelineCard .section-header,
+body:not(.light-mode) #dashboardView #profitDriversCard .section-header {
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     padding-bottom: 0.9rem;
     margin-bottom: 1.25rem;
 }
 
 /* Interactive list rows inside bottom cards */
-#dashboardView .demand-driver-item,
-#dashboardView .profit-driver-item,
-#dashboardView .timeline-item {
+body:not(.light-mode) #dashboardView .demand-driver-item,
+body:not(.light-mode) #dashboardView .profit-driver-item,
+body:not(.light-mode) #dashboardView .timeline-item {
     background: rgba(255, 255, 255, 0.03) !important;
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
@@ -425,9 +425,9 @@ body:not(.light-mode) {
     transition: all 0.25s var(--ios-spring-ease) !important;
 }
 
-#dashboardView .demand-driver-item:hover,
-#dashboardView .profit-driver-item:hover,
-#dashboardView .timeline-item:hover {
+body:not(.light-mode) #dashboardView .demand-driver-item:hover,
+body:not(.light-mode) #dashboardView .profit-driver-item:hover,
+body:not(.light-mode) #dashboardView .timeline-item:hover {
     background: rgba(255, 255, 255, 0.065) !important;
     border-color: rgba(255, 255, 255, 0.14) !important;
     transform: translateX(3px);
@@ -435,8 +435,8 @@ body:not(.light-mode) {
 }
 
 /* 10. Apple Squircle Badges & Pill Chips */
-#dashboardView .badge,
-#dashboardView .chip {
+body:not(.light-mode) #dashboardView .badge,
+body:not(.light-mode) #dashboardView .chip {
     border-radius: 30px !important;
     font-weight: 600 !important;
     letter-spacing: 0.02em !important;
