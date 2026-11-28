@@ -484,6 +484,7 @@ function setupNavigation() {
         if (currentView === view) return;
         currentView = view;
         localStorage.setItem('stockSense_activeView', view);
+        document.documentElement.removeAttribute('data-initial-view');
         hideAll();
 
         // Hide floating help chatbot widget on insights view, show it otherwise
@@ -531,6 +532,7 @@ function setupNavigation() {
         } else if (view === 'financials') {
             if (navFinancials) navFinancials.classList.add('active');
             if (financialsView) financialsView.style.display = 'flex';
+            initFinancialsAnimations();
             loadFinancialsData();
         } else if (view === 'insights') {
             navInsights.classList.add('active');
@@ -556,6 +558,11 @@ function setupNavigation() {
         } else if (view === 'contact') {
             if (contactView) contactView.style.display = 'flex';
         }
+
+        if (typeof updateNavIndicator === 'function') {
+            requestAnimationFrame(updateNavIndicator);
+        }
+        document.body.classList.toggle('view-financials', view === 'financials');
 
         // Reset scroll position to top of main content immediately on any page/view switch
         const mainContainer = document.querySelector('.main-content');
@@ -4790,37 +4797,19 @@ function initNotifications() {
 // ==========================================
 function initThemeToggle() {
     const themeBtn = document.getElementById('themeToggleBtn');
-    if (!themeBtn) return;
 
-    // Load active theme preference or default to light (Pearl Aurora)
-    const storedTheme = localStorage.getItem('theme') || 'light';
-    if (storedTheme === 'light') {
+    // Dark mode is temporarily disabled; enforce Light Mode
+    localStorage.setItem('theme', 'light');
+    document.body.classList.add('light-mode');
+    if (themeBtn) {
         themeBtn.classList.add('light');
-        document.body.classList.add('light-mode');
-    } else {
-        document.body.classList.remove('light-mode');
+        themeBtn.style.display = 'none';
     }
-    
-    // Ensure charts match active theme on initial load after short delay
+
+    // Ensure charts match active light theme on initial load after short delay
     setTimeout(() => {
         updateChartsForTheme();
     }, 100);
-
-    themeBtn.addEventListener('click', () => {
-        const isCurrentlyLight = themeBtn.classList.contains('light');
-        if (isCurrentlyLight) {
-            themeBtn.classList.remove('light');
-            document.body.classList.remove('light-mode');
-            localStorage.setItem('theme', 'dark');
-            addNotification('Theme Switched', 'Dark mode activated.', 'success');
-        } else {
-            themeBtn.classList.add('light');
-            document.body.classList.add('light-mode');
-            localStorage.setItem('theme', 'light');
-            addNotification('Theme Switched', 'Light mode activated.', 'success');
-        }
-        updateChartsForTheme();
-    });
 }
 
 function updateChartsForTheme() {
@@ -4829,9 +4818,9 @@ function updateChartsForTheme() {
     // Choose colors based on theme (Pearl Aurora Light vs Midnight Dark)
     const textColor = isLight ? '#626B80' : '#ffffff';
     const gridColor = isLight ? 'rgba(99, 102, 241, 0.06)' : 'rgba(255, 255, 255, 0.05)';
-    const tooltipBg = isLight ? 'rgba(255, 255, 255, 0.95)' : 'rgba(13, 13, 13, 0.9)';
-    const tooltipText = isLight ? '#171A2B' : '#ffffff';
-    const tooltipBorder = isLight ? 'rgba(99, 102, 241, 0.15)' : 'rgba(255, 255, 255, 0.1)';
+    const tooltipBg = isLight ? '#ffffff' : 'rgba(13, 13, 13, 0.9)';
+    const tooltipText = isLight ? '#000000' : '#ffffff';
+    const tooltipBorder = isLight ? '#a1a1aa' : 'rgba(255, 255, 255, 0.2)';
     const pointBgColor = '#ffffff';
     
     // Set global Chart.js defaults
@@ -4842,16 +4831,18 @@ function updateChartsForTheme() {
     // Helper to update a chart instance's scales and tooltips
     const updateChartColors = (chart) => {
         if (!chart) return;
+        const isFinChart = chart === financialsCategoryChartInstance || chart === financialsSpendChartInstance;
+        const chartTextColor = (isLight && isFinChart) ? '#000000' : textColor;
         
         // Update scales
         if (chart.options.scales) {
             Object.keys(chart.options.scales).forEach(scaleKey => {
                 const scale = chart.options.scales[scaleKey];
                 if (scale.grid) {
-                    scale.grid.color = gridColor;
+                    scale.grid.color = (isLight && isFinChart) ? 'rgba(15, 23, 42, 0.08)' : gridColor;
                 }
                 if (scale.ticks) {
-                    scale.ticks.color = textColor;
+                    scale.ticks.color = chartTextColor;
                 }
             });
         }
@@ -4860,8 +4851,11 @@ function updateChartsForTheme() {
         if (chart.options.plugins && chart.options.plugins.tooltip) {
             chart.options.plugins.tooltip.backgroundColor = tooltipBg;
             chart.options.plugins.tooltip.titleColor = tooltipText;
-            chart.options.plugins.tooltip.bodyColor = isLight ? '#334155' : '#e2e8f0';
+            chart.options.plugins.tooltip.bodyColor = isLight ? '#111111' : '#e2e8f0';
             chart.options.plugins.tooltip.borderColor = tooltipBorder;
+            chart.options.plugins.tooltip.borderWidth = 1.5;
+            chart.options.plugins.tooltip.cornerRadius = 10;
+            chart.options.plugins.tooltip.padding = 10;
         }
         
         // Update point bg colors for lines
@@ -4875,13 +4869,13 @@ function updateChartsForTheme() {
         
         // Update legend label color for Doughnut chart
         if (chart.options.plugins && chart.options.plugins.legend && chart.options.plugins.legend.labels) {
-            chart.options.plugins.legend.labels.color = textColor;
+            chart.options.plugins.legend.labels.color = chartTextColor;
         }
         
         // Update border color for Doughnut chart
         if (chart.config.type === 'doughnut') {
             chart.data.datasets.forEach(ds => {
-                ds.borderColor = isLight ? '#ffffff' : 'rgba(255, 255, 255, 0.1)';
+                ds.borderColor = isLight ? (chart === financialsCategoryChartInstance ? '#f0fdf4' : '#ffffff') : 'rgba(255, 255, 255, 0.1)';
             });
         }
         
@@ -10489,10 +10483,140 @@ async function deletePo(poId) {
     }
 }
 
+// --- Top Navbar Sliding Pill & Scroll Precision ---
+function updateNavIndicator() {
+    const navMenu = document.getElementById('mainNavMenu');
+    const pill = document.getElementById('navSlidingPill');
+    if (!navMenu || !pill) return;
+
+    const activeItem = navMenu.querySelector('.nav-item.active');
+    if (!activeItem || window.innerWidth <= 992) {
+        pill.style.opacity = '0';
+        return;
+    }
+
+    const menuRect = navMenu.getBoundingClientRect();
+    const itemRect = activeItem.getBoundingClientRect();
+    const left = itemRect.left - menuRect.left;
+    const width = itemRect.width;
+
+    if (width <= 0) {
+        pill.style.opacity = '0';
+        return;
+    }
+
+    pill.style.width = `${width}px`;
+    pill.style.transform = `translate3d(${left}px, 0, 0)`;
+    pill.style.opacity = '1';
+}
+
+function initNothingHeaderClock() {
+    const dayEl = document.getElementById('nothingDayName');
+    const dateEl = document.getElementById('nothingDateStr');
+    const timeEl = document.getElementById('nothingClockTime');
+    if (!dayEl || !dateEl || !timeEl) return;
+
+    const update = () => {
+        const now = new Date();
+        dayEl.textContent = now.toLocaleDateString('en-US', { weekday: 'long' });
+        dateEl.textContent = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+        timeEl.textContent = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false });
+    };
+    update();
+    setInterval(update, 15000);
+}
+
+function initHeaderInteractions() {
+    initNothingHeaderClock();
+    const navbar = document.getElementById('topNavbar');
+    if (navbar) {
+        const onScroll = () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('top-navbar--scrolled');
+            } else {
+                navbar.classList.remove('top-navbar--scrolled');
+            }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    }
+
+    window.addEventListener('resize', () => requestAnimationFrame(updateNavIndicator));
+    requestAnimationFrame(updateNavIndicator);
+    setTimeout(updateNavIndicator, 120);
+
+    const searchToggleBtn = document.getElementById('navSearchToggleBtn');
+    const topBar = document.querySelector('.main-content > .top-bar');
+    const searchInput = document.getElementById('dashboardSearch');
+    const clearSearchBtn = document.getElementById('clearSearchInputBtn');
+
+    if (searchInput && clearSearchBtn) {
+        const syncClearBtn = () => {
+            clearSearchBtn.style.display = searchInput.value.length > 0 ? 'inline-flex' : 'none';
+        };
+        searchInput.addEventListener('input', syncClearBtn);
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            syncClearBtn();
+            searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+            searchInput.focus();
+        });
+        syncClearBtn();
+    }
+
+    const toggleSearchDropdown = (forceOpen = null) => {
+        if (!topBar || !searchToggleBtn) return;
+        const willOpen = forceOpen !== null ? forceOpen : !topBar.classList.contains('search-open');
+        topBar.classList.toggle('search-open', willOpen);
+        searchToggleBtn.classList.toggle('active', willOpen);
+        if (willOpen && searchInput) {
+            requestAnimationFrame(() => {
+                searchInput.focus();
+                searchInput.select();
+            });
+        }
+    };
+
+    if (searchToggleBtn) {
+        searchToggleBtn.addEventListener('click', () => toggleSearchDropdown());
+    }
+
+    // Spotlight-style Cmd+K / Ctrl+K shortcut and Escape to close
+    document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            toggleSearchDropdown(true);
+        } else if (e.key === 'Escape' && topBar && topBar.classList.contains('search-open')) {
+            toggleSearchDropdown(false);
+        }
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeaderInteractions);
+} else {
+    initHeaderInteractions();
+}
+
+window.updateNavIndicator = updateNavIndicator;
+
 // --- Financial Control Tower Methods ---
 let _financialsCache = null;
 let financialsCategoryChartInstance = null;
 let financialsSpendChartInstance = null;
+
+function initFinancialsAnimations() {
+    const view = document.getElementById('financialsView');
+    if (!view) return;
+
+    const targets = view.querySelectorAll('.fin-page-header, .fin-kpi-card, .fin-section-card');
+    targets.forEach((el, idx) => {
+        el.classList.remove('fin-reveal');
+        el.style.setProperty('--fin-delay', `${Math.min(idx, 6) * 45}ms`);
+        void el.offsetWidth;
+        el.classList.add('fin-reveal');
+    });
+}
 
 async function loadFinancialsData() {
     try {
@@ -10512,6 +10636,26 @@ async function loadFinancialsData() {
     } catch (err) {
         console.error("Error loading financials:", err);
     }
+}
+
+function getCategoryIconClass(category) {
+    const key = String(category || '').toLowerCase();
+    if (key.includes('audio') || key.includes('sound') || key.includes('headphone') || key.includes('speaker')) return 'fa-headphones';
+    if (key.includes('gaming') || key.includes('game') || key.includes('console')) return 'fa-gamepad';
+    if (key.includes('drone')) return 'fa-helicopter';
+    if (key.includes('pc') || key.includes('computer') || key.includes('laptop') || key.includes('desktop')) return 'fa-laptop';
+    if (key.includes('camera') || key.includes('photo') || key.includes('lens')) return 'fa-camera';
+    if (key.includes('mobile') || key.includes('phone')) return 'fa-mobile-screen-button';
+    if (key.includes('charg') || key.includes('power') || key.includes('battery') || key.includes('cable')) return 'fa-bolt';
+    if (key.includes('wearable') || key.includes('watch')) return 'fa-stopwatch';
+    if (key.includes('smart home') || key.includes('home')) return 'fa-house-signal';
+    if (key.includes('storage') || key.includes('drive') || key.includes('memory')) return 'fa-hard-drive';
+    if (key.includes('network') || key.includes('wifi') || key.includes('router')) return 'fa-wifi';
+    if (key.includes('tablet')) return 'fa-tablet-screen-button';
+    if (key.includes('tv') || key.includes('display') || key.includes('monitor')) return 'fa-tv';
+    if (key.includes('apparel') || key.includes('cloth') || key.includes('fashion')) return 'fa-shirt';
+    if (key.includes('food') || key.includes('grocery') || key.includes('beverage')) return 'fa-basket-shopping';
+    return 'fa-tag';
 }
 
 function updateFinancialsUI() {
@@ -10548,11 +10692,11 @@ function updateFinancialsUI() {
             catAlloc.forEach(c => {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td style="padding: 0.75rem 0.5rem; font-weight: 500; color: var(--text-primary);"><i class="fa-solid fa-folder-open" style="color: var(--accent-primary); margin-right: 0.5rem; font-size: 0.85rem;"></i> ${c.category}</td>
-                    <td style="padding: 0.75rem 0.5rem; text-align: right; color: var(--text-secondary);">${c.units.toLocaleString()}</td>
-                    <td style="padding: 0.75rem 0.5rem; text-align: right; color: var(--text-primary); font-weight: 600;">${formatCurrency(c.capital_tied_up)}</td>
-                    <td style="padding: 0.75rem 0.5rem; text-align: right; color: var(--status-success); font-weight: 500;">${formatCurrency(c.retail_value)}</td>
-                    <td style="padding: 0.75rem 0.5rem; text-align: right; color: var(--accent-secondary); font-weight: 600;">${c.margin_pct.toFixed(1)}%</td>
+                    <td style="padding: 0.75rem 1rem; text-align: left; font-weight: 500; color: var(--text-primary);"><i class="fa-solid ${getCategoryIconClass(c.category)}" style="color: var(--accent-primary); margin-right: 0.5rem; font-size: 0.85rem; width: 1rem; text-align: center;"></i> ${c.category}</td>
+                    <td style="padding: 0.75rem 1rem; text-align: left; color: var(--text-secondary);">${c.units.toLocaleString()}</td>
+                    <td style="padding: 0.75rem 1rem; text-align: left; color: var(--text-primary); font-weight: 600;">${formatCurrency(c.capital_tied_up)}</td>
+                    <td style="padding: 0.75rem 1rem; text-align: left; color: var(--status-success); font-weight: 500;">${formatCurrency(c.retail_value)}</td>
+                    <td style="padding: 0.75rem 1rem; text-align: left; color: var(--accent-secondary); font-weight: 600;">${c.margin_pct.toFixed(1)}%</td>
                 `;
                 tableBody.appendChild(tr);
             });
@@ -10582,29 +10726,25 @@ function updateFinancialsUI() {
                 datasets: [{
                     data: categoryData,
                     backgroundColor: [
-                        'rgba(139, 92, 246, 0.7)',
-                        'rgba(59, 130, 246, 0.7)',
-                        'rgba(16, 185, 129, 0.7)',
-                        'rgba(245, 158, 11, 0.7)',
-                        'rgba(239, 68, 68, 0.7)'
+                        '#0a84ff',
+                        '#5e5ce6',
+                        '#30d158',
+                        '#64d2ff',
+                        '#ff9f0a'
                     ],
-                    borderColor: 'rgba(255, 255, 255, 0.1)',
-                    borderWidth: 1,
+                    borderColor: document.body.classList.contains('light-mode') ? '#f0fdf4' : '#111114',
+                    borderWidth: 2,
+                    borderRadius: 4,
+                    spacing: 2,
                     hoverOffset: 4
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                cutout: '74%',
                 plugins: {
-                    legend: {
-                        position: 'bottom',
-                        labels: {
-                            color: '#ffffff',
-                            font: { family: "'Outfit', sans-serif", size: 10 },
-                            boxWidth: 10
-                        }
-                    },
+                    legend: { display: false },
                     tooltip: {
                         callbacks: {
                             label: function(context) {
@@ -10615,6 +10755,24 @@ function updateFinancialsUI() {
                 }
             }
         });
+
+        const legendContainer = document.getElementById('financialsCategoryLegend');
+        if (legendContainer) {
+            const sliceColors = financialsCategoryChartInstance.data.datasets[0].backgroundColor;
+            legendContainer.innerHTML = '';
+            categoryLabels.forEach((lbl, idx) => {
+                const li = document.createElement('li');
+                li.className = 'fin-doughnut-legend-item';
+                const dotColor = sliceColors[idx % sliceColors.length];
+                li.innerHTML = `<span class="fin-doughnut-legend-dot" style="background:${dotColor};"></span><span>${lbl}</span>`;
+                li.addEventListener('click', () => {
+                    financialsCategoryChartInstance.toggleDataVisibility(idx);
+                    financialsCategoryChartInstance.update();
+                    li.classList.toggle('is-hidden');
+                });
+                legendContainer.appendChild(li);
+            });
+        }
     }
     
     // ----------------------------------------
@@ -10633,6 +10791,7 @@ function updateFinancialsUI() {
             spendData.push(0);
         }
         
+        const isLightSpend = document.body.classList.contains('light-mode');
         financialsSpendChartInstance = new Chart(spendCtx, {
             type: 'bar',
             data: {
@@ -10640,10 +10799,12 @@ function updateFinancialsUI() {
                 datasets: [{
                     label: 'Procurement Outflow',
                     data: spendData,
-                    backgroundColor: 'rgba(16, 185, 129, 0.55)',
-                    borderColor: '#10b981',
-                    borderWidth: 1.5,
-                    borderRadius: 4
+                    backgroundColor: isLightSpend ? 'rgba(0, 113, 227, 0.82)' : 'rgba(10, 132, 255, 0.85)',
+                    borderColor: isLightSpend ? '#0071e3' : '#0a84ff',
+                    borderWidth: 0,
+                    borderRadius: 6,
+                    borderSkipped: false,
+                    maxBarThickness: 32
                 }]
             },
             options: {
@@ -10651,10 +10812,10 @@ function updateFinancialsUI() {
                 maintainAspectRatio: false,
                 scales: {
                     y: {
-                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        grid: { color: isLightSpend ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.05)' },
                         ticks: {
-                            color: 'rgba(255, 255, 255, 0.5)',
-                            font: { family: "'Outfit', sans-serif" },
+                            color: isLightSpend ? '#000000' : 'rgba(255, 255, 255, 0.5)',
+                            font: { family: "'Outfit', sans-serif", size: 12, weight: '600' },
                             callback: function(value) {
                                 return getCurrencySymbol() + value.toLocaleString();
                             }
@@ -10663,8 +10824,8 @@ function updateFinancialsUI() {
                     x: {
                         grid: { display: false },
                         ticks: {
-                            color: 'rgba(255, 255, 255, 0.5)',
-                            font: { family: "'Outfit', sans-serif" }
+                            color: isLightSpend ? '#000000' : 'rgba(255, 255, 255, 0.5)',
+                            font: { family: "'Outfit', sans-serif", size: 12, weight: '600' }
                         }
                     }
                 },
@@ -10702,9 +10863,19 @@ function updateRoiSliderFill(slider) {
     const val = !isNaN(parseFloat(slider.value)) ? parseFloat(slider.value) : 1.4;
     const pct = Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100));
     const isLight = document.body && document.body.classList.contains('light-mode');
-    
-    // In dark mode: white track fill till pointer, remaining part transparent
-    // Always update slider track fill in real-time while pointer is moving
+    const fillColor = isLight ? '#6d28d9' : '#ffffff';
+    const trackColor = isLight ? '#e4e4e7' : 'rgba(255, 255, 255, 0.16)';
+    slider.style.setProperty('--roi-slider-fill', `${pct}%`);
+    slider.style.setProperty('background', `linear-gradient(to right, ${fillColor} 0%, ${fillColor} ${pct}%, ${trackColor} ${pct}%, ${trackColor} 100%)`, 'important');
+}
+
+function simulateROI() {
+    const slider = document.getElementById('roiBufferSlider');
+    if (!slider) return;
+    const M = !isNaN(parseFloat(slider.value)) ? parseFloat(slider.value) : 1.4;
+    const valBadge = document.getElementById('roiSliderVal');
+    if (valBadge) valBadge.innerText = `${M.toFixed(1)}x`;
+
     updateRoiSliderFill(slider);
     
     // Baseline KPIs from cache or robust fallbacks in case cache is loading or in demo mode
@@ -11023,94 +11194,89 @@ async function loadDependencyGraphData() {
     }
 }
 
+function getProgressIntensityTier(score) {
+    if (score >= 80) return 'critical';
+    if (score >= 60) return 'high';
+    if (score >= 35) return 'medium';
+    return 'low';
+}
+
+function buildSegmentedProgressHtml(score, label) {
+    const clamped = Math.max(0, Math.min(100, Number(score) || 0));
+    const tier = getProgressIntensityTier(clamped);
+    const totalTicks = 22;
+    const filledTicks = Math.round((clamped / 100) * totalTicks);
+    let ticksHtml = '';
+    for (let i = 0; i < totalTicks; i++) {
+        const activeClass = i < filledTicks ? `is-filled is-${tier}` : '';
+        ticksHtml += `<span class="fin-seg-tick ${activeClass}"></span>`;
+    }
+    return `
+        <div class="fin-seg-wrapper">
+            <div class="fin-seg-label">${label}</div>
+            <div class="fin-seg-row">
+                <div class="fin-seg-track" role="progressbar" aria-valuenow="${clamped}" aria-valuemin="0" aria-valuemax="100">
+                    ${ticksHtml}
+                </div>
+                <span class="fin-seg-pct is-${tier}">${clamped}%</span>
+            </div>
+        </div>
+    `;
+}
+
 function renderDependencyGraphUI(data) {
     const supplierList = document.getElementById('supplierBottleneckList');
     const vulnerableList = document.getElementById('vulnerableSkusList');
-    
     if (!supplierList || !vulnerableList) return;
-    
-    // Render Bottlenecks
     const bottlenecks = data.bottlenecks || [];
     supplierList.innerHTML = '';
-    
     if (bottlenecks.length === 0) {
-        supplierList.innerHTML = '<p style="color: var(--text-muted); font-size: 0.85rem; font-style: italic; padding: 1rem; text-align: center;">No critical supplier bottlenecks detected in the network.</p>';
+        supplierList.innerHTML = '<p class="fin-empty-note" style="text-align: center;">No critical supplier bottlenecks detected in the network.</p>';
     } else {
         bottlenecks.forEach(b => {
             const card = document.createElement('div');
-            card.style.background = 'rgba(255,255,255,0.02)';
-            card.style.border = '1px solid rgba(255,255,255,0.05)';
-            card.style.borderRadius = 'var(--radius-md)';
-            card.style.padding = '0.75rem 1rem';
-            card.style.marginBottom = '0.75rem';
-            
+            card.className = 'fin-graph-node-card';
             const badgeClass = b.risk_tier === 'Critical' ? 'danger' : b.risk_tier === 'Medium' ? 'warning' : 'neutral';
-            
             card.innerHTML = `
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
                     <span style="font-weight: 600; color: var(--text-primary); font-size: 0.9rem;">${b.name}</span>
-                    <span class="badge ${badgeClass}" style="font-size: 0.68rem; border-radius: 4px; padding: 0.15rem 0.35rem;">${b.risk_tier} Risk</span>
+                    <span class="badge ${badgeClass}" style="font-size: 0.68rem; border-radius: 99px; padding: 0.18rem 0.55rem;">${b.risk_tier} Risk</span>
                 </div>
-                <div style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                <div style="font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 0.45rem; display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
                     <span>Supplies: <strong>${b.supplied_skus_count} SKUs</strong> (${b.supplied_skus_pct}%)</span>
                     <span>Tied Capital: <strong>${formatCurrency(b.portfolio_value)}</strong> (${b.portfolio_value_pct}%)</span>
                 </div>
-                <div style="font-size: 0.75rem; color: var(--status-danger); margin-bottom: 0.75rem;">
+                <div style="font-size: 0.76rem; color: var(--status-danger); margin-bottom: 0.75rem;">
                     <i class="fa-solid fa-triangle-exclamation"></i> Demand Value at Risk: <strong>${formatCurrency(b.demand_at_risk)}</strong>
                 </div>
-                
-                <!-- Progress bar for bottleneck index -->
-                <div style="background: rgba(255,255,255,0.05); height: 6px; border-radius: 99px; overflow: hidden; position: relative;">
-                    <div style="background: ${b.risk_tier === 'Critical' ? 'var(--status-danger)' : b.risk_tier === 'Medium' ? 'var(--status-warning)' : 'var(--status-success)'}; width: ${b.bottleneck_score}%; height: 100%; border-radius: 99px;"></div>
-                </div>
-                <div style="display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--text-muted); margin-top: 0.25rem;">
-                    <span>Bottleneck Dependency Index</span>
-                    <span>${b.bottleneck_score}%</span>
-                </div>
+                ${buildSegmentedProgressHtml(b.bottleneck_score, 'Bottleneck Dependency Index')}
             `;
             supplierList.appendChild(card);
         });
     }
-    
-    // Render Vulnerable SKUs
     const vulnerabilities = data.vulnerabilities || [];
     vulnerableList.innerHTML = '';
-    
     if (vulnerabilities.length === 0) {
-        vulnerableList.innerHTML = '<p style="color: var(--text-muted); font-size: 0.85rem; font-style: italic; padding: 1rem; text-align: center;">No critical item vulnerabilities detected in the network.</p>';
+        vulnerableList.innerHTML = '<p class="fin-empty-note" style="text-align: center;">No critical item vulnerabilities detected in the network.</p>';
     } else {
         vulnerabilities.forEach(v => {
             const card = document.createElement('div');
-            card.style.background = 'rgba(255,255,255,0.02)';
-            card.style.border = '1px solid rgba(255,255,255,0.05)';
-            card.style.borderRadius = 'var(--radius-md)';
-            card.style.padding = '0.75rem 1rem';
-            card.style.marginBottom = '0.75rem';
-            
+            card.className = 'fin-graph-node-card';
             const statusClass = v.status === 'Out of Stock' ? 'danger' : 'warning';
-            
             card.innerHTML = `
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.35rem;">
                     <span style="font-weight: 600; color: var(--text-primary); font-size: 0.9rem;">${v.name}</span>
-                    <span class="badge ${statusClass}" style="font-size: 0.68rem; border-radius: 4px; padding: 0.15rem 0.35rem;">${v.status}</span>
+                    <span class="badge ${statusClass}" style="font-size: 0.68rem; border-radius: 99px; padding: 0.18rem 0.55rem;">${v.status}</span>
                 </div>
-                <div style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+                <div style="font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 0.45rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
                     <span>SKU: <code style="color: var(--status-success);">${v.sku}</code></span>
                     <span>Supplier: <strong>${v.supplier}</strong></span>
                 </div>
-                <div style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                <div style="font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 0.65rem; display: flex; justify-content: space-between;">
                     <span>Lead Time: <strong>${v.lead_time} days</strong></span>
                     <span>Revenue Loss Risk: <strong style="color: var(--status-danger);">${formatCurrency(v.potential_revenue_loss)}</strong></span>
                 </div>
-                
-                <!-- Progress bar for vulnerability score -->
-                <div style="background: rgba(255,255,255,0.05); height: 6px; border-radius: 99px; overflow: hidden; position: relative;">
-                    <div style="background: ${v.vulnerability_score > 50 ? 'var(--status-danger)' : 'var(--status-warning)'}; width: ${Math.min(100, v.vulnerability_score)}%; height: 100%; border-radius: 99px;"></div>
-                </div>
-                <div style="display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--text-muted); margin-top: 0.25rem;">
-                    <span>Supply Chain Vulnerability Rating</span>
-                    <span>${v.vulnerability_score}%</span>
-                </div>
+                ${buildSegmentedProgressHtml(v.vulnerability_score, 'Supply Chain Vulnerability Rating')}
             `;
             vulnerableList.appendChild(card);
         });

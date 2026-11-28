@@ -23,19 +23,19 @@
     --color-text-secondary: #626B80;
     --color-text-muted: #9299AA;
 
-    /* Base Palette (Dark fallback) */
-    --bg-base: #0d0d0d;
-    --bg-glass: #141416;
-    --bg-glass-floating: #1c1c20;
-    --bg-glass-secondary: #141416;
-    --bg-glass-subtle: #111113;
-    --bg-glass-hover: #1e1e21;
+    /* Base Palette (Dark fallback & Apple Liquid Glass Engine) */
+    --bg-base: #07090e;
+    --bg-glass: rgba(18, 24, 38, 0.62);
+    --bg-glass-floating: rgba(28, 36, 54, 0.72);
+    --bg-glass-secondary: rgba(22, 28, 45, 0.58);
+    --bg-glass-subtle: rgba(18, 22, 38, 0.45);
+    --bg-glass-hover: rgba(30, 38, 60, 0.72);
     --bg-dropdown: #141416;
-    --backdrop-filter: none;
+    --backdrop-filter: blur(28px) saturate(190%);
 
     --text-primary: #ffffff;
-    --text-secondary: #ffffff;
-    --text-muted: #ffffff;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
 
     --accent-primary: #8b5cf6;
     --accent-secondary: #3b82f6;
@@ -58,9 +58,9 @@
     --radius-2xl: 24px;
     --radius-full: 9999px;
 
-    --border-glass: 1px solid rgba(255, 255, 255, 0.08);
-    --border-glass-floating: 1px solid rgba(255, 255, 255, 0.12);
-    --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    --border-glass: 1px solid rgba(255, 255, 255, 0.09);
+    --border-glass-floating: 1px solid rgba(255, 255, 255, 0.14);
+    --shadow-glass: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
     --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.15);
     --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.20);
     --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.30);
@@ -103,13 +103,14 @@
 }
 
 body.light-mode {
-    /* 1. Global Background Colors */
-    --bg-base: #F7F8FC;
-    --bg-secondary: #F0F2FA;
-    --bg-section: #EEF0FA;
+    /* 1. Global Background Colors — Pure White Nothing OS Canvas */
+    --bg-base: #ffffff;
+    --bg-secondary: #ffffff;
+    --bg-section: #ffffff;
     --bg-surface: #FFFFFF;
     --bg-surface-elevated: #FFFFFF;
-    --bg-dropdown: rgba(255, 255, 255, 0.95);
+    --bg-dropdown: #FFFFFF;
+    --body-bg-image: none;
 
     /* 2. Apple Liquid Glass Variables (4-Tier System) */
     --bg-glass: rgba(255, 255, 255, 0.65); /* Tier 1: Primary Glass */
@@ -122,8 +123,8 @@ body.light-mode {
 
     /* 3. Primary and Secondary Text Colors */
     --text-primary: #171A2B;
-    --text-secondary: #626B80;
-    --text-muted: #9299AA;
+    --text-secondary: #3f3f46;
+    --text-muted: #52525b;
     --text-on-accent: #FFFFFF;
 
     /* 4. Accent Colors */
@@ -13923,4 +13924,1845 @@ body.light-mode #toggle-all-drivers:hover {
 
 .rop-mode-btn.active {
     font-weight: 600;
+}
+
+/* ==========================================================================
+   FINANCIALS PAGE ONLY — Apple Liquid XDR & Pearl Design System
+   Strictly Scoped to #financialsView | Zero AI Slop | Light & Dark Optimized
+   ========================================================================== */
+
+/* Page-wide Architectural Texture (Strictly scoped to Financials view) */
+body.view-financials::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 30%, #000000 40%, transparent 100%);
+}
+
+body.view-financials::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+}
+
+body.light-mode.view-financials::before {
+    background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+}
+
+body.light-mode.view-financials::after {
+    opacity: 0.024;
+}
+
+#financialsView {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 0 0 2.5rem 0;
+    background: transparent;
+    --fin-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --fin-surface: rgba(24, 25, 32, 0.88);
+    --fin-surface-hover: rgba(32, 34, 44, 0.94);
+    --fin-tray: rgba(255, 255, 255, 0.055);
+    --fin-card: rgba(255, 255, 255, 0.075);
+    --fin-border: rgba(255, 255, 255, 0.14);
+    --fin-border-hover: rgba(255, 255, 255, 0.24);
+    --fin-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+    --fin-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.72);
+    --fin-shadow-hover: 0 20px 44px -14px rgba(0, 0, 0, 0.85);
+    --fin-blur: blur(28px) saturate(165%);
+    --fin-text-1: #ffffff;
+    --fin-text-2: #cbd5e1;
+    --fin-text-3: #94a3b8;
+    --fin-accent: #38bdf8;
+    --fin-positive: #34d399;
+    --fin-danger: #fb7185;
+    --fin-warning: #fbbf24;
+    --fin-divider: rgba(255, 255, 255, 0.12);
+    --fin-track: rgba(255, 255, 255, 0.14);
+    --fin-field: rgba(255, 255, 255, 0.07);
+}
+
+body.light-mode #financialsView {
+    background: transparent;
+    --fin-surface: #ffffff;
+    --fin-surface-hover: #ffffff;
+    --fin-tray: #ffffff;
+    --fin-card: #ffffff;
+    --fin-border: #27272a;
+    --fin-border-hover: #111111;
+    --fin-specular: none;
+    --fin-shadow: none;
+    --fin-shadow-hover: none;
+    --fin-text-1: #000000;
+    --fin-text-2: #18181b;
+    --fin-text-3: #3f3f46;
+    --fin-accent: #ff5500;
+    --fin-positive: #15803d;
+    --fin-danger: #dc2626;
+    --fin-warning: #b45309;
+    --fin-divider: #52525b;
+    --fin-track: #e4e4e7;
+    --fin-field: #ffffff;
+}
+
+/* Safe Apple Entrance Animation (Never traps elements at opacity: 0) */
+@keyframes finSectionFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#financialsView .fin-reveal {
+    opacity: 1;
+    transform: none;
+    animation: finSectionFadeIn 0.48s var(--fin-ease) both;
+    animation-delay: var(--fin-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #financialsView .fin-reveal {
+        animation: none;
+    }
+}
+
+/* Editorial Header */
+#financialsView .fin-page-header {
+    margin-bottom: 0.25rem;
+    padding: 0.15rem 0.1rem;
+}
+
+#financialsView .fin-kicker {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fin-text-3);
+    margin-bottom: 0.4rem;
+}
+
+#financialsView .fin-page-header h1 {
+    font-size: clamp(1.7rem, 2.3vw, 2.15rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    margin: 0 0 0.35rem 0;
+    color: var(--fin-text-1);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+#financialsView .fin-page-header .subtitle {
+    font-size: 0.94rem;
+    color: var(--fin-text-2);
+    font-weight: 400;
+    margin: 0;
+}
+
+/* Unified Surfaces (Overrides legacy .glass-panel and body.light-mode .kpi-card) */
+#financialsView .glass-panel,
+body.light-mode #financialsView .glass-panel,
+#financialsView .kpi-card,
+body.light-mode #financialsView .kpi-card {
+    background: var(--fin-surface) !important;
+    backdrop-filter: var(--fin-blur) !important;
+    -webkit-backdrop-filter: var(--fin-blur) !important;
+    border: 1px solid var(--fin-border) !important;
+    border-radius: 20px !important;
+    box-shadow: var(--fin-shadow), var(--fin-specular) !important;
+    transition: transform 0.3s var(--fin-ease), box-shadow 0.3s var(--fin-ease), border-color 0.3s var(--fin-ease), background 0.3s var(--fin-ease) !important;
+}
+
+/* KPI Row */
+#financialsView .financials-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin-bottom: 0;
+}
+
+#financialsView .fin-kpi-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0 !important;
+    padding: 1.35rem 1.45rem !important;
+    border-radius: 16px !important;
+    background: #f4f4f6 !important;
+    border: 1.5px solid #a1a1aa !important;
+}
+
+#financialsView #kpiCapitalTiedCard.fin-kpi-card {
+    background: #eef2ff !important;
+    border-color: #a5b4fc !important;
+}
+
+#financialsView #kpiRetailValCard.fin-kpi-card {
+    background: #f0fdf4 !important;
+    border-color: #86efac !important;
+}
+
+#financialsView #kpiRevAtRiskCard.fin-kpi-card {
+    background: #fff7ed !important;
+    border-color: #fdba74 !important;
+}
+
+#financialsView #kpiPoSpendCard.fin-kpi-card {
+    background: #eff6ff !important;
+    border-color: #93c5fd !important;
+}
+
+body.light-mode #financialsView .fin-search-section {
+    background: #f5f3ff !important;
+    border-color: #c4b5fd !important;
+}
+
+body.light-mode #financialsView .fin-search-section .fin-meta-tag {
+    background: #ddd6fe !important;
+    color: #4c1d95 !important;
+    border: 1px solid #a78bfa !important;
+}
+
+body.light-mode #financialsView .fin-graph-section {
+    background: #fffbeb !important;
+    border-color: #fde68a !important;
+}
+
+body.light-mode #financialsView .fin-graph-section .fin-meta-tag {
+    background: #ffffff;
+    color: #92400e;
+}
+
+body.light-mode #financialsView .fin-chart-card {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+}
+
+body.light-mode #financialsView .fin-matrix-card {
+    background: #f0f9ff !important;
+    border-color: #bae6fd !important;
+}
+
+body.light-mode #financialsView .fin-roi-card {
+    background: #faf5ff !important;
+    border-color: #d8b4fe !important;
+}
+
+body.light-mode #financialsView .fin-roi-card .fin-meta-tag {
+    background: #ffffff;
+    color: #6b21a8;
+}
+
+#financialsView .fin-kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: #71717a !important;
+}
+
+#financialsView .fin-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.45rem;
+}
+
+#financialsView .fin-kpi-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.03rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #111111;
+}
+
+/* Force inline positioning so tooltip icon NEVER overlaps glyph box */
+#financialsView .fin-kpi-card .info-tooltip.fin-tooltip {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+#financialsView .fin-tooltip i {
+    color: #71717a !important;
+    font-size: 0.9rem;
+}
+
+#financialsView .fin-tooltip:hover i {
+    color: #ff5500 !important;
+}
+
+#financialsView .fin-kpi-glyph {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #111111;
+    background: #ffffff;
+    border: 1.5px solid #52525b;
+    flex-shrink: 0;
+}
+
+#financialsView .fin-kpi-glyph svg {
+    width: 21px;
+    height: 21px;
+}
+
+#financialsView .fin-glyph-risk {
+    color: #ffffff;
+    background: #ff5500;
+    border-color: #ff5500;
+}
+
+#financialsView #kpiCapitalTiedCard .fin-kpi-glyph {
+    background: #e0e7ff;
+    border-color: #818cf8;
+    color: #3730a3;
+}
+
+#financialsView #kpiRetailValCard .fin-kpi-glyph {
+    background: #dcfce7;
+    border-color: #4ade80;
+    color: #166534;
+}
+
+#financialsView #kpiPoSpendCard .fin-kpi-glyph {
+    background: #dbeafe;
+    border-color: #60a5fa;
+    color: #1e40af;
+}
+
+#financialsView .fin-kpi-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding-top: 0.25rem;
+}
+
+#financialsView .fin-kpi-value {
+    font-size: clamp(1.75rem, 2.25vw, 2.1rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.035em !important;
+    font-variant-numeric: tabular-nums;
+    color: #000000 !important;
+    line-height: 1.08;
+    margin: 0;
+}
+
+#financialsView .fin-value-danger {
+    color: #dc2626 !important;
+}
+
+#financialsView .fin-kpi-sub {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #3f3f46;
+    line-height: 1.3;
+}
+
+#financialsView .fin-kpi-card-risk .fin-kpi-sub {
+    color: #dc2626;
+    opacity: 1;
+}
+
+/* Section Cards */
+#financialsView .fin-section-card {
+    padding: 1.65rem !important;
+    margin-bottom: 0 !important;
+}
+
+#financialsView .fin-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+}
+
+#financialsView .fin-header-compact {
+    margin-bottom: 1.15rem;
+}
+
+#financialsView .fin-section-title-group h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--fin-text-1);
+    margin: 0;
+}
+
+#financialsView .fin-section-title-group .info-tooltip.fin-tooltip {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+}
+
+#financialsView .fin-section-desc {
+    font-size: 0.88rem;
+    color: var(--fin-text-2);
+    margin: 0.25rem 0 0 0;
+    line-height: 1.45;
+}
+
+#financialsView .fin-meta-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.78rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #3f3f46;
+    background: #f4f4f6;
+    border: none;
+}
+
+/* Search Bar */
+#financialsView .fin-pill-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.35rem 0.35rem 0.35rem 1rem;
+    border-radius: 14px;
+    background: var(--fin-field);
+    border: 1px solid var(--fin-divider);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+#financialsView .fin-pill-search-bar:focus-within {
+    border-color: var(--fin-accent);
+    box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.16);
+}
+
+#financialsView .fin-search-leading-icon {
+    color: var(--fin-text-3);
+    font-size: 0.88rem;
+    flex-shrink: 0;
+}
+
+#financialsView .fin-search-input {
+    flex: 1;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0.55rem 0.35rem !important;
+    font-size: 0.9rem !important;
+    color: var(--fin-text-1) !important;
+    outline: none !important;
+    margin: 0 !important;
+}
+
+#financialsView .fin-search-input::placeholder {
+    color: var(--fin-text-3);
+}
+
+#financialsView .fin-search-btn {
+    border-radius: 10px !important;
+    padding: 0.58rem 1.25rem !important;
+    font-size: 0.84rem !important;
+    font-weight: 500 !important;
+    border: none !important;
+    cursor: pointer;
+    background: var(--fin-accent) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    transition: opacity 0.2s ease, transform 0.2s var(--fin-ease) !important;
+}
+
+#financialsView .fin-search-btn:hover {
+    opacity: 0.92;
+}
+
+/* Search Results */
+#financialsView .fin-search-results {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-top: 1px solid var(--fin-divider);
+    padding-top: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+#financialsView .fin-semantic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1.25rem;
+    width: 100%;
+}
+
+#financialsView .fin-semantic-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#financialsView .fin-semantic-col-title {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fin-text-3);
+    border-bottom: 1px solid var(--fin-divider);
+    padding-bottom: 0.5rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+#financialsView .fin-semantic-card {
+    background: var(--fin-card) !important;
+    border: 1px solid var(--fin-divider) !important;
+    border-radius: 14px !important;
+    padding: 1rem !important;
+    box-shadow: none !important;
+}
+
+#financialsView .fin-semantic-items {
+    border-top: 1px solid var(--fin-divider);
+    border-bottom: 1px solid var(--fin-divider);
+    padding: 0.55rem 0;
+    margin-bottom: 0.75rem;
+}
+
+#financialsView .fin-semantic-reason {
+    font-size: 0.8rem;
+    color: var(--fin-text-2);
+    line-height: 1.45;
+    margin-bottom: 0.75rem;
+    background: var(--fin-tray);
+    padding: 0.55rem 0.75rem;
+    border-radius: 10px;
+}
+
+/* Supply Chain Trays */
+#financialsView .fin-graph-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.15rem;
+}
+
+#financialsView .fin-tray-panel {
+    background: var(--fin-tray) !important;
+    border: 1px solid var(--fin-divider) !important;
+    border-radius: 16px !important;
+    padding: 1.2rem !important;
+    box-shadow: none !important;
+}
+
+#financialsView .fin-tray-heading {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--fin-text-1);
+    margin: 0 0 0.9rem 0;
+    letter-spacing: -0.01em;
+}
+
+#financialsView .fin-tray-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#financialsView .fin-empty-note {
+    color: var(--fin-text-3);
+    font-size: 0.83rem;
+    margin: 0;
+    padding: 0.6rem 0.1rem;
+}
+
+#financialsView .fin-graph-node-card {
+    background: var(--fin-card);
+    border: 1px solid var(--fin-divider);
+    border-radius: 13px;
+    padding: 0.9rem 1rem;
+    transition: border-color 0.2s ease, transform 0.25s var(--fin-ease);
+}
+
+#financialsView .fin-graph-node-card:hover {
+    border-color: var(--fin-border-hover);
+    transform: translateY(-1px);
+}
+
+#financialsView .fin-progress-track {
+    background: var(--fin-track);
+    height: 4px;
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Segmented Vertical Pill-Tick Progress Bar (AGFlow / Nothing OS Inspired) */
+#financialsView .fin-seg-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    margin-top: 0.2rem;
+}
+
+#financialsView .fin-seg-label {
+    font-size: 0.71rem;
+    font-weight: 500;
+    color: #3f3f46;
+    letter-spacing: 0.01em;
+}
+
+#financialsView .fin-seg-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+#financialsView .fin-seg-track {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+#financialsView .fin-seg-tick {
+    flex: 1;
+    height: 16px;
+    border-radius: 999px;
+    background: #e4e4e7;
+    transition: background 0.25s ease;
+}
+
+#financialsView .fin-seg-tick.is-filled.is-critical {
+    background: #dc2626;
+}
+
+#financialsView .fin-seg-tick.is-filled.is-high {
+    background: #ff5500;
+}
+
+#financialsView .fin-seg-tick.is-filled.is-medium {
+    background: #f59e0b;
+}
+
+#financialsView .fin-seg-tick.is-filled.is-low {
+    background: #16a34a;
+}
+
+#financialsView .fin-seg-pct {
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    min-width: 36px;
+    text-align: right;
+    color: #111111;
+}
+
+#financialsView .fin-seg-pct.is-critical {
+    color: #dc2626;
+}
+
+#financialsView .fin-seg-pct.is-high {
+    color: #ea580c;
+}
+
+#financialsView .fin-seg-pct.is-medium {
+    color: #d97706;
+}
+
+#financialsView .fin-seg-pct.is-low {
+    color: #15803d;
+}
+
+/* Charts Grid */
+#financialsView .financials-charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.55fr;
+    gap: 1.15rem;
+    margin-bottom: 0;
+}
+
+#financialsView .fin-chart-canvas-wrap {
+    position: relative;
+    height: 265px;
+}
+
+#financialsView .fin-chart-doughnut-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 1.5rem;
+}
+
+#financialsView .fin-doughnut-canvas-box {
+    position: relative;
+    width: 225px;
+    height: 225px;
+    flex-shrink: 0;
+}
+
+#financialsView .fin-doughnut-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+#financialsView .fin-doughnut-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #000000;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 0.15s ease;
+}
+
+#financialsView .fin-doughnut-legend-item.is-hidden {
+    opacity: 0.4;
+    text-decoration: line-through;
+}
+
+#financialsView .fin-doughnut-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Bottom Matrix + ROI Grid */
+#financialsView .financials-bottom-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 1.15rem;
+    margin-bottom: 0;
+}
+
+#financialsView .fin-table-wrapper {
+    max-height: 720px;
+    overflow-y: auto;
+    border-radius: 14px;
+    background: var(--fin-tray);
+    border: 1px solid var(--fin-divider);
+}
+
+#financialsView .fin-matrix-table {
+    width: 100%;
+    text-align: left;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+#financialsView .fin-matrix-table th,
+#financialsView .fin-matrix-table td {
+    text-align: left !important;
+    padding: 0.75rem 1rem !important;
+}
+
+#financialsView .fin-matrix-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 0.8rem 1rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #111111 !important;
+    background: #e0f2fe !important;
+    border-bottom: 1.5px solid #bae6fd !important;
+}
+
+#financialsView .fin-matrix-table tbody td {
+    padding: 0.8rem 0.9rem;
+    font-size: 0.85rem;
+    color: var(--fin-text-1);
+    border-bottom: 1px solid var(--fin-divider);
+}
+
+#financialsView .fin-matrix-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#financialsView .fin-matrix-table tbody tr:hover {
+    background: var(--fin-card);
+}
+
+#financialsView .fin-table-empty {
+    text-align: center;
+    color: var(--fin-text-3) !important;
+    padding: 2.25rem !important;
+}
+
+/* ROI Buffer Optimizer */
+#financialsView .fin-roi-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    align-self: start;
+}
+
+#financialsView .fin-slider-group {
+    margin-top: 0.5rem;
+}
+
+#financialsView .fin-slider-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #111111;
+    margin-bottom: 0.7rem;
+}
+
+#financialsView .fin-slider-badge,
+body.light-mode #financialsView #roiSliderVal.fin-slider-badge {
+    font-weight: 700;
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+    color: #4c1d95 !important;
+    background: #ede9fe !important;
+    border: 1px solid #c4b5fd !important;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+}
+
+#financialsView #roiBufferSlider,
+body.light-mode #financialsView #roiBufferSlider {
+    width: 100%;
+    height: 6px !important;
+    border-radius: 999px !important;
+    border: none !important;
+    outline: none;
+    cursor: pointer;
+}
+
+#financialsView #roiBufferSlider::-webkit-slider-thumb,
+body.light-mode #financialsView #roiBufferSlider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px !important;
+    height: 16px !important;
+    border-radius: 50%;
+    background: #6d28d9 !important;
+    border: none !important;
+    box-shadow: 0 1px 4px rgba(109, 40, 217, 0.35) !important;
+    margin-top: -5px !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#financialsView #roiBufferSlider::-webkit-slider-thumb:hover,
+body.light-mode #financialsView #roiBufferSlider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    box-shadow: 0 2px 8px rgba(109, 40, 217, 0.45) !important;
+}
+
+#financialsView #roiBufferSlider::-moz-range-thumb,
+body.light-mode #financialsView #roiBufferSlider::-moz-range-thumb {
+    width: 16px !important;
+    height: 16px !important;
+    border-radius: 50%;
+    background: #6d28d9 !important;
+    border: none !important;
+    box-shadow: 0 1px 4px rgba(109, 40, 217, 0.35) !important;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#financialsView .fin-slider-scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--fin-text-3);
+    margin-top: 0.55rem;
+}
+
+#financialsView .fin-roi-summary-tray,
+body.light-mode #financialsView .fin-roi-summary-tray {
+    background: var(--fin-tray) !important;
+    border: 1px solid var(--fin-divider) !important;
+    border-radius: 16px !important;
+    padding: 1.05rem 1.2rem !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-shadow: none !important;
+}
+
+#financialsView .fin-roi-metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+#financialsView .fin-roi-metric-label {
+    color: var(--fin-text-2);
+}
+
+#financialsView .fin-roi-metric-val {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--fin-text-1);
+}
+
+#financialsView .fin-text-positive {
+    color: var(--fin-positive) !important;
+}
+
+#financialsView .fin-roi-metric-net {
+    border-top: 1px solid var(--fin-divider);
+    padding-top: 0.7rem;
+}
+
+#financialsView .fin-roi-metric-net-val {
+    font-weight: 600;
+    font-size: 0.94rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--fin-accent);
+}
+
+/* Responsive Breakpoints (Financials Only) */
+@media (max-width: 1200px) {
+    #financialsView .financials-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1024px) {
+    #financialsView .financials-charts-grid,
+    #financialsView .financials-bottom-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 640px) {
+    #financialsView {
+        padding: 1.15rem 1rem 2rem 1rem;
+        border-radius: 18px;
+    }
+
+    #financialsView .financials-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #financialsView .fin-pill-search-bar {
+        flex-wrap: wrap;
+        padding: 0.5rem;
+    }
+
+    #financialsView .fin-search-btn {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   TOP NAVBAR & UTILITY BAR — Nothing OS Inspired Light Hardware UI
+   Brushed silver bezel, crisp white bar, jet-black active pill, signal orange
+   ========================================================================== */
+
+@keyframes navHeaderEnter {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#topNavbar.top-navbar {
+    height: 76px;
+    padding: 12px 1.75rem 6px 1.75rem;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    animation: navHeaderEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#topNavbar .nothing-bar-shell {
+    width: 100%;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.15rem;
+    padding: 0 14px;
+    background: #f1f5f9;
+    border: 1.5px solid #94a3b8;
+    border-radius: 14px;
+    box-shadow: none;
+}
+
+#topNavbar .nothing-left-cluster {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    flex-shrink: 0;
+}
+
+#topNavbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #111111 !important;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+#topNavbar .logo:hover {
+    opacity: 0.82;
+}
+
+/* Signature Solid Black Rounded-Square Hardware Badge */
+#topNavbar .logo-icon {
+    width: 38px;
+    height: 38px;
+    padding: 7px;
+    border-radius: 10px;
+    background: #111111 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+#topNavbar .logo-icon img,
+body.light-mode #topNavbar .logo-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0) invert(1) !important;
+}
+
+/* Nothing OS Date + Tabular Clock Module */
+#topNavbar .nothing-clock-module {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-left: 0.95rem;
+    border-left: 1px solid #e4e4e7;
+}
+
+#topNavbar .nothing-date-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.15;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #71717a;
+}
+
+#topNavbar .nothing-date-stack span:first-child {
+    color: #111111;
+    font-weight: 600;
+}
+
+#topNavbar .nothing-clock-time {
+    font-size: 1.48rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: #111111;
+    line-height: 1;
+}
+
+#topNavbar .nothing-v-divider {
+    width: 1px;
+    height: 28px;
+    background: #e4e4e7;
+    flex-shrink: 0;
+}
+
+/* Center Navigation Pills — Directly on Pure White Bar (No Grey Wrapper) */
+@media (min-width: 993px) {
+    #topNavbar #mainNavMenu.nav-menu {
+        position: relative;
+        flex: 0 1 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        border: none;
+        margin-right: auto;
+    }
+
+    #topNavbar #navSlidingPill.nav-sliding-pill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        border-radius: 999px;
+        background: #ff5500 !important;
+        box-shadow: 0 2px 8px rgba(255, 85, 0, 0.28);
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0;
+        transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), width 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+        will-change: transform, width;
+    }
+
+    #topNavbar #mainNavMenu .nav-item {
+        position: relative;
+        z-index: 1;
+        height: 36px;
+        padding: 0 1.05rem;
+        gap: 0.48rem;
+        border-radius: 999px;
+        border: 1.5px solid #52525b !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: #000000 !important;
+        transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    #topNavbar #mainNavMenu .nav-item .nav-icon {
+        font-size: 0.82rem;
+        color: #000000 !important;
+        opacity: 1;
+    }
+
+    #topNavbar #mainNavMenu .nav-item:hover {
+        background: #f4f4f5 !important;
+        border-color: #000000 !important;
+        color: #000000 !important;
+    }
+
+    #topNavbar #mainNavMenu .nav-item.active {
+        background: transparent !important;
+        border-color: transparent !important;
+        color: #ffffff !important;
+    }
+
+    #topNavbar #mainNavMenu .nav-item.active .nav-icon {
+        opacity: 1;
+        color: #ffffff !important;
+    }
+}
+
+/* Right Actions: Notification + Nothing Status Profile Pill */
+#topNavbar .right-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+/* Notification Bell — White Box, Refined Dark Border & Solid Black Icon */
+#topNavbar .nav-circle-btn {
+    position: relative;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 9px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff !important;
+    border: 1.5px solid #52525b !important;
+    color: #000000 !important;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease !important;
+}
+
+#topNavbar .nav-circle-btn:hover {
+    background: #f4f4f5 !important;
+    transform: translateY(-1px);
+}
+
+#topNavbar #notificationBtn .notification-dot {
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff5500;
+    border: 1.5px solid #ffffff;
+    box-shadow: none;
+    pointer-events: none;
+}
+
+/* Profile Pill — White Box, Refined Dark Border & Solid Black Text */
+#topNavbar .nav-profile-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 36px;
+    padding: 0 13px 0 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    background: #ffffff;
+    border: 1.5px solid #52525b;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#topNavbar .nav-profile-pill:hover {
+    background: #f4f4f5;
+    transform: translateY(-1px);
+}
+
+#topNavbar .nothing-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    flex-shrink: 0;
+}
+
+#topNavbar .nav-avatar-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1.5px solid #111111;
+}
+
+#topNavbar .nav-avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+#topNavbar .user-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
+    line-height: 1;
+}
+
+#topNavbar .user-name {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #000000;
+}
+
+#topNavbar .user-role {
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: #3f3f46;
+}
+
+#topNavbar .nav-profile-chevron {
+    font-size: 0.68rem;
+    color: #000000;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#topNavbar .user-profile-container:hover .nav-profile-chevron {
+    transform: rotate(180deg);
+}
+
+/* Header Dropdowns */
+#topNavbar .nav-dropdown-panel {
+    background: #ffffff !important;
+    border: 1px solid #d4d4d8 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 14px 36px -8px rgba(15, 23, 42, 0.14) !important;
+}
+
+#topNavbar .nav-dropdown-item {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.84rem;
+    border-radius: 10px;
+    color: #18181b !important;
+    margin-bottom: 0.15rem;
+}
+
+#topNavbar .nav-dropdown-item:hover {
+    background: #f4f4f5 !important;
+}
+
+#topNavbar .nav-dropdown-danger {
+    color: #dc2626 !important;
+}
+
+/* Dataset Status & Upload Button inside Floating Navbar (Left of Divider) */
+#topNavbar .nothing-dataset-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+/* File Name Box — White Box, Refined Dark Border & Solid Black Text */
+#topNavbar #uploadedFileIndicator.uploaded-file-pill {
+    height: 36px;
+    padding: 0 0.45rem 0 0.8rem !important;
+    border-radius: 9px !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    background: #ffffff !important;
+    border: 1.5px solid #52525b !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+}
+
+#topNavbar #uploadedFileIndicator .file-status-dot {
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    background: #22c55e;
+    flex-shrink: 0;
+}
+
+#topNavbar #uploadedFileIndicator.uploaded-file-pill > .fa-file-csv {
+    color: #000000 !important;
+    font-size: 0.82rem;
+}
+
+#topNavbar #uploadedFileIndicator.uploaded-file-pill span,
+#topNavbar #uploadedFileIndicator.uploaded-file-pill #uploadedFileName {
+    color: #000000 !important;
+    font-weight: 600 !important;
+    max-width: 150px;
+}
+
+#topNavbar #uploadedFileIndicator .file-clear-btn {
+    width: auto;
+    height: auto;
+    padding: 2px 4px;
+    border-radius: 4px;
+    border: none;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+#topNavbar #uploadedFileIndicator .file-clear-btn i {
+    color: #000000 !important;
+    font-size: 0.82rem;
+    margin: 0 !important;
+}
+
+#topNavbar #uploadedFileIndicator .file-clear-btn:hover {
+    background: transparent;
+    transform: scale(1.15);
+}
+
+#topNavbar #uploadedFileIndicator .file-clear-btn:hover i {
+    color: #ff5500 !important;
+}
+
+#topNavbar #uploadCsvBtn.primary-btn {
+    height: 36px;
+    padding: 0 1.05rem !important;
+    border-radius: 9px !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1.5px solid #52525b !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+}
+
+#topNavbar #uploadCsvBtn.primary-btn i,
+#topNavbar #uploadCsvBtn.primary-btn span {
+    color: #000000 !important;
+    font-size: 0.82rem;
+}
+
+#topNavbar #uploadCsvBtn.primary-btn:hover {
+    background: #ff5500 !important;
+    border-color: #ff5500 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+}
+
+#topNavbar #uploadCsvBtn.primary-btn:hover i,
+#topNavbar #uploadCsvBtn.primary-btn:hover span {
+    color: #ffffff !important;
+}
+
+/* Square Search Toggle Box — White Box, Refined Dark Border & Solid Black Icon */
+#topNavbar .nav-square-search-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #ffffff;
+    border: 1.5px solid #52525b;
+    color: #000000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.88rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+#topNavbar .nav-square-search-btn:hover {
+    background: #f4f4f5;
+}
+
+#topNavbar .nav-square-search-btn.active {
+    background: #ff5500;
+    border-color: #ff5500;
+    color: #ffffff;
+}
+
+@media (max-width: 1320px) {
+    #topNavbar #uploadedFileIndicator.uploaded-file-pill #uploadedFileName {
+        max-width: 105px;
+    }
+}
+
+@media (max-width: 1180px) {
+    #topNavbar .nothing-clock-module,
+    #topNavbar .nothing-v-divider {
+        display: none;
+    }
+}
+
+@media (max-width: 992px) {
+    #topNavbar.top-navbar {
+        height: 64px !important;
+        padding: 6px 1rem !important;
+    }
+    #topNavbar .nothing-bar-shell {
+        height: 50px;
+        padding: 0 10px;
+    }
+    #topNavbar .nav-menu {
+        background: #ffffff !important;
+        border-color: #e4e4e7 !important;
+    }
+}
+
+/* ==========================================================================
+   UTILITY BAR (.main-content > .top-bar) — Matching Nothing OS Light Pills
+   ========================================================================== */
+
+.main-content {
+    padding-top: calc(76px + 1.25rem);
+}
+
+@keyframes topBarDropIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-content > .top-bar:not(.search-open) {
+    display: none !important;
+}
+
+.main-content > .top-bar.search-open {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.35rem;
+    animation: topBarDropIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.main-content > .top-bar .search-container {
+    position: relative;
+    flex: 0 1 420px;
+    width: 420px;
+    max-width: 100%;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0 0.95rem !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    border: 1.5px solid #27272a !important;
+    box-shadow: none !important;
+    transition: border-color 0.18s ease !important;
+}
+
+.main-content > .top-bar .search-container:hover,
+.main-content > .top-bar .search-container:focus-within {
+    border-color: #111111 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.main-content > .top-bar .search-container > i {
+    color: #52525b !important;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.main-content > .top-bar .search-container input {
+    flex: 1;
+    width: 100%;
+    border: none !important;
+    background: transparent !important;
+    outline: none !important;
+    font-size: 0.92rem !important;
+    font-weight: 500;
+    color: #000000 !important;
+    padding: 0 !important;
+}
+
+.main-content > .top-bar .search-container input::placeholder {
+    color: #71717a !important;
+}
+
+/* Orange Square Clear Button (Outside, Left Side of Search Bar) */
+.main-content > .top-bar .search-clear-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    border: 1.5px solid #e64d00;
+    background: #ff5500;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #ffffff;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    box-shadow: none !important;
+    transition: background 0.15s ease;
+}
+
+.main-content > .top-bar .search-clear-btn:hover {
+    background: #e64d00;
+    color: #ffffff;
+    transform: none;
+}
+
+.main-content > .top-bar .search-suggestions-dropdown {
+    background: #ffffff !important;
+    border: 1px solid #d4d4d8 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 14px 36px -8px rgba(15, 23, 42, 0.14) !important;
+}
+
+.main-content > .top-bar .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem !important;
+    flex-wrap: wrap;
+}
+
+.main-content > .top-bar #newUserCsvGuide.new-user-guide-badge {
+    height: 38px;
+    padding: 0 0.9rem !important;
+    border-radius: 999px !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    background: #ffffff !important;
+    border: 1px solid #d4d7de !important;
+    color: #3f3f46 !important;
+    box-shadow: none !important;
+}
+
+.main-content > .top-bar #newUserCsvGuide .guide-link-btn {
+    background: transparent !important;
+    border: none !important;
+    color: #ff5500 !important;
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    padding: 0 0.2rem;
+}
+
+/* Dataset Status Pill (Nothing OS White Pill + Green Live Dot) */
+.main-content > .top-bar #uploadedFileIndicator.uploaded-file-pill {
+    height: 38px;
+    padding: 0 0.55rem 0 0.9rem !important;
+    border-radius: 999px !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.83rem !important;
+    font-weight: 600 !important;
+    background: #ffffff !important;
+    border: 1px solid #d4d7de !important;
+    color: #111111 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+}
+
+.main-content > .top-bar #uploadedFileIndicator .file-status-dot {
+    width: 6.5px;
+    height: 6.5px;
+    border-radius: 50%;
+    background: #22c55e;
+    flex-shrink: 0;
+}
+
+.main-content > .top-bar #uploadedFileIndicator.uploaded-file-pill > .fa-file-csv {
+    color: #52525b !important;
+    font-size: 0.82rem;
+}
+
+.main-content > .top-bar #uploadedFileIndicator.uploaded-file-pill span,
+.main-content > .top-bar #uploadedFileIndicator.uploaded-file-pill #uploadedFileName {
+    color: #111111 !important;
+    font-weight: 600 !important;
+}
+
+.main-content > .top-bar #uploadedFileIndicator .file-clear-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: none;
+    background: #f4f4f5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #52525b !important;
+    font-size: 0.76rem;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.main-content > .top-bar #uploadedFileIndicator .file-clear-btn:hover {
+    background: #fee2e2;
+    color: #dc2626 !important;
+}
+
+/* Signature Nothing OS Signal-Orange Action Pill */
+.main-content > .top-bar #uploadCsvBtn.primary-btn {
+    height: 38px;
+    padding: 0 1.2rem !important;
+    border-radius: 999px !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+    background: #ff5500 !important;
+    color: #ffffff !important;
+    border: 1px solid #e64d00 !important;
+    box-shadow: 0 2px 8px rgba(255, 85, 0, 0.22) !important;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.main-content > .top-bar #uploadCsvBtn.primary-btn i,
+.main-content > .top-bar #uploadCsvBtn.primary-btn span {
+    color: #ffffff !important;
+    font-size: 0.82rem;
+}
+
+.main-content > .top-bar #uploadCsvBtn.primary-btn:hover {
+    background: #e64d00 !important;
+    color: #ffffff !important;
+    border-color: #cc4400 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 16px rgba(255, 85, 0, 0.30) !important;
+}
+
+@media (max-width: 768px) {
+    .main-content > .top-bar .search-container {
+        max-width: 100%;
+    }
+}
+
+/* ==========================================================================
+   GLOBAL PURE WHITE PAGE CANVAS & UNIFIED COMPONENT BORDERS (Nothing OS)
+   ========================================================================== */
+
+body.light-mode {
+    background-color: #ffffff !important;
+    background-image: none !important;
+}
+
+body.light-mode .glass-panel:not(#topNavbar *),
+body.light-mode .kpi-card,
+body.light-mode .chart-section,
+body.light-mode .insight-section,
+body.light-mode #financialsView .glass-panel {
+    background: #fafafa !important;
+    border: 1.5px solid #a1a1aa !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #financialsView .fin-search-section.glass-panel {
+    background: #f5f3ff !important;
+    border-color: #c4b5fd !important;
+}
+
+body.light-mode #financialsView .fin-graph-section.glass-panel {
+    background: #fffbeb !important;
+    border-color: #fde68a !important;
+}
+
+body.light-mode #financialsView .fin-chart-card.glass-panel {
+    background: #eef2ff !important;
+    border-color: #a5b4fc !important;
+}
+
+body.light-mode #financialsView .financials-charts-grid .fin-chart-card.glass-panel:first-child {
+    background: #f0fdf4 !important;
+    border-color: #86efac !important;
+}
+
+body.light-mode #financialsView .financials-charts-grid .fin-chart-card.glass-panel:last-child {
+    background: #eef2ff !important;
+    border-color: #a5b4fc !important;
+}
+
+body.light-mode #financialsView .fin-matrix-card.glass-panel {
+    background: #f0f9ff !important;
+    border-color: #bae6fd !important;
+}
+
+body.light-mode #financialsView .fin-roi-card.glass-panel {
+    background: #faf5ff !important;
+    border-color: #d8b4fe !important;
+}
+
+body.light-mode #financialsView .fin-tray-panel,
+body.light-mode #financialsView .fin-table-wrapper {
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #financialsView .fin-roi-summary-tray {
+    background: #f3e8ff !important;
+    border: 1.5px solid #d8b4fe !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #financialsView .fin-pill-search-bar {
+    background: #ede9fe !important;
+    border: 1px solid #c4b5fd !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #financialsView .fin-pill-search-bar .fin-search-leading-icon {
+    color: #5b21b6 !important;
+}
+
+body.light-mode #financialsView .fin-pill-search-bar:focus-within {
+    background: #e9e4fd !important;
+    border-color: #8b5cf6 !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #financialsView .fin-graph-node-card {
+    background: #fff7ed !important;
+    border: 1.5px solid #fdba74 !important;
+    box-shadow: none !important;
+}
+
+body.light-mode #financialsView #supplierBottleneckList .fin-graph-node-card {
+    background: #fff7ed !important;
+    border: 1.5px solid #fdba74 !important;
+}
+
+body.light-mode #financialsView #supplierBottleneckList .fin-graph-node-card:hover {
+    border-color: #fb923c !important;
+}
+
+body.light-mode #financialsView #vulnerableSkusList .fin-graph-node-card {
+    background: #eff6ff !important;
+    border: 1.5px solid #93c5fd !important;
+}
+
+body.light-mode #financialsView #vulnerableSkusList .fin-graph-node-card:hover {
+    border-color: #60a5fa !important;
+}
+
+body.light-mode #financialsView .fin-semantic-card {
+    background: #ffffff !important;
+    border: 1.5px solid #c4b5fd !important;
+    box-shadow: none !important;
+}
+
+body.light-mode .info-tooltip .tooltip-text,
+#financialsView .fin-tooltip .tooltip-text {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1.5px solid #a1a1aa !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.10) !important;
+    padding: 0.75rem 0.9rem !important;
+    font-size: 0.8rem !important;
+    line-height: 1.45 !important;
+    font-weight: 500 !important;
+    z-index: 50 !important;
+}
+
+/* Dedicated Solid Light Section Surface for Footer */
+body.light-mode .app-footer {
+    background: #f1f5f9 !important;
+    border-top: 1.5px solid #cbd5e1 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+}
+
+body.light-mode .app-footer .footer-inner {
+    border-bottom: 1px solid #cbd5e1 !important;
 }

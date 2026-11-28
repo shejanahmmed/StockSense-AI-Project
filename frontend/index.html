@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=15">
+    <link rel="stylesheet" href="style.css?v=75">
     <script>
         window.handleIconError = function (img) {
             img.style.display = 'none';
@@ -23,793 +23,437 @@
         };
     </script>
     <style>
-        /* Vibrant Overview KPI Cards */
-        .kpi-card {
-            border: 2px solid rgba(255, 255, 255, 0.2) !important;
-        }
-
-        body.light-mode .kpi-card {
-            border: 2px solid rgba(15, 23, 42, 0.25) !important;
-        }
-
-        #kpiDailyVsForecastCard {
-            background: #5c60f5 !important;
-            border: 2px solid rgba(255, 255, 255, 0.3) !important;
-            color: #ffffff !important;
-            box-shadow: 0 8px 25px rgba(92, 96, 245, 0.25) !important;
-        }
-
-        body.light-mode #kpiDailyVsForecastCard {
-            border: 2px solid rgba(15, 23, 42, 0.2) !important;
-            box-shadow: 0 8px 25px rgba(92, 96, 245, 0.15) !important;
-        }
-
-        #kpiDailyVsForecastCard .kpi-label {
-            color: rgba(255, 255, 255, 0.85) !important;
-            font-weight: 500 !important;
-        }
-
-        #kpiDailyVsForecastCard .kpi-label i {
-            color: #ffffff !important;
-        }
-
-        #kpiDailyVsForecastCard .kpi-value {
-            color: #ffffff !important;
-        }
-
-        #kpiCashFlowCard {
-            background: #10b981 !important;
-            border: 2px solid rgba(255, 255, 255, 0.3) !important;
-            color: #ffffff !important;
-            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.25) !important;
-        }
-
-        body.light-mode #kpiCashFlowCard {
-            border: 2px solid rgba(15, 23, 42, 0.2) !important;
-            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.15) !important;
-        }
-
-        #kpiCashFlowCard .kpi-label {
-            color: rgba(255, 255, 255, 0.85) !important;
-            font-weight: 500 !important;
-        }
-
-        #kpiCashFlowCard .kpi-label i {
-            color: #ffffff !important;
-        }
-
-        #kpiCashFlowCard .kpi-value {
-            color: #ffffff !important;
-        }
-
-        #kpiDemandTrendCard {
-            background: #3b82f6 !important;
-            border: 2px solid rgba(255, 255, 255, 0.3) !important;
-            color: #ffffff !important;
-            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.25) !important;
-        }
-
-        body.light-mode #kpiDemandTrendCard {
-            border: 2px solid rgba(15, 23, 42, 0.2) !important;
-            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15) !important;
-        }
-
-        #kpiDemandTrendCard .kpi-label {
-            color: rgba(255, 255, 255, 0.85) !important;
-            font-weight: 500 !important;
-        }
-
-        #kpiDemandTrendCard .kpi-label i {
-            color: #ffffff !important;
-        }
-
-        #kpiDemandTrendCard .kpi-value {
-            color: #ffffff !important;
-        }
-
-        #kpiNextEventCard {
-            background: #f59e0b !important;
-            border: 2px solid rgba(255, 255, 255, 0.3) !important;
-            color: #ffffff !important;
-            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.25) !important;
-        }
-
-        body.light-mode #kpiNextEventCard {
-            border: 2px solid rgba(15, 23, 42, 0.2) !important;
-            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.15) !important;
-        }
-
-        #kpiNextEventCard .kpi-label {
-            color: rgba(255, 255, 255, 0.85) !important;
-            font-weight: 500 !important;
-        }
-
-        #kpiNextEventCard .kpi-label i {
-            color: #ffffff !important;
-        }
-
-        #kpiNextEventCard .kpi-value {
-            color: #ffffff !important;
-        }
-
-        #kpiMarginCard {
-            background: #ff7e67 !important;
-            border: 2px solid rgba(255, 255, 255, 0.3) !important;
-            color: #ffffff !important;
-            box-shadow: 0 8px 25px rgba(255, 126, 103, 0.25) !important;
-        }
-
-        body.light-mode #kpiMarginCard {
-            border: 2px solid rgba(15, 23, 42, 0.2) !important;
-            box-shadow: 0 8px 25px rgba(255, 126, 103, 0.15) !important;
-        }
-
-        #kpiMarginCard .kpi-label {
-            color: rgba(255, 255, 255, 0.85) !important;
-            font-weight: 500 !important;
-        }
-
-        #kpiMarginCard .kpi-label i {
-            color: #ffffff !important;
-        }
-
-        #kpiMarginCard .kpi-value {
-            color: #ffffff !important;
-        }
-
-        #kpiDailyVsForecastCard:hover,
-        #kpiCashFlowCard:hover,
-        #kpiDemandTrendCard:hover,
-        #kpiNextEventCard:hover,
-        #kpiMarginCard:hover {
-            transform: scale(1.02) !important;
-            filter: none !important;
-        }
-
-        #kpiDailyVsForecastCard .trend,
-        #kpiCashFlowCard .trend,
-        #kpiDemandTrendCard .trend,
-        #kpiNextEventCard .trend,
-        #kpiMarginCard .trend {
-            display: inline-flex !important;
-            align-items: center !important;
-            padding: 3px 10px !important;
-            border-radius: 20px !important;
-            font-size: 0.72rem !important;
-            font-weight: 600 !important;
-            width: fit-content !important;
-            margin-top: 0.4rem !important;
-            line-height: 1 !important;
-        }
-
-        #kpiDailyVsForecastCard .trend.positive,
-        #kpiCashFlowCard .trend.positive,
-        #kpiDemandTrendCard .trend.positive,
-        #kpiNextEventCard .trend.positive,
-        #kpiMarginCard .trend.positive {
-            background: rgba(255, 255, 255, 0.2) !important;
-            color: #ffffff !important;
-            border: 1.5px solid rgba(255, 255, 255, 0.15) !important;
-        }
-
-        #kpiDailyVsForecastCard .trend.negative,
-        #kpiCashFlowCard .trend.negative,
-        #kpiDemandTrendCard .trend.negative,
-        #kpiNextEventCard .trend.negative,
-        #kpiMarginCard .trend.negative {
-            background: rgba(239, 68, 68, 0.25) !important;
-            color: #fca5a5 !important;
-            border: 1.5px solid rgba(239, 68, 68, 0.15) !important;
-        }
-
-        #kpiDailyVsForecastCard .trend.neutral,
-        #kpiCashFlowCard .trend.neutral,
-        #kpiDemandTrendCard .trend.neutral,
-        #kpiNextEventCard .trend.neutral,
-        #kpiMarginCard .trend.neutral {
-            background: rgba(255, 255, 255, 0.12) !important;
-            color: rgba(255, 255, 255, 0.9) !important;
-            border: 1.5px solid rgba(255, 255, 255, 0.1) !important;
-        }
-
-        /* Black stroke for text inside Business Intelligence cards */
-        #kpiDailyVsForecastCard,
-        #kpiCashFlowCard,
-        #kpiDemandTrendCard,
-        #kpiNextEventCard,
-        #kpiMarginCard,
-        #kpiDailyVsForecastCard .kpi-label,
-        #kpiCashFlowCard .kpi-label,
-        #kpiDemandTrendCard .kpi-label,
-        #kpiNextEventCard .kpi-label,
-        #kpiMarginCard .kpi-label,
-        #kpiDailyVsForecastCard .kpi-value,
-        #kpiCashFlowCard .kpi-value,
-        #kpiDemandTrendCard .kpi-value,
-        #kpiNextEventCard .kpi-value,
-        #kpiMarginCard .kpi-value,
-        #kpiDailyVsForecastCard .trend,
-        #kpiCashFlowCard .trend,
-        #kpiDemandTrendCard .trend,
-        #kpiNextEventCard .trend,
-        #kpiMarginCard .trend,
-        #kpiDailyVsForecastCard span,
-        #kpiCashFlowCard span,
-        #kpiDemandTrendCard span,
-        #kpiNextEventCard span,
-        #kpiMarginCard span,
-        #kpiDailyVsForecastCard h3,
-        #kpiCashFlowCard h3,
-        #kpiDemandTrendCard h3,
-        #kpiNextEventCard h3,
-        #kpiMarginCard h3 {
-            -webkit-text-stroke: 0.5px #000000 !important;
-            paint-order: stroke fill !important;
-        }
-
-        #kpiDailyVsForecastCard .tooltip-text,
-        #kpiCashFlowCard .tooltip-text,
-        #kpiDemandTrendCard .tooltip-text,
-        #kpiNextEventCard .tooltip-text,
-        #kpiMarginCard .tooltip-text {
-            -webkit-text-stroke: 0px transparent !important;
-            paint-order: normal !important;
-        }
-
-        /* Card 6: Priority Next Step - solid plain black */
-        #kpiPriorityNextStepCard {
-            background-color: #000000 !important;
-            background: #000000 !important;
-            background-image: none !important;
-            border: 2px solid rgba(255, 255, 255, 0.2) !important;
-            box-shadow: none !important;
-            backdrop-filter: none !important;
-            -webkit-backdrop-filter: none !important;
-            transition: var(--transition-smooth) !important;
-        }
-
-        body.light-mode #kpiPriorityNextStepCard {
-            background-color: #000000 !important;
-            background: #000000 !important;
-            background-image: none !important;
-            border: 2px solid rgba(15, 23, 42, 0.25) !important;
-            box-shadow: none !important;
-        }
-
-        #kpiPriorityNextStepCard h3 {
-            color: var(--text-primary) !important;
-        }
-
-        #kpiPriorityNextStepCard p {
-            color: var(--text-secondary) !important;
-        }
-
-        #kpiPriorityNextStepCard .kpi-priority-icon-wrap {
-            color: var(--accent-primary) !important;
-        }
-
-        #kpiPriorityNextStepCard:hover {
-            transform: scale(1.012) !important;
-            filter: none !important;
-        }
-
-        /* Unified KPI List Items Styling */
-        #kpiItemSkus {
-            background: #3b82f6 !important;
-            border: 2px solid rgba(255, 255, 255, 0.3) !important;
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.15) !important;
-        }
-
-        body.light-mode #kpiItemSkus {
-            border: 2px solid rgba(15, 23, 42, 0.2) !important;
-        }
-
-        #kpiItemUnits {
-            background: #5c60f5 !important;
-            border: 2px solid rgba(255, 255, 255, 0.3) !important;
-            box-shadow: 0 4px 15px rgba(92, 96, 245, 0.15) !important;
-        }
-
-        body.light-mode #kpiItemUnits {
-            border: 2px solid rgba(15, 23, 42, 0.2) !important;
-        }
-
-        #kpiItemDemand {
-            background: #0ea5e9 !important;
-            border: 2px solid rgba(255, 255, 255, 0.3) !important;
-            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.15) !important;
-        }
-
-        body.light-mode #kpiItemDemand {
-            border: 2px solid rgba(15, 23, 42, 0.2) !important;
-        }
-
-        #kpiItemAtRisk {
-            background: #ff7e67 !important;
-            border: 2px solid rgba(255, 255, 255, 0.3) !important;
-            box-shadow: 0 4px 15px rgba(255, 126, 103, 0.15) !important;
-        }
-
-        body.light-mode #kpiItemAtRisk {
-            border: 2px solid rgba(15, 23, 42, 0.2) !important;
-        }
-
-        #kpiItemHealth {
-            background: #10b981 !important;
-            border: 2px solid rgba(255, 255, 255, 0.3) !important;
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.15) !important;
-        }
-
-        body.light-mode #kpiItemHealth {
-            border: 2px solid rgba(15, 23, 42, 0.2) !important;
-        }
-
-        /* Common styles for elements inside colored unified items */
-        #kpiItemSkus,
-        #kpiItemUnits,
-        #kpiItemDemand,
-        #kpiItemAtRisk,
-        #kpiItemHealth {
-            color: #ffffff !important;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
-        }
-
-        #kpiItemSkus:hover,
-        #kpiItemUnits:hover,
-        #kpiItemDemand:hover,
-        #kpiItemAtRisk:hover,
-        #kpiItemHealth:hover {
-            transform: scale(1.018) !important;
-            filter: none !important;
-        }
-
-        #kpiItemSkus .kpi-unified-label,
-        #kpiItemUnits .kpi-unified-label,
-        #kpiItemDemand .kpi-unified-label,
-        #kpiItemAtRisk .kpi-unified-label,
-        #kpiItemHealth .kpi-unified-label {
-            color: rgba(255, 255, 255, 0.85) !important;
-            font-weight: 600 !important;
-        }
-
-        #kpiItemSkus .kpi-unified-value,
-        #kpiItemUnits .kpi-unified-value,
-        #kpiItemDemand .kpi-unified-value,
-        #kpiItemAtRisk .kpi-unified-value,
-        #kpiItemHealth .kpi-unified-value {
-            color: #ffffff !important;
-        }
-
-        #kpiItemSkus .kpi-unified-sub,
-        #kpiItemUnits .kpi-unified-sub,
-        #kpiItemDemand .kpi-unified-sub,
-        #kpiItemAtRisk .kpi-unified-sub,
-        #kpiItemHealth .kpi-unified-sub {
-            color: rgba(255, 255, 255, 0.75) !important;
-        }
-
-        #kpiItemSkus .kpi-unified-icon,
-        #kpiItemUnits .kpi-unified-icon,
-        #kpiItemDemand .kpi-unified-icon,
-        #kpiItemAtRisk .kpi-unified-icon,
-        #kpiItemHealth .kpi-unified-icon {
-            background: rgba(255, 255, 255, 0.2) !important;
-            color: #ffffff !important;
-            border: 1px solid rgba(255, 255, 255, 0.15) !important;
-        }
-
-        /* Enforce trend/change text elements inside the colored cards to be white */
-        #kpiItemSkus .trend,
-        #kpiItemUnits .trend,
-        #kpiItemDemand .trend,
-        #kpiItemAtRisk .trend,
-        #kpiItemHealth .trend {
-            color: #ffffff !important;
-            background: rgba(255, 255, 255, 0.18) !important;
-            border: 1px solid rgba(255, 255, 255, 0.15) !important;
-            padding: 2px 8px !important;
-            border-radius: 12px !important;
-            font-size: 0.68rem !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            gap: 3px !important;
-            margin-top: 0 !important;
-        }
-
-        /* Catch-all white color rule for children inside the colored card divs */
-        #kpiItemSkus *,
-        #kpiItemUnits *,
-        #kpiItemDemand *,
-        #kpiItemAtRisk *,
-        #kpiItemHealth * {
-            color: #ffffff !important;
-        }
-
-        /* Unified Parent Card Styling */
-        #kpiUnifiedCard {
-            background: transparent !important;
-            background-image: none !important;
-            border: none !important;
-            box-shadow: none !important;
-            cursor: default !important;
-        }
-
-        body.light-mode #kpiUnifiedCard {
-            background: transparent !important;
-            background-image: none !important;
-            border: none !important;
-            box-shadow: none !important;
-            cursor: default !important;
-        }
-
-        #kpiUnifiedCard:hover {
-            transform: none !important;
-            border-color: transparent !important;
-            box-shadow: none !important;
-        }
-
-        body.light-mode #kpiUnifiedCard:hover {
-            border-color: transparent !important;
-        }
-
-        #kpiUnifiedCard .kpi-unified-header h2 {
-            background: none !important;
-            -webkit-text-fill-color: initial !important;
-            color: var(--text-primary) !important;
-        }
-
-        #kpiUnifiedCard .kpi-unified-header h2 i {
-            color: var(--accent-primary) !important;
-        }
-
-        body.light-mode #kpiUnifiedCard .kpi-unified-header h2,
-        body.light-mode #kpiUnifiedCard .kpi-unified-header h2 i {
-            color: #1e293b !important;
-        }
-
-        #kpiUnifiedCard .kpi-unified-header .badge.info-badge {
-            background: rgba(255, 255, 255, 0.08) !important;
-            color: var(--text-secondary) !important;
-            border: 1px solid rgba(255, 255, 255, 0.15) !important;
-        }
-
-        body.light-mode #kpiUnifiedCard .kpi-unified-header .badge.info-badge {
-            background: rgba(15, 23, 42, 0.08) !important;
-            color: #1e293b !important;
-            border: 1px solid rgba(15, 23, 42, 0.15) !important;
-        }
-
-        #kpiUnifiedCard .kpi-unified-header {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-        }
-
-        body.light-mode #kpiUnifiedCard .kpi-unified-header {
-            border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
-        }
-
-        /* Solid plain black overrides for bottom grid cards */
-        #demandDriversCard,
-        #profitDriversCard,
-        #stockAlertsTimelineCard {
-            background-color: #000000 !important;
-            background: #000000 !important;
-            background-image: none !important;
-            border: 2px solid rgba(255, 255, 255, 0.2) !important;
-            box-shadow: none !important;
-            animation: none !important;
-            backdrop-filter: none !important;
-            -webkit-backdrop-filter: none !important;
-        }
-
-        body.light-mode #demandDriversCard,
-        body.light-mode #profitDriversCard,
-        body.light-mode #stockAlertsTimelineCard {
-            background-color: #000000 !important;
-            background: #000000 !important;
-            background-image: none !important;
-            border: 2px solid rgba(15, 23, 42, 0.25) !important;
-            box-shadow: none !important;
-        }
-
-        body.light-mode #demandDriversCard h2,
-        body.light-mode #demandDriversCard .driver-name,
-        body.light-mode #demandDriversCard .driver-impact,
-        body.light-mode #demandDriversCard .empty-state,
-        body.light-mode #demandDriversCard .empty-state span {
-            color: #1e293b !important;
-        }
-
-        .promo-badge {
-            background: rgba(255, 255, 255, 0.15) !important;
-            color: #ffffff !important;
-            border: 1px solid rgba(255, 255, 255, 0.25) !important;
-        }
-
-        body.light-mode .promo-badge,
-        body.light-mode .badge.promo-badge,
-        body.light-mode #promo-planner-section .promo-badge {
-            background: rgba(15, 23, 42, 0.08) !important;
-            color: #1e293b !important;
-            border: 1px solid rgba(15, 23, 42, 0.15) !important;
-        }
-
-        /* AI Promotional Planner - Solid Card & White Text Customizations */
-        #promo-planner-section {
-            background: #141416 !important;
-            background-color: #141416 !important;
-            background-image: none !important;
-            border: 1px solid rgba(255, 255, 255, 0.15) !important;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
-            backdrop-filter: none !important;
-            -webkit-backdrop-filter: none !important;
-        }
-
-        #promo-planner-section h2 {
-            color: #ffffff !important;
-            background: none !important;
-            -webkit-background-clip: initial !important;
-            -webkit-text-fill-color: #ffffff !important;
-        }
-
-        #promo-planner-section h2 i {
+/* ==========================================================================
+   Apple iOS / macOS Enterprise Liquid Glassmorphic UI System
+   Crafted for StockSense AI - Premium, Fluid & High-Elegance Aesthetics
+   ========================================================================== */
+
+/* 1. Global Glassmorphism & Liquid Canvas Engine */
+:root {
+    --ios-glass-bg: rgba(18, 24, 38, 0.62);
+    --ios-glass-card: rgba(22, 28, 45, 0.58);
+    --ios-glass-card-hover: rgba(30, 38, 60, 0.72);
+    --ios-glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    --ios-glass-specular-active: inset 0 1px 0 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    --ios-glass-blur: blur(28px) saturate(190%);
+    --ios-shadow-subtle: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 20px 40px -15px rgba(0, 0, 0, 0.4);
+    --ios-shadow-floating: 0 20px 48px -12px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+    --ios-spring-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    
+    /* Apple Human Interface Typography Hierarchy */
+    --ios-text-primary: #f8fafc;
+    --ios-text-secondary: #94a3b8;
+    --ios-text-tertiary: #64748b;
+    
+    /* Apple System Vibrant Glow Accents */
+    --ios-indigo: #6366f1;
+    --ios-indigo-glow: rgba(99, 102, 241, 0.22);
+    --ios-emerald: #10b981;
+    --ios-emerald-glow: rgba(16, 185, 129, 0.22);
+    --ios-cyan: #06b6d4;
+    --ios-cyan-glow: rgba(6, 182, 212, 0.22);
+    --ios-amber: #f59e0b;
+    --ios-amber-glow: rgba(245, 158, 11, 0.22);
+    --ios-coral: #f43f5e;
+    --ios-coral-glow: rgba(244, 63, 94, 0.22);
+}
+
+/* Ambient liquid light orbs on deep canvas (Dark Mode only) */
+body:not(.light-mode) {
+    background-color: #07090e !important;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.14) 0px, transparent 55%),
+        radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.12) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(139, 92, 246, 0.08) 0px, transparent 65%),
+        radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.1) 0px, transparent 55%),
+        radial-gradient(at 0% 100%, rgba(244, 63, 94, 0.08) 0px, transparent 50%) !important;
+    background-attachment: fixed !important;
+    background-size: 100% 100% !important;
+    color: var(--ios-text-primary);
+}
+
+/* 2. Top-level Glass Panel Elevation (Applies across all cards) */
+#dashboardView .glass-panel {
+    background: var(--ios-glass-card) !important;
+    backdrop-filter: var(--ios-glass-blur) !important;
+    -webkit-backdrop-filter: var(--ios-glass-blur) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 20px !important;
+    box-shadow: var(--ios-shadow-subtle), var(--ios-glass-specular) !important;
+    transition: transform 0.35s var(--ios-spring-ease), box-shadow 0.35s var(--ios-spring-ease), border-color 0.35s var(--ios-spring-ease) !important;
+}
+
+#dashboardView .glass-panel:hover {
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    box-shadow: var(--ios-shadow-floating), var(--ios-glass-specular-active) !important;
+}
+
+/* 3. Dynamic Island-Inspired AI Insight Banner */
+#dashboardView #aiInsightCard {
+    background: linear-gradient(135deg, rgba(28, 32, 54, 0.72) 0%, rgba(18, 22, 38, 0.76) 100%) !important;
+    backdrop-filter: blur(32px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(200%) !important;
+    border: 1px solid rgba(139, 92, 246, 0.28) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.55), 0 0 24px rgba(139, 92, 246, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    padding: 1.25rem 1.6rem !important;
+    position: relative;
+    overflow: hidden;
+}
+
+#dashboardView #aiInsightCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.8), transparent);
+}
+
+#dashboardView #aiInsightCard .insight-icon-pulse {
+    background: rgba(139, 92, 246, 0.2) !important;
+    border: 1px solid rgba(167, 139, 250, 0.35) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 0 16px rgba(139, 92, 246, 0.35) !important;
+}
+
+#dashboardView #aiInsightCard #aiInsightText {
+    color: #f1f5f9 !important;
+    font-size: 0.96rem !important;
+    line-height: 1.55 !important;
+    font-weight: 450 !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* 4. Apple Health / Fitness Unified Overview Widget */
+#dashboardView #kpiUnifiedCard {
+    background: var(--ios-glass-card) !important;
+    border-radius: 22px !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    padding: 1.5rem !important;
+    box-shadow: var(--ios-shadow-subtle), var(--ios-glass-specular) !important;
+}
+
+#dashboardView #kpiUnifiedCard .kpi-unified-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.25rem;
+}
+
+#dashboardView #kpiUnifiedCard .kpi-unified-item {
+    background: rgba(255, 255, 255, 0.035) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 16px !important;
+    padding: 1.15rem !important;
+    transition: all 0.3s var(--ios-spring-ease) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+#dashboardView #kpiUnifiedCard .kpi-unified-item:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+#dashboardView #kpiUnifiedCard .kpi-unified-icon {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 1.2rem !important;
+    box-shadow: 0 6px 14px -3px rgba(0, 0, 0, 0.35) !important;
+}
+
+#dashboardView #kpiUnifiedCard .kpi-unified-label {
+    color: var(--ios-text-secondary) !important;
+    font-size: 0.8rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+    font-weight: 600 !important;
+}
+
+#dashboardView #kpiUnifiedCard .kpi-unified-val {
+    color: #ffffff !important;
+    font-size: 1.45rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.025em !important;
+    margin-top: 0.25rem !important;
+}
+
+/* 5. Demand Forecast Interactive Chart Section */
+#dashboardView #demandForecastCard {
+    background: var(--ios-glass-card) !important;
+    border-radius: 22px !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    padding: 1.5rem !important;
+    box-shadow: var(--ios-shadow-subtle), var(--ios-glass-specular) !important;
+}
+
+#dashboardView #demandForecastCard .section-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+#dashboardView #demandForecastCard .filter-dropdown-menu {
+    background: rgba(22, 28, 44, 0.88) !important;
+    backdrop-filter: blur(36px) saturate(210%) !important;
+    -webkit-backdrop-filter: blur(36px) saturate(210%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+/* 6. Apple Floating Pill Action Buttons */
+#dashboardView .glass-pill-btn,
+#dashboardView .chart-action-btn,
+#dashboardView .filter-dropdown-btn,
+#dashboardView .segmented-pill-btn {
+    background: rgba(255, 255, 255, 0.07) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 30px !important;
+    color: #e2e8f0 !important;
+    font-size: 0.82rem !important;
+    font-weight: 550 !important;
+    letter-spacing: -0.01em !important;
+    padding: 0.45rem 0.95rem !important;
+    transition: all 0.25s var(--ios-spring-ease) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+#dashboardView .glass-pill-btn:hover,
+#dashboardView .chart-action-btn:hover,
+#dashboardView .filter-dropdown-btn:hover {
+    background: rgba(255, 255, 255, 0.13) !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+/* 7. Promotional Planner Glass Strip */
+#dashboardView #promo-planner-section {
+    background: var(--ios-glass-card) !important;
+    border-radius: 22px !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    padding: 1.5rem !important;
+    box-shadow: var(--ios-shadow-subtle), var(--ios-glass-specular) !important;
+}
+
+#dashboardView #promo-planner-section .promo-card {
+    background: rgba(255, 255, 255, 0.04) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 18px !important;
+    padding: 1.2rem !important;
+    box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    transition: all 0.3s var(--ios-spring-ease) !important;
+}
+
+#dashboardView #promo-planner-section .promo-card:hover {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+/* 8. Executive KPI Cards - Frosted Glass Infused with Apple System Glow Tints */
+#dashboardView .kpi-card {
+    border-radius: 20px !important;
+    backdrop-filter: var(--ios-glass-blur) !important;
+    -webkit-backdrop-filter: var(--ios-glass-blur) !important;
+    padding: 1.4rem !important;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s var(--ios-spring-ease) !important;
+}
+
+#dashboardView .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+}
+
+#dashboardView .kpi-card:hover {
+    transform: translateY(-4px) scale(1.015);
+}
+
+/* Card 1: Today vs Forecast (Indigo Tint) */
+#dashboardView #kpiDailyVsForecastCard {
+    background: linear-gradient(145deg, rgba(99, 102, 241, 0.18) 0%, rgba(20, 24, 40, 0.65) 100%) !important;
+    border: 1px solid rgba(99, 102, 241, 0.3) !important;
+    box-shadow: var(--ios-shadow-subtle), 0 0 25px var(--ios-indigo-glow), var(--ios-glass-specular) !important;
+}
+#dashboardView #kpiDailyVsForecastCard:hover {
+    border-color: rgba(99, 102, 241, 0.5) !important;
+    box-shadow: var(--ios-shadow-floating), 0 0 35px rgba(99, 102, 241, 0.35), var(--ios-glass-specular-active) !important;
+}
+
+/* Card 2: Cash Flow (Emerald Tint) */
+#dashboardView #kpiCashFlowCard {
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.18) 0%, rgba(18, 30, 30, 0.65) 100%) !important;
+    border: 1px solid rgba(16, 185, 129, 0.3) !important;
+    box-shadow: var(--ios-shadow-subtle), 0 0 25px var(--ios-emerald-glow), var(--ios-glass-specular) !important;
+}
+#dashboardView #kpiCashFlowCard:hover {
+    border-color: rgba(16, 185, 129, 0.5) !important;
+    box-shadow: var(--ios-shadow-floating), 0 0 35px rgba(16, 185, 129, 0.35), var(--ios-glass-specular-active) !important;
+}
+
+/* Card 3: Demand Trend (Cyan Tint) */
+#dashboardView #kpiDemandTrendCard {
+    background: linear-gradient(145deg, rgba(6, 182, 212, 0.18) 0%, rgba(18, 28, 36, 0.65) 100%) !important;
+    border: 1px solid rgba(6, 182, 212, 0.3) !important;
+    box-shadow: var(--ios-shadow-subtle), 0 0 25px var(--ios-cyan-glow), var(--ios-glass-specular) !important;
+}
+#dashboardView #kpiDemandTrendCard:hover {
+    border-color: rgba(6, 182, 212, 0.5) !important;
+    box-shadow: var(--ios-shadow-floating), 0 0 35px rgba(6, 182, 212, 0.35), var(--ios-glass-specular-active) !important;
+}
+
+/* Card 4: Next Calendar Event (Amber Tint) */
+#dashboardView #kpiNextEventCard {
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.18) 0%, rgba(32, 26, 20, 0.65) 100%) !important;
+    border: 1px solid rgba(245, 158, 11, 0.3) !important;
+    box-shadow: var(--ios-shadow-subtle), 0 0 25px var(--ios-amber-glow), var(--ios-glass-specular) !important;
+}
+#dashboardView #kpiNextEventCard:hover {
+    border-color: rgba(245, 158, 11, 0.5) !important;
+    box-shadow: var(--ios-shadow-floating), 0 0 35px rgba(245, 158, 11, 0.35), var(--ios-glass-specular-active) !important;
+}
+
+/* Card 5: Profit Margin (Coral / Rose Tint) */
+#dashboardView #kpiMarginCard {
+    background: linear-gradient(145deg, rgba(244, 63, 94, 0.18) 0%, rgba(34, 20, 26, 0.65) 100%) !important;
+    border: 1px solid rgba(244, 63, 94, 0.3) !important;
+    box-shadow: var(--ios-shadow-subtle), 0 0 25px var(--ios-coral-glow), var(--ios-glass-specular) !important;
+}
+#dashboardView #kpiMarginCard:hover {
+    border-color: rgba(244, 63, 94, 0.5) !important;
+    box-shadow: var(--ios-shadow-floating), 0 0 35px rgba(244, 63, 94, 0.35), var(--ios-glass-specular-active) !important;
+}
+
+/* KPI Card Typography & Elements */
+#dashboardView .kpi-card .kpi-card-label {
+    color: var(--ios-text-secondary) !important;
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+}
+
+#dashboardView .kpi-card .kpi-value {
+    color: #ffffff !important;
+    font-size: 1.65rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.03em !important;
+    margin: 0.35rem 0 !important;
+}
+
+#dashboardView .kpi-card .kpi-subtext {
+    color: var(--ios-text-secondary) !important;
+    font-size: 0.82rem !important;
+    font-weight: 450 !important;
+}
+
+#dashboardView .kpi-card .kpi-icon-box {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 13px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+/* 9. Bottom Triad Grid: Demand Drivers, Stock Timeline & Profit Drivers */
+#dashboardView #demandDriversCard,
+#dashboardView #stockAlertsTimelineCard,
+#dashboardView #profitDriversCard {
+    background: var(--ios-glass-card) !important;
+    backdrop-filter: var(--ios-glass-blur) !important;
+    -webkit-backdrop-filter: var(--ios-glass-blur) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 22px !important;
+    box-shadow: var(--ios-shadow-subtle), var(--ios-glass-specular) !important;
+    padding: 1.5rem !important;
+    position: relative;
+    overflow: hidden;
+}
+
+#dashboardView #demandDriversCard:hover,
+#dashboardView #stockAlertsTimelineCard:hover,
+#dashboardView #profitDriversCard:hover {
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    box-shadow: var(--ios-shadow-floating), var(--ios-glass-specular-active) !important;
+}
+
+#dashboardView #demandDriversCard .section-header,
+#dashboardView #stockAlertsTimelineCard .section-header,
+#dashboardView #profitDriversCard .section-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.25rem;
+}
+
+/* Interactive list rows inside bottom cards */
+#dashboardView .demand-driver-item,
+#dashboardView .profit-driver-item,
+#dashboardView .timeline-item {
+    background: rgba(255, 255, 255, 0.03) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 14px !important;
+    padding: 0.85rem 1rem !important;
+    margin-bottom: 0.65rem !important;
+    transition: all 0.25s var(--ios-spring-ease) !important;
+}
+
+#dashboardView .demand-driver-item:hover,
+#dashboardView .profit-driver-item:hover,
+#dashboardView .timeline-item:hover {
+    background: rgba(255, 255, 255, 0.065) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    transform: translateX(3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 10. Apple Squircle Badges & Pill Chips */
+#dashboardView .badge,
+#dashboardView .chip {
+    border-radius: 30px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+
+        body:not(.light-mode) .inventory-table th,
+        body:not(.light-mode) .table-wrapper table th,
+        body:not(.light-mode) .table-wrapper th,
+        body:not(.light-mode) th {
             color: #ffffff !important;
         }
 
-        #promo-planner-section .subtitle,
-        #promo-planner-section .empty-state,
-        #promo-planner-section .empty-state i {
-            color: #ffffff !important;
-        }
-
-        #promo-scroll-indicator,
-        #promo-scroll-indicator i {
-            color: #ffffff !important;
-            opacity: 0.9 !important;
-        }
-
-        /* Solid Promo Recommendation Cards */
-        #promo-planner-section .promo-card {
-            background-color: #2a2238 !important;
-            background: #2a2238 !important;
-            backdrop-filter: none !important;
-            -webkit-backdrop-filter: none !important;
-            opacity: 1 !important;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
-            color: #ffffff !important;
-        }
-
-        #promo-planner-section .promo-card * {
-            color: #ffffff;
-        }
-
-        /* Card 1: Solid Vibrant Purple (Holiday / 3n+1) */
-        #promo-planner-section .promo-card:nth-child(3n+1) {
-            background: #3c1e7a !important;
-            background-color: #3c1e7a !important;
-            border: 2px solid #a78bfa !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n+1):hover {
-            border-color: #c4b5fd !important;
-            box-shadow: 0 12px 30px rgba(139, 92, 246, 0.45) !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n+1) .promo-badge-tag,
-        #promo-planner-section .promo-card:nth-child(3n+1) .promo-urgency-badge {
-            background: #4c2896 !important;
-            background-color: #4c2896 !important;
-            color: #ffffff !important;
-            border: 1px solid #c4b5fd !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n+1) .promo-card-dates {
-            background: #2e1462 !important;
-            background-color: #2e1462 !important;
-            border: 1px solid rgba(255, 255, 255, 0.25) !important;
-            color: #ffffff !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n+1) .promo-impact-showcase {
-            background: #2e1462 !important;
-            background-color: #2e1462 !important;
-            border: 1px solid rgba(255, 255, 255, 0.2) !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n+1) .promo-card-footer {
-            background: #281056 !important;
-            background-color: #281056 !important;
-            border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n+1) .footer-sku-code {
-            background: #4c2896 !important;
-            background-color: #4c2896 !important;
-            color: #ffffff !important;
-            border: 1px solid #c4b5fd !important;
-        }
-
-        /* Card 2: Solid Vibrant Crimson Red (High Urgency / Clearance / 3n+2) */
-        #promo-planner-section .promo-card:nth-child(3n+2) {
-            background: #6e1a24 !important;
-            background-color: #6e1a24 !important;
-            border: 2px solid #f87171 !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n+2):hover {
-            border-color: #fca5a5 !important;
-            box-shadow: 0 12px 30px rgba(239, 68, 68, 0.45) !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n+2) .promo-badge-tag,
-        #promo-planner-section .promo-card:nth-child(3n+2) .promo-urgency-badge {
-            background: #882230 !important;
-            background-color: #882230 !important;
-            color: #ffffff !important;
-            border: 1px solid #fca5a5 !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n+2) .promo-card-dates {
-            background: #54111a !important;
-            background-color: #54111a !important;
-            border: 1px solid rgba(255, 255, 255, 0.25) !important;
-            color: #ffffff !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n+2) .promo-impact-showcase {
-            background: #54111a !important;
-            background-color: #54111a !important;
-            border: 1px solid rgba(255, 255, 255, 0.2) !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n+2) .promo-card-footer {
-            background: #4a0d15 !important;
-            background-color: #4a0d15 !important;
-            border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n+2) .footer-sku-code {
-            background: #882230 !important;
-            background-color: #882230 !important;
-            color: #ffffff !important;
-            border: 1px solid #fca5a5 !important;
-        }
-
-        /* Card 3: Solid Vibrant Emerald (Clearance / Seasonality / 3n) */
-        #promo-planner-section .promo-card:nth-child(3n) {
-            background: #0f4e37 !important;
-            background-color: #0f4e37 !important;
-            border: 2px solid #34d399 !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n):hover {
-            border-color: #6ee7b7 !important;
-            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.45) !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n) .promo-badge-tag,
-        #promo-planner-section .promo-card:nth-child(3n) .promo-urgency-badge {
-            background: #156247 !important;
-            background-color: #156247 !important;
-            color: #ffffff !important;
-            border: 1px solid #6ee7b7 !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n) .promo-card-dates {
-            background: #0a3d2b !important;
-            background-color: #0a3d2b !important;
-            border: 1px solid rgba(255, 255, 255, 0.25) !important;
-            color: #ffffff !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n) .promo-impact-showcase {
-            background: #0a3d2b !important;
-            background-color: #0a3d2b !important;
-            border: 1px solid rgba(255, 255, 255, 0.2) !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n) .promo-card-footer {
-            background: #073525 !important;
-            background-color: #073525 !important;
-            border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
-        }
-
-        #promo-planner-section .promo-card:nth-child(3n) .footer-sku-code {
-            background: #156247 !important;
-            background-color: #156247 !important;
-            color: #ffffff !important;
-            border: 1px solid #6ee7b7 !important;
-        }
-
-        /* All Card Typography Explicitly White */
-        #promo-planner-section .promo-card-title {
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
-        }
-
-        #promo-planner-section .promo-card-dates {
-            background: rgba(0, 0, 0, 0.35) !important;
-            border: 1px solid rgba(255, 255, 255, 0.2) !important;
-            color: #ffffff !important;
-        }
-
-        #promo-planner-section .promo-card-dates span,
-        #promo-planner-section .promo-card-dates i {
-            color: #ffffff !important;
-        }
-
-        #promo-planner-section .promo-impact-showcase .impact-label {
-            color: #ffffff !important;
-            opacity: 0.9 !important;
-        }
-
-        #promo-planner-section .promo-impact-showcase .impact-val-num {
-            color: #ffffff !important;
-        }
-
-        #promo-planner-section .promo-impact-showcase .impact-val-lbl,
-        #promo-planner-section .promo-impact-showcase .impact-val-lbl-full {
-            color: #ffffff !important;
-        }
-
-        #promo-planner-section .promo-card-reason {
-            color: #ffffff !important;
-            opacity: 0.95 !important;
-        }
-
-        #promo-planner-section .promo-target-label .footer-label {
-            color: #ffffff !important;
-            opacity: 0.85 !important;
-        }
-
-        #promo-planner-section .promo-target-label .footer-value {
-            color: #ffffff !important;
-        }
-
-        /* View All buttons - very light ash color that looks good on the dark bg */
-        #toggle-all-timeline,
-        #toggle-all-drivers {
-            background: #e2e8f0 !important;
-            color: #0f172a !important;
-            border: 1px solid rgba(15, 23, 42, 0.1) !important;
-            font-weight: 500 !important;
-            box-shadow: none !important;
-        }
-
-        #toggle-all-timeline:hover,
-        #toggle-all-drivers:hover {
-            background: #f1f5f9 !important;
-            border-color: rgba(15, 23, 42, 0.2) !important;
-            box-shadow: none !important;
-        }
-
-        body.light-mode #toggle-all-timeline,
-        body.light-mode #toggle-all-drivers {
-            background: #cbd5e1 !important;
-            color: #0f172a !important;
-            border: 1px solid rgba(30, 41, 59, 0.2) !important;
-        }
-
-        body.light-mode #toggle-all-timeline:hover,
-        body.light-mode #toggle-all-drivers:hover {
-            background: #e2e8f0 !important;
-            border-color: rgba(30, 41, 59, 0.3) !important;
-        }
-
-        /* Global white text overrides for dark mode */
-        :root {
-            --text-primary: #ffffff !important;
-            --text-secondary: #ffffff !important;
-            --text-muted: #ffffff !important;
-        }
-
-        .inventory-table th,
-        .table-wrapper table th,
-        .table-wrapper th,
-        th {
-            color: #ffffff !important;
-        }
-
-        /* AI ROI Buffer Optimizer Slider - White Styling */
+        /* AI ROI Buffer Optimizer Slider */
         #roiBufferSlider {
             -webkit-appearance: none;
             appearance: none;
@@ -817,25 +461,25 @@
             border-radius: 9999px !important;
             height: 6px !important;
             background: linear-gradient(to right, #ffffff 0%, #ffffff var(--roi-slider-fill, 40%), transparent var(--roi-slider-fill, 40%), transparent 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.35) !important;
+            border: none !important;
             accent-color: #ffffff !important;
             cursor: pointer;
         }
 
         body.light-mode #roiBufferSlider {
-            background: linear-gradient(to right, #7c3aed 0%, #7c3aed var(--roi-slider-fill, 40%), rgba(15, 23, 42, 0.1) var(--roi-slider-fill, 40%), rgba(15, 23, 42, 0.1) 100%) !important;
-            border: 1px solid rgba(99, 102, 241, 0.35) !important;
+            background: linear-gradient(to right, #6d28d9 0%, #6d28d9 var(--roi-slider-fill, 40%), #e4e4e7 var(--roi-slider-fill, 40%), #e4e4e7 100%);
+            border: none !important;
         }
 
         #roiBufferSlider::-webkit-slider-runnable-track {
             background: transparent !important;
-            height: 6px;
+            height: 6px !important;
             border: none !important;
         }
 
         #roiBufferSlider::-moz-range-track {
             background: transparent !important;
-            height: 6px;
+            height: 6px !important;
             border: none !important;
         }
 
@@ -846,7 +490,7 @@
         }
 
         body.light-mode #roiBufferSlider::-moz-range-progress {
-            background: #7c3aed !important;
+            background: #6d28d9 !important;
         }
 
         #roiBufferSlider::-webkit-slider-thumb {
@@ -855,17 +499,20 @@
             width: 16px !important;
             height: 16px !important;
             border-radius: 50% !important;
-            background: #ffffff !important;
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8) !important;
+            background: #6d28d9 !important;
+            border: none !important;
+            box-shadow: 0 1px 4px rgba(109, 40, 217, 0.35) !important;
             margin-top: -5px !important;
             cursor: pointer;
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
         body.light-mode #roiBufferSlider::-webkit-slider-thumb {
-            background: #7c3aed !important;
-            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2), 0 2px 8px rgba(124, 58, 237, 0.4) !important;
-            border: 2px solid #ffffff !important;
+            width: 16px !important;
+            height: 16px !important;
+            background: #6d28d9 !important;
+            box-shadow: 0 1px 4px rgba(109, 40, 217, 0.35) !important;
+            border: none !important;
             margin-top: -5px !important;
         }
 
@@ -873,21 +520,21 @@
             width: 16px !important;
             height: 16px !important;
             border-radius: 50% !important;
-            background: #ffffff !important;
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8) !important;
+            background: #6d28d9 !important;
+            box-shadow: 0 1px 4px rgba(109, 40, 217, 0.35) !important;
             border: none !important;
             cursor: pointer;
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
         #roiBufferSlider::-webkit-slider-thumb:hover {
-            transform: scale(1.2);
-            box-shadow: 0 0 15px rgba(255, 255, 255, 1) !important;
+            transform: scale(1.15);
+            box-shadow: 0 2px 8px rgba(109, 40, 217, 0.45) !important;
         }
 
         #roiBufferSlider::-moz-range-thumb:hover {
-            transform: scale(1.2);
-            box-shadow: 0 0 15px rgba(255, 255, 255, 1) !important;
+            transform: scale(1.15);
+            box-shadow: 0 2px 8px rgba(109, 40, 217, 0.45) !important;
         }
 
         #roiSliderVal {
@@ -896,17 +543,42 @@
     </style>
     <!-- Chart.js for data visualization -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        (function () {
+            try {
+                var v = localStorage.getItem('stockSense_activeView') || 'dashboard';
+                document.documentElement.setAttribute('data-initial-view', v);
+            } catch (e) {}
+        })();
+    </script>
+    <style>
+        html[data-initial-view]:not([data-initial-view="dashboard"]) #dashboardView {
+            display: none !important;
+        }
+        html[data-initial-view="inventory"] #inventoryView,
+        html[data-initial-view="insights"] #insightsView,
+        html[data-initial-view="settings"] #settingsView,
+        html[data-initial-view="privacy"] #privacyView,
+        html[data-initial-view="terms"] #termsView {
+            display: block !important;
+        }
+        html[data-initial-view="financials"] #financialsView,
+        html[data-initial-view="features"] #featuresView,
+        html[data-initial-view="howItWorks"] #howItWorksView,
+        html[data-initial-view="pricing"] #pricingView,
+        html[data-initial-view="about"] #aboutView,
+        html[data-initial-view="contact"] #contactView {
+            display: flex !important;
+        }
+    </style>
 </head>
 
 <body>
     <script>
         (function () {
-            const savedTheme = localStorage.getItem('theme') || 'light';
-            if (savedTheme === 'light') {
-                document.body.classList.add('light-mode');
-            } else {
-                document.body.classList.remove('light-mode');
-            }
+            // Dark mode temporarily disabled; force Light Mode
+            localStorage.setItem('theme', 'light');
+            document.body.classList.add('light-mode');
         })();
     </script>
     <!-- Auth/Login Screen -->
@@ -1014,185 +686,205 @@
 
 
     <div class="app-container" id="appContainer">
-        <!-- Top Navigation -->
-        <header class="top-navbar">
-            <div class="logo" onclick="switchView('dashboard')">
-                <div class="logo-icon" style="background: transparent;"><img src="assets/logo/StockSense%20AI.svg"
-                        alt="StockSense Logo" style="width: 100%; height: 100%; object-fit: contain;"></div>
-                <span>StockSense AI</span>
-            </div>
-
-            <nav class="nav-menu">
-                <a href="#" class="nav-item active" id="navDashboard">
-                    <img src="assets/icons/nav-dashboard.png" alt="Dashboard"
-                        style="width: 18px; height: 18px; object-fit: contain;">
-                    <span>Dashboard</span>
-                </a>
-                <a href="#" class="nav-item" id="navInventory">
-                    <img src="assets/icons/nav-inventory.png" alt="Inventory"
-                        style="width: 18px; height: 18px; object-fit: contain;">
-                    <span>Inventory</span>
-                </a>
-                <a href="#" class="nav-item" id="navFinancials">
-                    <img src="assets/icons/nav-financials.png" alt="Financials"
-                        style="width: 18px; height: 18px; object-fit: contain;">
-                    <span>Financials</span>
-                </a>
-                <a href="#" class="nav-item" id="navInsights">
-                    <img src="assets/icons/nav-insights.png" alt="AI Insights"
-                        style="width: 18px; height: 18px; object-fit: contain;">
-                    <span>AI Insights</span>
-                </a>
-                <a href="#" class="nav-item" id="navSettings">
-                    <img src="assets/icons/nav-settings.png" alt="Settings"
-                        style="width: 18px; height: 18px; object-fit: contain;">
-                    <span>Settings</span>
-                </a>
-
-                <!-- Mobile Only Profile Section -->
-                <div class="mobile-profile-section glass-panel"
-                    style="display: none; margin-top: 1rem; padding: 1rem; border-top: 1px solid rgba(255,255,255,0.08);">
-                    <div class="mobile-profile-header"
-                        style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-                        <div id="mobileAvatar"
-                            style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--text-secondary); background-size: cover; background-position: center; flex-shrink: 0;">
-                            <img src="assets/icons/profile.png" alt="Profile" id="mobileAvatarIcon"
-                                style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+        <!-- Top Navigation (Nothing OS Inspired Light Hardware Bar) -->
+        <header class="top-navbar" id="topNavbar">
+            <div class="nothing-bar-shell">
+                <div class="nothing-left-cluster">
+                    <div class="logo" onclick="switchView('dashboard')">
+                        <div class="logo-icon">
+                            <img src="assets/logo/StockSense%20AI.svg" alt="StockSense Logo">
                         </div>
-                        <div>
-                            <span
-                                style="display: block; font-size: 0.9rem; font-weight: 600; color: var(--text-primary);"
-                                id="mobileUserName">Store 12</span>
-                            <span style="display: block; font-size: 0.75rem; color: var(--text-muted);"
-                                id="mobileUserRole">Electronics</span>
-                        </div>
+                        <span class="logo-wordmark">StockSense AI</span>
                     </div>
-                    <div class="mobile-profile-actions" style="display: flex; flex-direction: column; gap: 0.5rem;">
-                        <a href="#" class="nav-item" id="mobileSettingsBtn"
-                            style="padding: 0.6rem 0.75rem; font-size: 0.88rem; background: rgba(255,255,255,0.03);">
-                            <i class="fa-solid fa-user-gear"></i> Account Settings
-                        </a>
-                        <a href="#" class="nav-item" id="mobileLogoutBtn"
-                            style="padding: 0.6rem 0.75rem; font-size: 0.88rem; color: var(--status-danger); background: rgba(239, 68, 68, 0.05);">
-                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
-                        </a>
-                    </div>
-                </div>
-            </nav>
-            <div class="right-actions" style="display: flex; align-items: center; gap: 1.5rem;">
-                <!-- Theme Toggle -->
-                <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Theme" title="Toggle Theme">
-                    <i class="fa-solid fa-moon moon-icon"></i>
-                    <i class="fa-solid fa-sun sun-icon"></i>
-                </button>
 
-                <!-- Notification Bell -->
-                <div class="notification-wrapper" style="position: relative;">
-                    <button class="icon-btn" id="notificationBtn" style="width: 40px; height: 40px;">
-                        <i class="fa-regular fa-bell"></i>
-                        <span class="notification-dot" id="notificationDot" style="display: none;"></span>
-                    </button>
-                    <div class="notification-dropdown glass-panel" id="notificationDropdown"
-                        style="display: none; position: absolute; top: 110%; right: 0; width: 300px; padding: 1rem; z-index: 100; box-shadow: var(--shadow-glass); background: var(--bg-glass);">
-                        <div class="dropdown-header"
-                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-color);">
-                            <h4 style="margin: 0; font-size: 0.95rem;">Notifications</h4>
-                            <span class="clear-btn" id="clearNotifications"
-                                style="font-size: 0.8rem; cursor: pointer; color: var(--accent-primary);">Clear
-                                All</span>
+                    <div class="nothing-clock-module" aria-hidden="true">
+                        <div class="nothing-date-stack">
+                            <span id="nothingDayName">Today</span>
+                            <span id="nothingDateStr">—</span>
                         </div>
-                        <div class="notification-list" id="notificationList">
-                            <p class="empty-state" style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">No
-                                new notifications</p>
-                        </div>
+                        <span class="nothing-clock-time" id="nothingClockTime">--:--</span>
                     </div>
                 </div>
 
-                <!-- User Profile -->
-                <div class="user-profile-container" style="position: relative;">
-                    <div class="user-profile" id="userProfileBtn"
-                        style="cursor: pointer; padding: 0.5rem; display: flex; align-items: center; gap: 1rem; border-radius: var(--radius-md); transition: var(--transition-smooth);">
-                        <div id="sidebarAvatar"
-                            style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--text-secondary); background-size: cover; background-position: center; flex-shrink: 0;">
-                            <img src="assets/icons/profile.png" alt="Profile" id="sidebarAvatarIcon"
-                                style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
-                        </div>
-                        <div class="user-info">
-                            <span class="user-name" id="sidebarUserName">Store 12</span>
-                            <span class="user-role" id="sidebarUserRole">Electronics</span>
-                        </div>
-                        <i class="fa-solid fa-chevron-down"
-                            style="font-size: 0.8rem; color: var(--text-muted); transition: transform 0.3s ease;"
-                            id="userProfileChevron"></i>
-                    </div>
+                <span class="nothing-v-divider" aria-hidden="true"></span>
 
-                    <!-- Profile Dropdown -->
-                    <div class="profile-dropdown glass-panel" id="profileDropdown"
-                        style="display: none; position: absolute; top: 110%; right: 0; width: 220px; padding: 0.5rem; flex-direction: column; z-index: 100; box-shadow: var(--shadow-glass); background: var(--bg-glass);">
-                        <div class="profile-dropdown-header"
-                            style="padding: 0.75rem; border-bottom: 1px solid var(--border-color); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.75rem;">
-                            <div id="dropdownAvatar"
-                                style="width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); display: flex; align-items: center; justify-content: center; font-size: 1rem; color: var(--text-secondary); background-size: cover; background-position: center; flex-shrink: 0;">
-                                <img src="assets/icons/profile.png" alt="Profile" id="dropdownAvatarIcon"
+                <nav class="nav-menu" id="mainNavMenu">
+                    <span class="nav-sliding-pill" id="navSlidingPill" aria-hidden="true"></span>
+                    <a href="#" class="nav-item active" id="navDashboard">
+                        <i class="fa-solid fa-table-cells-large nav-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item" id="navInventory">
+                        <i class="fa-solid fa-cube nav-icon"></i>
+                        <span>Inventory</span>
+                    </a>
+                    <a href="#" class="nav-item" id="navFinancials">
+                        <i class="fa-solid fa-chart-simple nav-icon"></i>
+                        <span>Financials</span>
+                    </a>
+                    <a href="#" class="nav-item" id="navInsights">
+                        <i class="fa-solid fa-microchip nav-icon"></i>
+                        <span>AI Insights</span>
+                    </a>
+                    <a href="#" class="nav-item" id="navSettings">
+                        <i class="fa-solid fa-sliders nav-icon"></i>
+                        <span>Settings</span>
+                    </a>
+
+                    <!-- Mobile Only Profile Section -->
+                    <div class="mobile-profile-section glass-panel"
+                        style="display: none; margin-top: 1rem; padding: 1rem; border-top: 1px solid rgba(0,0,0,0.08);">
+                        <div class="mobile-profile-header"
+                            style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                            <div id="mobileAvatar"
+                                style="width: 40px; height: 40px; border-radius: 50%; background: #f4f4f5; border: 1px solid #d4d4d8; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #18181b; background-size: cover; background-position: center; flex-shrink: 0;">
+                                <img src="assets/icons/profile.png" alt="Profile" id="mobileAvatarIcon"
                                     style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
                             </div>
                             <div>
                                 <span
-                                    style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-primary);"
-                                    id="dropdownUserName">Store 12</span>
-                                <span style="display: block; font-size: 0.75rem; color: var(--text-muted);"
-                                    id="dropdownUserRole">Electronics</span>
+                                    style="display: block; font-size: 0.9rem; font-weight: 600; color: #111111;"
+                                    id="mobileUserName">Store 12</span>
+                                <span style="display: block; font-size: 0.75rem; color: #52525b;"
+                                    id="mobileUserRole">Electronics</span>
                             </div>
                         </div>
-                        <a href="#" class="nav-item" id="dropdownSettingsBtn"
-                            style="padding: 0.5rem 0.75rem; font-size: 0.9rem; margin-bottom: 0.25rem;">
-                            <i class="fa-solid fa-user-gear"></i> Account Settings
-                        </a>
-                        <a href="#" class="nav-item" id="dropdownLogoutBtn"
-                            style="padding: 0.5rem 0.75rem; font-size: 0.9rem; color: var(--status-danger);">
-                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
-                        </a>
+                        <div class="mobile-profile-actions" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <a href="#" class="nav-item" id="mobileSettingsBtn"
+                                style="padding: 0.6rem 0.75rem; font-size: 0.88rem; background: #f4f4f5;">
+                                <i class="fa-solid fa-user-gear"></i> Account Settings
+                            </a>
+                            <a href="#" class="nav-item" id="mobileLogoutBtn"
+                                style="padding: 0.6rem 0.75rem; font-size: 0.88rem; color: #dc2626; background: #fef2f2;">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+                            </a>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Dataset Status & Upload Action (Just left of divider & notification) -->
+                <div class="nothing-dataset-actions">
+                    <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
+
+                    <div id="uploadedFileIndicator" class="uploaded-file-pill" style="display: none;">
+                        <span class="file-status-dot" aria-hidden="true"></span>
+                        <i class="fa-solid fa-file-csv"></i>
+                        <span id="uploadedFileName"></span>
+                        <button type="button" class="file-clear-btn" id="clearUploadedFileBtn" aria-label="Remove file" title="Remove file">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <button class="primary-btn" id="uploadCsvBtn"
+                        onclick="document.getElementById('csvFileInput').click()">
+                        <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                        <span>Upload CSV</span>
+                    </button>
+
+                    <button type="button" class="nav-square-search-btn" id="navSearchToggleBtn"
+                        aria-label="Toggle Search" title="Search (⌘K)">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+
+                <span class="nothing-v-divider" aria-hidden="true"></span>
+
+                <div class="right-actions">
+                    <!-- Theme Toggle (Disabled for Light Mode Focus) -->
+                    <button class="theme-toggle-btn nav-circle-btn" id="themeToggleBtn" aria-label="Toggle Theme" title="Toggle Theme" style="display: none;">
+                        <i class="fa-solid fa-moon moon-icon"></i>
+                        <i class="fa-solid fa-sun sun-icon"></i>
+                    </button>
+
+                    <!-- Notification Bell -->
+                    <div class="notification-wrapper" style="position: relative;">
+                        <button class="icon-btn nav-circle-btn" id="notificationBtn" aria-label="Notifications" title="Notifications">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="notification-dot" id="notificationDot" style="display: none;"></span>
+                        </button>
+                        <div class="notification-dropdown glass-panel nav-dropdown-panel" id="notificationDropdown"
+                            style="display: none; position: absolute; top: calc(100% + 12px); right: 0; width: 310px; padding: 1rem; z-index: 100;">
+                            <div class="dropdown-header"
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; padding-bottom: 0.6rem; border-bottom: 1px solid #e4e4e7;">
+                                <h4 style="margin: 0; font-size: 0.9rem; font-weight: 600;">Notifications</h4>
+                                <span class="clear-btn" id="clearNotifications"
+                                    style="font-size: 0.78rem; cursor: pointer; font-weight: 600; color: #ff5500;">Clear All</span>
+                            </div>
+                            <div class="notification-list" id="notificationList">
+                                <p class="empty-state" style="margin: 0; font-size: 0.84rem; color: #71717a;">No new notifications</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Profile Status Pill (Nothing OS Style with Live Green Dot) -->
+                    <div class="user-profile-container" style="position: relative;">
+                        <div class="user-profile nav-profile-pill" id="userProfileBtn">
+                            <span class="nothing-live-dot" aria-hidden="true"></span>
+                            <div id="sidebarAvatar" class="nav-avatar-circle">
+                                <img src="assets/icons/profile.png" alt="Profile" id="sidebarAvatarIcon">
+                            </div>
+                            <div class="user-info">
+                                <span class="user-name" id="sidebarUserName">Store 12</span>
+                                <span class="user-role" id="sidebarUserRole">Electronics</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down nav-profile-chevron" id="userProfileChevron"></i>
+                        </div>
+
+                        <!-- Profile Dropdown -->
+                        <div class="profile-dropdown glass-panel nav-dropdown-panel" id="profileDropdown"
+                            style="display: none; position: absolute; top: calc(100% + 12px); right: 0; width: 228px; padding: 0.5rem; flex-direction: column; z-index: 100;">
+                            <div class="profile-dropdown-header"
+                                style="padding: 0.65rem 0.75rem; border-bottom: 1px solid #e4e4e7; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.7rem;">
+                                <div id="dropdownAvatar" class="nav-avatar-circle" style="width: 30px; height: 30px;">
+                                    <img src="assets/icons/profile.png" alt="Profile" id="dropdownAvatarIcon">
+                                </div>
+                                <div>
+                                    <span
+                                        style="display: block; font-size: 0.84rem; font-weight: 600; color: #111111;"
+                                        id="dropdownUserName">Store 12</span>
+                                    <span style="display: block; font-size: 0.74rem; color: #71717a;"
+                                        id="dropdownUserRole">Electronics</span>
+                                </div>
+                            </div>
+                            <a href="#" class="nav-item nav-dropdown-item" id="dropdownSettingsBtn">
+                                <i class="fa-solid fa-user-gear"></i> Account Settings
+                            </a>
+                            <a href="#" class="nav-item nav-dropdown-item nav-dropdown-danger" id="dropdownLogoutBtn">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+                            </a>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Hamburger Menu Button -->
+                <button class="hamburger-btn icon-btn nav-circle-btn" id="mobileMenuToggle" style="display: none;" title="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </div>
-            <!-- Hamburger Menu Button -->
-            <button class="hamburger-btn icon-btn" id="mobileMenuToggle" style="display: none;" title="Toggle Menu">
-                <i class="fa-solid fa-bars"></i>
-            </button>
         </header>
 
         <!-- Main Dashboard Content -->
         <main class="main-content">
             <header class="top-bar">
                 <div class="search-container glass-panel">
-                    <i class="fa-solid fa-search"></i>
-                    <input type="text" id="dashboardSearch" placeholder="Search inventory or explore insights..."
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="dashboardSearch" placeholder="Search..."
                         autocomplete="off">
                     <div class="search-suggestions-dropdown" id="searchSuggestions"></div>
                 </div>
-                <div class="header-actions" style="display: flex; gap: 1rem; align-items: center;">
-                    <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
-
-                    <!-- New User Format Guide Badge (Placed left of the upload button) -->
+                <button type="button" class="search-clear-btn" id="clearSearchInputBtn"
+                    aria-label="Clear search" title="Clear search" style="display: none;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="header-actions">
+                    <!-- New User Format Guide Badge -->
                     <div id="newUserCsvGuide" class="new-user-guide-badge glass-panel">
-                        <i class="fa-solid fa-circle-info" style="color: #f5c518; font-size: 0.85rem;"></i>
-                        <span>New here? Learn how it works &amp; what CSV schema to upload.</span>
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>New here? Learn CSV schema &amp; setup.</span>
                         <button class="guide-link-btn" onclick="switchView('howItWorks')">
-                            Go to Guide <i class="fa-solid fa-up-right-from-square"></i>
+                            Guide <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         </button>
                     </div>
-
-                    <!-- Uploaded File Indicator -->
-                    <div id="uploadedFileIndicator" class="uploaded-file-pill" style="display: none;">
-                        <i class="fa-solid fa-file-csv"></i>
-                        <span id="uploadedFileName"></span>
-                        <i class="fa-solid fa-xmark" id="clearUploadedFileBtn"></i>
-                    </div>
-
-                    <button class="primary-btn" id="uploadCsvBtn"
-                        onclick="document.getElementById('csvFileInput').click()">
-                        <i class="fa-solid fa-file-csv"></i> Upload CSV Data
-                    </button>
                 </div>
             </header>
 
@@ -1306,7 +998,7 @@
                                 Demand Forecast
                             </h2>
                             <div class="chart-header-controls" style="display: none;">
-                                <button type="button" id="btnOpenAccuracyScorecard" class="secondary-btn" style="padding: 0.35rem 0.75rem; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 0.4rem; height: 32px; border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.08); color: var(--status-success); cursor: pointer;" title="View Closed-Loop Forecast Accuracy Audit & Model Scorecard">
+                                <button type="button" id="btnOpenAccuracyScorecard" class="secondary-btn" onclick="openAccuracyScorecardModal()" style="padding: 0.35rem 0.75rem; font-size: 0.75rem; display: inline-flex; align-items: center; gap: 0.4rem; height: 32px; border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.08); color: var(--status-success); cursor: pointer;" title="View Closed-Loop Forecast Accuracy Audit & Model Scorecard">
                                     <i class="fa-solid fa-award"></i>
                                     <span>Accuracy: <strong id="dashboardAccuracyPill">--%</strong></span>
                                 </button>
@@ -1615,230 +1307,243 @@
 
             <!-- Executive Financial & ROI View -->
             <div class="financials-content" id="financialsView" style="display: none;">
-                <header class="page-header">
-                    <h1>Financial Control Tower</h1>
-                    <p class="subtitle">Real-time capital efficiency, procurement spends, and predictive ROI analytics.
-                    </p>
+                <!-- Editorial Page Header -->
+                <header class="page-header fin-page-header">
+                    <div class="fin-header-main">
+                        <h1>Financial Control Tower</h1>
+                    </div>
                 </header>
 
                 <!-- Financial KPIs Grid -->
-                <div class="financials-kpi-grid"
-                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                <div class="financials-kpi-grid">
                     <!-- KPI 1: Capital Tied Up (COGS) -->
-                    <div class="kpi-card glass-panel interactive" id="kpiCapitalTiedCard">
-                        <div class="kpi-icon action-icon"
-                            style="background: rgba(139, 92, 246, 0.15); color: var(--accent-primary);"><i
-                                class="fa-solid fa-vault"></i></div>
-                        <div class="kpi-details">
-                            <span class="kpi-label">
-                                <div class="info-tooltip" style="margin-left: 0; margin-right: 0.35rem;">
+                    <div class="kpi-card glass-panel interactive fin-kpi-card" id="kpiCapitalTiedCard">
+                        <div class="fin-kpi-top">
+                            <span class="kpi-label fin-kpi-label">
+                                Capital Tied Up
+                                <div class="info-tooltip fin-tooltip">
                                     <i class="fa-solid fa-circle-info"></i>
-                                    <span class="tooltip-text">Total wholesale monetary capital currently tied up in
-                                        physical inventory. Calculated as: Stock * Wholesale Cost.</span>
+                                    <span class="tooltip-text">Total wholesale monetary capital currently tied up in physical inventory. Calculated as: Stock * Wholesale Cost.</span>
                                 </div>
-                                Capital Tied Up (Wholesale)
                             </span>
-                            <h3 class="kpi-value" id="financial-capital-tied">৳—</h3>
-                            <span class="trend neutral">Active capital on hand</span>
+                            <span class="fin-kpi-glyph" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                    <path d="M2 17l10 5 10-5"/>
+                                    <path d="M2 12l10 5 10-5"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="kpi-details fin-kpi-body">
+                            <h3 class="kpi-value fin-kpi-value" id="financial-capital-tied">৳—</h3>
+                            <span class="trend neutral fin-kpi-sub">Active wholesale capital on hand</span>
                         </div>
                     </div>
 
                     <!-- KPI 2: Retail Portfolio Value -->
-                    <div class="kpi-card glass-panel interactive" id="kpiRetailValCard">
-                        <div class="kpi-icon success-icon"><i class="fa-solid fa-coins"></i></div>
-                        <div class="kpi-details">
-                            <span class="kpi-label">
-                                <div class="info-tooltip" style="margin-left: 0; margin-right: 0.35rem;">
-                                    <i class="fa-solid fa-circle-info"></i>
-                                    <span class="tooltip-text">Total potential retail revenue value of current inventory
-                                        if sold at current market prices.</span>
-                                </div>
+                    <div class="kpi-card glass-panel interactive fin-kpi-card" id="kpiRetailValCard">
+                        <div class="fin-kpi-top">
+                            <span class="kpi-label fin-kpi-label">
                                 Retail Valuation
+                                <div class="info-tooltip fin-tooltip">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span class="tooltip-text">Total potential retail revenue value of current inventory if sold at current market prices.</span>
+                                </div>
                             </span>
-                            <h3 class="kpi-value" id="financial-retail-value">৳—</h3>
-                            <span class="trend neutral" id="financial-margin-percentage">Estimated 30% margin</span>
+                            <span class="fin-kpi-glyph" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                                    <polyline points="16 7 22 7 22 13"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="kpi-details fin-kpi-body">
+                            <h3 class="kpi-value fin-kpi-value" id="financial-retail-value">৳—</h3>
+                            <span class="trend neutral fin-kpi-sub" id="financial-margin-percentage">Estimated 30% margin</span>
                         </div>
                     </div>
 
                     <!-- KPI 3: AI Revenue at Risk -->
-                    <div class="kpi-card glass-panel interactive" id="kpiRevAtRiskCard"
-                        style="border-color: rgba(239, 68, 68, 0.2);">
-                        <div class="kpi-icon warning-icon"
-                            style="background: rgba(239, 68, 68, 0.15); color: var(--status-danger);"><i
-                                class="fa-solid fa-triangle-exclamation"></i></div>
-                        <div class="kpi-details">
-                            <span class="kpi-label">
-                                <div class="info-tooltip" style="margin-left: 0; margin-right: 0.35rem;">
+                    <div class="kpi-card glass-panel interactive fin-kpi-card fin-kpi-card-risk" id="kpiRevAtRiskCard">
+                        <div class="fin-kpi-top">
+                            <span class="kpi-label fin-kpi-label">
+                                Revenue at Risk
+                                <div class="info-tooltip fin-tooltip">
                                     <i class="fa-solid fa-circle-info"></i>
-                                    <span class="tooltip-text">Potential sales revenue that will be lost in the next
-                                        forecast period if low-stock products are not replenished before
-                                        stockout.</span>
+                                    <span class="tooltip-text">Potential sales revenue that will be lost in the next forecast period if low-stock products are not replenished before stockout.</span>
                                 </div>
-                                AI Revenue at Risk
                             </span>
-                            <h3 class="kpi-value" id="financial-revenue-at-risk" style="color: var(--status-danger);">৳—
-                            </h3>
-                            <span class="trend negative" id="financial-risk-skus">0 SKUs under-stocked</span>
+                            <span class="fin-kpi-glyph fin-glyph-risk" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                    <line x1="12" y1="9" x2="12" y2="13"/>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="kpi-details fin-kpi-body">
+                            <h3 class="kpi-value fin-kpi-value fin-value-danger" id="financial-revenue-at-risk">৳—</h3>
+                            <span class="trend negative fin-kpi-sub" id="financial-risk-skus">0 SKUs under-stocked</span>
                         </div>
                     </div>
 
                     <!-- KPI 4: Committed PO Spend -->
-                    <div class="kpi-card glass-panel interactive" id="kpiPoSpendCard">
-                        <div class="kpi-icon info-icon"
-                            style="background: rgba(59, 130, 246, 0.15); color: var(--status-info);"><i
-                                class="fa-solid fa-truck-ramp-box"></i></div>
-                        <div class="kpi-details">
-                            <span class="kpi-label">
-                                <div class="info-tooltip" style="margin-left: 0; margin-right: 0.35rem;">
-                                    <i class="fa-solid fa-circle-info"></i>
-                                    <span class="tooltip-text">Cumulative capital routed through drafted or finalized
-                                        purchase orders across all suppliers.</span>
-                                </div>
+                    <div class="kpi-card glass-panel interactive fin-kpi-card" id="kpiPoSpendCard">
+                        <div class="fin-kpi-top">
+                            <span class="kpi-label fin-kpi-label">
                                 Committed PO Spend
+                                <div class="info-tooltip fin-tooltip">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span class="tooltip-text">Cumulative capital routed through drafted or finalized purchase orders across all suppliers.</span>
+                                </div>
                             </span>
-                            <h3 class="kpi-value" id="financial-total-spend">৳—</h3>
-                            <span class="trend neutral">Across logistics channels</span>
+                            <span class="fin-kpi-glyph" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="kpi-details fin-kpi-body">
+                            <h3 class="kpi-value fin-kpi-value" id="financial-total-spend">৳—</h3>
+                            <span class="trend neutral fin-kpi-sub">Across logistics channels</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- AI Semantic Search Section -->
-                <section class="glass-panel" style="padding: 1.5rem; margin-bottom: 2rem;">
-                    <div class="section-header"
-                        style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
-                        <h2
-                            style="font-size: 1.15rem; margin: 0; display: inline-flex; align-items: center; gap: 0.5rem;">
-                            <i class="fa-solid fa-magnifying-glass-chart" style="color: var(--accent-primary);"></i> AI
-                            Semantic Financial Search
-                        </h2>
-                        <span class="badge"
-                            style="background: rgba(16, 185, 129, 0.15); color: var(--status-success); border-color: rgba(16, 185, 129, 0.3); font-size: 0.75rem;">Vector
-                            Search Enabled</span>
+                <section class="glass-panel fin-section-card fin-search-section">
+                    <div class="section-header fin-section-header">
+                        <div class="fin-section-title-group">
+                            <h2>Semantic Financial Search</h2>
+                        </div>
+                        <span class="fin-meta-tag">Vector Index</span>
                     </div>
-                    <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.4;">
-                        Search semantically through your purchase orders, order items, and marketing promotions using
-                        natural language. The system analyzes terms conceptually to match your operational intent.
-                    </p>
-                    <div style="display: flex; gap: 0.75rem; margin-bottom: 1.25rem;">
-                        <input type="text" id="financialSemanticSearchInput" class="settings-input"
-                            placeholder="Try searching: 'bulk electronics orders' or 'clear slow inventory'..."
-                            style="flex: 1; padding: 0.75rem 1rem; font-size: 0.9rem;">
-                        <button id="financialSemanticSearchBtn" class="primary-btn"
-                            style="padding: 0.75rem 1.5rem; border-radius: var(--radius-md); font-weight: 500; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; border: none; cursor: pointer;">
-                            <i class="fa-solid fa-magnifying-glass"></i> Search
+
+                    <div class="fin-pill-search-bar">
+                        <i class="fa-solid fa-magnifying-glass fin-search-leading-icon"></i>
+                        <input type="text" id="financialSemanticSearchInput" class="settings-input fin-search-input"
+                            placeholder="Search e.g. 'bulk electronics orders' or 'clear slow inventory'...">
+                        <button id="financialSemanticSearchBtn" class="primary-btn fin-search-btn">
+                            <span>Search</span>
                         </button>
                     </div>
+
                     <!-- Results container -->
-                    <div id="financialSemanticSearchResults"
-                        style="display: none; flex-direction: column; gap: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 1.25rem; margin-top: 1.25rem;">
+                    <div id="financialSemanticSearchResults" class="fin-search-results" style="display: none;">
                         <!-- Match groups will be inserted here -->
                     </div>
                 </section>
 
                 <!-- AI Supply Chain Dependency Map (Graph DB Diagnostics) -->
-                <section class="glass-panel" style="padding: 1.5rem; margin-bottom: 2rem;">
-                    <div class="section-header"
-                        style="margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
-                        <h2
-                            style="font-size: 1.15rem; margin: 0; display: inline-flex; align-items: center; gap: 0.5rem;">
-                            <i class="fa-solid fa-circle-nodes" style="color: var(--status-warning);"></i> AI Supply
-                            Chain Dependency & Bottleneck Map
-                        </h2>
-                        <span class="badge warning" style="font-size: 0.75rem;">Graph DB Engine Active</span>
+                <section class="glass-panel fin-section-card fin-graph-section">
+                    <div class="section-header fin-section-header">
+                        <div class="fin-section-title-group">
+                            <h2>
+                                Supply Chain Dependency Map
+                                <div class="info-tooltip fin-tooltip">
+                                    <i class="fa-solid fa-circle-info"></i>
+                                    <span class="tooltip-text">Graph diagnostics highlighting vendor concentration, single-points-of-failure, and tied capital.</span>
+                                </div>
+                            </h2>
+                        </div>
+                        <span class="fin-meta-tag">Graph Engine</span>
                     </div>
-                    <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.4;">
-                        This diagnostics view leverages in-memory graph algorithms to analyze supplier, item, and
-                        category linkages. It automatically highlights operational dependencies, potential
-                        single-points-of-failure, and capital tied to a single vendor.
-                    </p>
 
                     <!-- Risk Analysis Content Grid -->
-                    <div class="supply-chain-graph-grid"
-                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;"
-                        id="supplyChainGraphContainer">
+                    <div class="supply-chain-graph-grid fin-graph-grid" id="supplyChainGraphContainer">
                         <!-- Left: Bottleneck Suppliers -->
-                        <div class="glass-panel"
-                            style="padding: 1.25rem; background: rgba(0,0,0,0.15); border-color: rgba(255,255,255,0.04);">
-                            <h3
-                                style="font-size: 0.95rem; color: var(--text-primary); margin: 0 0 1rem 0; display: flex; align-items: center; gap: 0.5rem;">
-                                <i class="fa-solid fa-triangle-exclamation" style="color: var(--status-danger);"></i>
-                                Critical Supplier Bottlenecks
-                            </h3>
-                            <div id="supplierBottleneckList" style="display: flex; flex-direction: column; gap: 1rem;">
-                                <p style="color: var(--text-muted); font-size: 0.85rem; font-style: italic;">Upload
-                                    inventory CSV to run graph diagnostics.</p>
+                        <div class="glass-panel fin-tray-panel">
+                            <h3 class="fin-tray-heading">Critical Supplier Bottlenecks</h3>
+                            <div id="supplierBottleneckList" class="fin-tray-list">
+                                <p class="fin-empty-note">Upload inventory CSV to run graph diagnostics.</p>
                             </div>
                         </div>
 
                         <!-- Right: Vulnerable SKUs -->
-                        <div class="glass-panel"
-                            style="padding: 1.25rem; background: rgba(0,0,0,0.15); border-color: rgba(255,255,255,0.04);">
-                            <h3
-                                style="font-size: 0.95rem; color: var(--text-primary); margin: 0 0 1rem 0; display: flex; align-items: center; gap: 0.5rem;">
-                                <i class="fa-solid fa-circle-exclamation" style="color: var(--status-warning);"></i>
-                                High Risk SKUs (Supply Vulnerability)
-                            </h3>
-                            <div id="vulnerableSkusList" style="display: flex; flex-direction: column; gap: 1rem;">
-                                <p style="color: var(--text-muted); font-size: 0.85rem; font-style: italic;">Upload
-                                    inventory CSV to view vulnerable SKUs.</p>
+                        <div class="glass-panel fin-tray-panel">
+                            <h3 class="fin-tray-heading">High Risk SKUs</h3>
+                            <div id="vulnerableSkusList" class="fin-tray-list">
+                                <p class="fin-empty-note">Upload inventory CSV to view vulnerable SKUs.</p>
                             </div>
                         </div>
                     </div>
                 </section>
 
                 <!-- Financial Charts Section -->
-                <div class="financials-charts-grid"
-                    style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <div class="financials-charts-grid">
                     <!-- Chart 1: Category Capital Allocation -->
-                    <section class="chart-section glass-panel" style="padding: 1.5rem;">
-                        <div class="section-header" style="margin-bottom: 1.5rem;">
-                            <h2 style="font-size: 1.1rem; margin: 0;"><i class="fa-solid fa-chart-pie"
-                                    style="color: var(--accent-primary);"></i> Capital Allocation</h2>
+                    <section class="chart-section glass-panel fin-section-card fin-chart-card">
+                        <div class="section-header fin-section-header fin-header-compact">
+                            <div class="fin-section-title-group">
+                                <h2>
+                                    Capital Allocation
+                                    <div class="info-tooltip fin-tooltip">
+                                        <i class="fa-solid fa-circle-info"></i>
+                                        <span class="tooltip-text">Wholesale capital distribution by category</span>
+                                    </div>
+                                </h2>
+                            </div>
                         </div>
-                        <div
-                            style="position: relative; height: 260px; display: flex; align-items: center; justify-content: center;">
-                            <canvas id="financialsCategoryChart"></canvas>
+                        <div class="fin-chart-canvas-wrap fin-chart-doughnut-wrap">
+                            <div class="fin-doughnut-canvas-box">
+                                <canvas id="financialsCategoryChart"></canvas>
+                            </div>
+                            <ul id="financialsCategoryLegend" class="fin-doughnut-legend"></ul>
                         </div>
                     </section>
 
                     <!-- Chart 2: Spend Velocity by Month -->
-                    <section class="chart-section glass-panel" style="padding: 1.5rem;">
-                        <div class="section-header" style="margin-bottom: 1.5rem;">
-                            <h2 style="font-size: 1.1rem; margin: 0;"><i class="fa-solid fa-chart-simple"
-                                    style="color: var(--status-success);"></i> Supplier Spend Velocity</h2>
+                    <section class="chart-section glass-panel fin-section-card fin-chart-card">
+                        <div class="section-header fin-section-header fin-header-compact">
+                            <div class="fin-section-title-group">
+                                <h2>
+                                    Supplier Spend Velocity
+                                    <div class="info-tooltip fin-tooltip">
+                                        <i class="fa-solid fa-circle-info"></i>
+                                        <span class="tooltip-text">Monthly procurement outflow</span>
+                                    </div>
+                                </h2>
+                            </div>
                         </div>
-                        <div style="position: relative; height: 260px;">
+                        <div class="fin-chart-canvas-wrap">
                             <canvas id="financialsSpendChart"></canvas>
                         </div>
                     </section>
                 </div>
 
                 <!-- Category Asset Allocation Matrix & ROI Slider -->
-                <div class="financials-bottom-grid"
-                    style="display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
-
+                <div class="financials-bottom-grid">
                     <!-- Table: Category Asset Allocation -->
-                    <section class="glass-panel" style="padding: 1.5rem;">
-                        <div class="section-header" style="margin-bottom: 1.5rem;">
-                            <h2 style="font-size: 1.1rem; margin: 0;"><i class="fa-solid fa-table-list"
-                                    style="color: var(--accent-secondary);"></i> Category Cost vs Value Matrix</h2>
+                    <section class="glass-panel fin-section-card fin-matrix-card">
+                        <div class="section-header fin-section-header fin-header-compact">
+                            <div class="fin-section-title-group">
+                                <h2>
+                                    Category Cost vs. Value Matrix
+                                    <div class="info-tooltip fin-tooltip">
+                                        <i class="fa-solid fa-circle-info"></i>
+                                        <span class="tooltip-text">Unit inventory, wholesale cost, retail valuation, and margin</span>
+                                    </div>
+                                </h2>
+                            </div>
                         </div>
-                        <div class="table-wrapper" style="max-height: 310px; overflow-y: auto;">
-                            <table class="inventory-table" style="width: 100%; border-collapse: collapse;">
+                        <div class="table-wrapper fin-table-wrapper">
+                            <table class="inventory-table fin-matrix-table">
                                 <thead>
                                     <tr>
-                                        <th style="padding: 0.75rem 0.5rem; text-align: left;">Category</th>
-                                        <th style="padding: 0.75rem 0.5rem; text-align: right;">Units Hand</th>
-                                        <th style="padding: 0.75rem 0.5rem; text-align: right;">Tied Wholesale</th>
-                                        <th style="padding: 0.75rem 0.5rem; text-align: right;">Est. Retail</th>
-                                        <th style="padding: 0.75rem 0.5rem; text-align: right;">Gross Margin</th>
+                                        <th style="text-align: left;">Category</th>
+                                        <th style="text-align: left;">Units</th>
+                                        <th style="text-align: left;">Tied Wholesale</th>
+                                        <th style="text-align: left;">Est. Retail</th>
+                                        <th style="text-align: left;">Gross Margin</th>
                                     </tr>
                                 </thead>
                                 <tbody id="financialsCategoryTableBody">
                                     <tr>
-                                        <td colspan="5"
-                                            style="text-align: center; color: var(--text-muted); padding: 2rem;">
-                                            Awaiting sales data to compute matrix...</td>
+                                        <td colspan="5" class="fin-table-empty">
+                                            Awaiting sales data to compute matrix...
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -1846,65 +1551,50 @@
                     </section>
 
                     <!-- Widget: ROI Buffer Optimizer -->
-                    <section class="glass-panel premium-glow"
-                        style="padding: 1.5rem; border-color: rgba(139, 92, 246, 0.25); display: flex; flex-direction: column; justify-content: space-between;">
+                    <section class="glass-panel fin-section-card fin-roi-card">
                         <div>
-                            <div class="section-header" style="margin-bottom: 1rem;">
-                                <h2 style="font-size: 1.15rem; margin: 0;"><i class="fa-solid fa-wand-magic-sparkles"
-                                        style="color: var(--accent-primary);"></i> AI ROI Buffer Optimizer</h2>
-                                <span class="badge"
-                                    style="background: rgba(139, 92, 246, 0.15); color: var(--accent-primary); border-color: rgba(139, 92, 246, 0.3);">Simulation
-                                    Active</span>
+                            <div class="section-header fin-section-header fin-header-compact">
+                                <div class="fin-section-title-group">
+                                    <h2>
+                                        ROI Buffer Optimizer
+                                        <div class="info-tooltip fin-tooltip">
+                                            <i class="fa-solid fa-circle-info"></i>
+                                            <span class="tooltip-text">Safety stock capital vs. recovered revenue</span>
+                                        </div>
+                                    </h2>
+                                </div>
+                                <span class="fin-meta-tag">Simulator</span>
                             </div>
-                            <p
-                                style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 1.5rem;">
-                                Adjust your safety buffer target. The simulation projects the wholesale capital required
-                                vs the retail revenue saved by eliminating stockout risks.
-                            </p>
 
                             <!-- Slider Input -->
-                            <div style="margin-bottom: 1.5rem;">
-                                <div
-                                    style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
-                                    <span>Procurement Safety Buffer</span>
-                                    <span style="font-weight: 600; color: #ffffff;" id="roiSliderVal">1.4x</span>
+                            <div class="fin-slider-group">
+                                <div class="fin-slider-label-row">
+                                    <span>Safety Buffer Multiplier</span>
+                                    <span class="fin-slider-badge" id="roiSliderVal">1.4x</span>
                                 </div>
                                 <input type="range" id="roiBufferSlider" min="1.0" max="2.0" step="0.1" value="1.4"
-                                    class="roi-slider-track" oninput="simulateROI()"
-                                    style="width: 100%; accent-color: #ffffff; cursor: pointer;">
-                                <div
-                                    style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem;">
-                                    <span>Aggressive (1.0x)</span>
-                                    <span>Balanced (1.5x)</span>
-                                    <span>Conservative (2.0x)</span>
+                                    class="roi-slider-track" oninput="simulateROI()">
+                                <div class="fin-slider-scale">
+                                    <span>1.0x Lean</span>
+                                    <span>1.5x Balanced</span>
+                                    <span>2.0x Conservative</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Real-time balance changes -->
-                        <div class="glass-panel"
-                            style="padding: 1rem; background: rgba(255,255,255,0.02); display: flex; flex-direction: column; gap: 0.75rem; border-color: rgba(255,255,255,0.04); margin-top: 1rem;">
-                            <div
-                                style="display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem;">
-                                <span style="color: var(--text-muted);"><i class="fa-solid fa-plus-circle"
-                                        style="color: var(--status-info); margin-right: 0.35rem;"></i> Capital
-                                    Required:</span>
-                                <span style="font-weight: 600; color: var(--text-primary);"
-                                    id="roiCapitalRequired">৳0.00</span>
+                        <div class="glass-panel fin-roi-summary-tray">
+                            <div class="fin-roi-metric-row">
+                                <span class="fin-roi-metric-label">Capital Required</span>
+                                <span class="fin-roi-metric-val" id="roiCapitalRequired">৳0.00</span>
                             </div>
-                            <div
-                                style="display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem;">
-                                <span style="color: var(--text-muted);"><i class="fa-solid fa-shield-halved"
-                                        style="color: var(--status-success); margin-right: 0.35rem;"></i> Recovered
-                                    Revenue:</span>
-                                <span style="font-weight: 600; color: var(--status-success); font-size: 0.95rem;"
-                                    id="roiRecoveredRevenue">৳0.00</span>
+                            <div class="fin-roi-metric-row">
+                                <span class="fin-roi-metric-label">Recovered Revenue</span>
+                                <span class="fin-roi-metric-val fin-text-positive" id="roiRecoveredRevenue">৳0.00</span>
                             </div>
-                            <div
-                                style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 0.5rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--text-muted);">
-                                <span>Net ROI Projection:</span>
-                                <span style="font-weight: 700; color: var(--accent-primary);" id="roiNetProjection">0.0%
-                                    Return</span>
+                            <div class="fin-roi-metric-row fin-roi-metric-net">
+                                <span class="fin-roi-metric-label">Net ROI Projection</span>
+                                <span class="fin-roi-metric-net-val" id="roiNetProjection">0.0% Return</span>
                             </div>
                         </div>
                     </section>
@@ -5095,7 +4785,7 @@
                         <p style="margin: 0.2rem 0 0 0; font-size: 0.8rem; color: var(--text-muted);">Empirical backtesting audit comparing Prophet predictive models against observed retail demand.</p>
                     </div>
                 </div>
-                <button class="sku-modal-close" id="closeAccuracyScorecardModal"><i class="fa-solid fa-xmark"></i></button>
+                <button class="sku-modal-close" id="closeAccuracyScorecardModal" onclick="closeAccuracyScorecardModal()"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
             <!-- Scorecard Summary KPIs -->
@@ -5287,7 +4977,7 @@
 
     <!-- html2pdf Library for premium PO document exports -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <script src="app.js?v=15"></script>
+    <script src="app.js?v=46"></script>
 </body>
 
 </html>
