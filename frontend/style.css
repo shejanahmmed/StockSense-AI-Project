@@ -17321,8 +17321,8 @@ body.light-mode #dashboardView #promo-planner-section .promo-card {
 }
 
 body.light-mode #dashboardView #promo-planner-section .promo-card:hover {
-    transform: translateY(-3px) !important;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09) !important;
+    transform: none !important;
+    box-shadow: none !important;
 }
 
 body.light-mode #dashboardView #promo-planner-section .promo-card-title {
@@ -17825,6 +17825,17 @@ body.light-mode #dashboardView #kpiMarginCard .trend {
     border: 1px solid #d8b4fe !important;
 }
 
+/* Normal-weight Black Text in BI Card Bottom Pills */
+body.light-mode #dashboardView .metrics-grid .kpi-card .trend,
+body.light-mode #dashboardView .metrics-grid .kpi-card .trend span,
+body.light-mode #dashboardView #kpiDailyVsForecastCard .trend span,
+body.light-mode #dashboardView #kpiDemandTrendCard .trend.positive,
+body.light-mode #dashboardView #kpiDemandTrendCard .trend.negative,
+body.light-mode #dashboardView #kpiDemandTrendCard .trend.neutral {
+    color: #000000 !important;
+    font-weight: 400 !important;
+}
+
 /* Shared Info Tooltip & Typography Polish inside BI Cards */
 body.light-mode #dashboardView .metrics-grid .kpi-card .info-tooltip i {
     color: #475569 !important;
@@ -17958,4 +17969,103 @@ body.light-mode .sku-modal-container .sku-table tbody td:nth-child(2) > div > sp
 
 body.light-mode .sku-modal-container .sku-table tbody td:nth-child(6) {
     color: #6d28d9 !important;
+}
+
+/* ==========================================================================
+   HOW IT WORKS (#howItWorksView) — Clean Minimal Timeline & Card Alignment
+   ========================================================================== */
+body.light-mode #howItWorksView .hiw-step-card,
+body.light-mode #howItWorksView .hiw-step-card.glass-panel {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    align-items: stretch !important;
+}
+
+body.light-mode #howItWorksView .hiw-step-left {
+    width: 68px;
+    padding-top: 0.35rem;
+}
+
+body.light-mode #howItWorksView .hiw-step-number {
+    width: 44px;
+    height: 44px;
+    background: #111111 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    border: 2px solid #111111 !important;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+body.light-mode #howItWorksView .hiw-step-connector {
+    width: 2px;
+    background: #cbd5e1 !important;
+    margin-top: 0.45rem;
+    margin-bottom: 0.25rem;
+}
+
+body.light-mode #howItWorksView .hiw-step-body {
+    background: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 16px !important;
+    padding: 1.35rem 1.5rem !important;
+    margin-bottom: 1.35rem !important;
+    box-shadow: none !important;
+    gap: 1.15rem;
+}
+
+body.light-mode #howItWorksView .hiw-step-content h3 {
+    color: #111111 !important;
+    font-weight: 700;
+}
+
+body.light-mode #howItWorksView .hiw-step-content p {
+    color: #3f3f46 !important;
+}
+
+body.light-mode #howItWorksView .hiw-step-tip {
+    background: #eef2ff !important;
+    border: 1px solid #c7d2fe !important;
+    color: #1e1b4b !important;
+    border-radius: 10px !important;
+    padding: 0.75rem 1rem !important;
+}
+
+body.light-mode #howItWorksView .hiw-csv-format {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 12px !important;
+}
+
+body.light-mode #howItWorksView .hiw-csv-label {
+    color: #15803d !important;
+}
+
+body.light-mode #howItWorksView .hiw-csv-table th {
+    color: #111111 !important;
+    border-bottom: 1.5px solid #cbd5e1 !important;
+    font-weight: 700;
+}
+
+body.light-mode #howItWorksView .hiw-csv-table td {
+    color: #18181b !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    font-weight: 500;
+}
+
+body.light-mode #howItWorksView .hiw-feature-chip {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 12px !important;
+}
+
+body.light-mode #howItWorksView .hiw-feature-chip strong {
+    color: #111111 !important;
+}
+
+body.light-mode #howItWorksView .hiw-feature-chip span {
+    color: #3f3f46 !important;
 }

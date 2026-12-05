@@ -71,71 +71,73 @@ let scheduledPromoIds = new Set();
 let selectedInventorySKUs = new Set();
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Fetch live currency rates
-    fetchExchangeRates();
+    const safeInit = (label, fn) => {
+        try {
+            if (typeof fn === 'function') fn();
+        } catch (err) {
+            console.error(`[Init:${label}]`, err);
+        }
+    };
 
-    // 0. Initialize Authentication
-    initAuth();
+    // 0. Initialize Authentication & Navigation first so page switching never blocks
+    safeInit('initAuth', initAuth);
+    safeInit('setupNavigation', setupNavigation);
+
+    // Fetch live currency rates
+    safeInit('fetchExchangeRates', fetchExchangeRates);
 
     // 1. Initialize PO modal listeners
-    initPoModal();
+    safeInit('initPoModal', initPoModal);
 
     // 2. Initialize the Forecast Chart
-    initChart();
-    initChartControls();
+    safeInit('initChart', initChart);
+    safeInit('initChartControls', initChartControls);
 
     // 3. Setup CSV Upload Listener (also restores cached data if CSV was uploaded before)
-    setupCsvUpload();
+    safeInit('setupCsvUpload', setupCsvUpload);
 
     // 4. Initialize Search Filtering
-    initSearch();
+    safeInit('initSearch', initSearch);
 
-    // 5. Initialize Notifications
-    initNotifications();
-
-    // 5b. Initialize Theme Toggle
-    initThemeToggle();
-
-    // 6. Setup Navigation
-    setupNavigation();
+    // 5. Initialize Notifications & Theme
+    safeInit('initNotifications', initNotifications);
+    safeInit('initThemeToggle', initThemeToggle);
 
     // 7. Initialize Chat
-    initChat();
-    initHelpChat();
+    safeInit('initChat', initChat);
+    safeInit('initHelpChat', initHelpChat);
 
     // 8. Initialize Inventory Actions (Filter & Download)
-    initInventoryActions();
+    safeInit('initInventoryActions', initInventoryActions);
 
     // 9. Initialize User Profile
-    initUserProfile();
+    safeInit('initUserProfile', initUserProfile);
 
-    // 10. Initialize Footer
-    initFooter();
-
-    // 11. Initialize Legal Pages Scroll-Spy (Privacy + Terms of Service)
-    initLegalScrollSpy();
+    // 10. Initialize Footer & Legal Pages
+    safeInit('initFooter', initFooter);
+    safeInit('initLegalScrollSpy', initLegalScrollSpy);
 
     // Initialize Pricing Currency based on saved settings
-    updatePricingCurrency();
+    safeInit('updatePricingCurrency', updatePricingCurrency);
 
-    // 12. Setup Unified KPI Overview Card Trigger
-    setupUnifiedKpiCardTrigger();
-    setupKpiDailyVsForecastTrigger();
-    setupKpiCashFlowTrigger();
-    setupKpiDemandTrendTrigger();
-    setupKpiMarginTrigger();
-    setupKpiNextEventTrigger();
+    // 12. Setup Unified KPI Overview Card Triggers
+    safeInit('setupUnifiedKpiCardTrigger', setupUnifiedKpiCardTrigger);
+    safeInit('setupKpiDailyVsForecastTrigger', setupKpiDailyVsForecastTrigger);
+    safeInit('setupKpiCashFlowTrigger', setupKpiCashFlowTrigger);
+    safeInit('setupKpiDemandTrendTrigger', setupKpiDemandTrendTrigger);
+    safeInit('setupKpiMarginTrigger', setupKpiMarginTrigger);
+    safeInit('setupKpiNextEventTrigger', setupKpiNextEventTrigger);
 
     // 13. Setup View All Toggles for BI boxes
-    setupBIMetricsToggles();
+    safeInit('setupBIMetricsToggles', setupBIMetricsToggles);
 
     // 14. Initialize Drag-to-Scroll swipe behavior for AI Promotional Planner Suggestions deck
-    initPromoDragToScroll();
+    safeInit('initPromoDragToScroll', initPromoDragToScroll);
 
     // 15. Initialize AI ROI Buffer Slider track & projections
-    if (typeof simulateROI === 'function') {
-        simulateROI();
-    }
+    safeInit('simulateROI', () => {
+        if (typeof simulateROI === 'function') simulateROI();
+    });
 
 
     // 10. If no CSV has been uploaded, show a clean empty state
@@ -527,7 +529,7 @@ function setupNavigation() {
             navInventory.classList.add('active');
             inventoryView.style.display = 'flex';
             const tbody = document.getElementById('inventoryTableBody');
-            if (tbody.children.length === 0) loadInventoryData();
+            if (tbody && tbody.children.length === 0) loadInventoryData();
             loadPoLedger(); // Persistently sync and load PO ledger
         } else if (view === 'financials') {
             if (navFinancials) navFinancials.classList.add('active');
@@ -565,23 +567,35 @@ function setupNavigation() {
         document.body.classList.toggle('view-financials', view === 'financials');
         document.body.classList.toggle('view-inventory', view === 'inventory');
 
-        // Reset scroll position to top of main content immediately on any page/view switch
+        // Always reveal top navbar when switching views (e.g. from footer links while scrolled down)
+        const topNavbarEl = document.getElementById('topNavbar') || document.querySelector('.top-navbar');
+        if (topNavbarEl) {
+            topNavbarEl.classList.remove('navbar-hidden');
+        }
+        window._lastMainScrollTop = 0;
+
+        // Reset scroll position to top of main content & window immediately on any page/view switch
         const mainContainer = document.querySelector('.main-content');
         if (mainContainer) {
             mainContainer.scrollTop = 0;
             mainContainer.scrollTo({ top: 0, behavior: 'auto' });
-            // Re-verify after a layout cycle to catch asynchronous dynamic shifts
             setTimeout(() => {
                 mainContainer.scrollTop = 0;
                 mainContainer.scrollTo({ top: 0, behavior: 'auto' });
+                if (topNavbarEl) topNavbarEl.classList.remove('navbar-hidden');
             }, 0);
+        }
+        if (typeof window.scrollTo === 'function') {
+            window.scrollTo(0, 0);
         }
     }
 
     window.switchView = switchView;
 
-    // Restore last active view from localStorage
-    const savedView = localStorage.getItem('stockSense_activeView') || 'dashboard';
+    // Restore last active view from localStorage (validated)
+    const validViews = ['dashboard', 'inventory', 'financials', 'insights', 'settings', 'privacy', 'terms', 'features', 'howItWorks', 'pricing', 'about', 'contact'];
+    const rawSavedView = localStorage.getItem('stockSense_activeView') || 'dashboard';
+    const savedView = validViews.includes(rawSavedView) ? rawSavedView : 'dashboard';
     currentView = null; // reset to null to force switchView execution
     switchView(savedView);
 
@@ -903,17 +917,19 @@ function setupNavigation() {
     // Auto-hide Top Navbar on scroll
     const mainContent = document.querySelector('.main-content');
     const topNavbar = document.querySelector('.top-navbar');
-    let lastScrollTop = 0;
+    window._lastMainScrollTop = 0;
     if (mainContent && topNavbar) {
         mainContent.addEventListener('scroll', () => {
-            let scrollTop = mainContent.scrollTop;
-            if (scrollTop > lastScrollTop && scrollTop > 70) {
+            const scrollTop = mainContent.scrollTop;
+            if (scrollTop <= 10) {
+                topNavbar.classList.remove('navbar-hidden');
+            } else if (scrollTop > (window._lastMainScrollTop || 0) && scrollTop > 70) {
                 topNavbar.classList.add('navbar-hidden');
-            } else {
+            } else if (scrollTop < (window._lastMainScrollTop || 0)) {
                 topNavbar.classList.remove('navbar-hidden');
             }
-            lastScrollTop = scrollTop;
-        });
+            window._lastMainScrollTop = scrollTop;
+        }, { passive: true });
     }
 
     // Mobile Hamburger Menu Setup
@@ -5267,7 +5283,9 @@ window.schedulePromotion = schedulePromotion;
 
 
 function initChart() {
-    const ctx = document.getElementById('forecastChart').getContext('2d');
+    const canvas = document.getElementById('forecastChart');
+    if (!canvas || typeof Chart === 'undefined') return;
+    const ctx = canvas.getContext('2d');
     
     // Gradient for the line area
     const gradient = ctx.createLinearGradient(0, 0, 0, 300);

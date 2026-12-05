@@ -87,6 +87,9 @@ MANIFEST
 profile_default/
 ipython_config.py
 
+# 12. Presentation Materials (Local Only)
+presentation/
+
 # 11. IDE & OS Artifacts
 .vscode/
 .idea/
