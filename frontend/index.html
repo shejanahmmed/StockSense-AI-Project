@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=84">
+    <link rel="stylesheet" href="style.css?v=87">
     <script>
         window.handleIconError = function (img) {
             img.style.display = 'none';
@@ -548,10 +548,31 @@ body:not(.light-mode) #dashboardView .chip {
             try {
                 var v = localStorage.getItem('stockSense_activeView') || 'dashboard';
                 document.documentElement.setAttribute('data-initial-view', v);
+                var tok = localStorage.getItem('stockSense_jwt');
+                var store = localStorage.getItem('stockSense_storeName');
+                var needAuth = !tok || !store;
+                if (!needAuth) {
+                    var parts = tok.split('.');
+                    if (parts.length !== 3) {
+                        needAuth = true;
+                    } else {
+                        var payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+                        if (payload.exp && Date.now() >= payload.exp * 1000) needAuth = true;
+                    }
+                }
+                if (needAuth) {
+                    document.documentElement.setAttribute('data-auth-required', 'true');
+                }
             } catch (e) {}
         })();
     </script>
     <style>
+        html[data-auth-required="true"] #appContainer {
+            display: none !important;
+        }
+        html[data-auth-required="true"] #authScreen {
+            display: flex !important;
+        }
         html[data-initial-view]:not([data-initial-view="dashboard"]) #dashboardView {
             display: none !important;
         }
@@ -4988,7 +5009,7 @@ body:not(.light-mode) #dashboardView .chip {
 
     <!-- html2pdf Library for premium PO document exports -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <script src="app.js?v=48"></script>
+    <script src="app.js?v=50"></script>
 </body>
 
 </html>

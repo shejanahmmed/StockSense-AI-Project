@@ -5639,11 +5639,13 @@ function checkAuth() {
             localStorage.removeItem('stockSense_storeName');
         }
         // Not logged in - Show Auth Screen
+        document.documentElement.setAttribute('data-auth-required', 'true');
         if (appContainer) appContainer.style.display = 'none';
         if (authScreen) authScreen.style.display = 'flex';
         return false;
     } else {
         // Logged in - Show Dashboard
+        document.documentElement.removeAttribute('data-auth-required');
         if (authScreen) authScreen.style.display = 'none';
         if (appContainer) appContainer.style.display = 'flex';
         
@@ -11315,6 +11317,7 @@ let globalScorecardData = [];
 async function fetchAccuracyScorecard(silent = false) {
     try {
         const token = localStorage.getItem('stockSense_jwt');
+        if (!token || token === 'null' || token === 'undefined') return null;
         const response = await fetch('/api/analytics/accuracy-scorecard', {
             headers: { 'Authorization': `Bearer ${token}` }
         });
@@ -11476,7 +11479,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Initial silent load of scorecard metrics
-    setTimeout(() => fetchAccuracyScorecard(true), 1500);
+    setTimeout(() => { if (typeof checkAuth === 'function' && checkAuth()) fetchAccuracyScorecard(true); }, 1500);
 });
 
 window.openAccuracyScorecardModal = openAccuracyScorecardModal;
