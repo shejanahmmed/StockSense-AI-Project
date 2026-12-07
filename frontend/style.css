@@ -704,11 +704,6 @@ body.light-mode .footer-link i {
 #footerNavPrivacy i { color: #10b981 !important; }
 #footerNavTerms i   { color: #6366f1 !important; }
 
-.footer-status-item i {
-    font-size: 0.85rem;
-    flex-shrink: 0;
-}
-
 body.light-mode .footer-heading {
     color: #0f172a !important;
 }
@@ -7691,8 +7686,9 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
     }
 
     .app-footer {
-        margin: 4rem -0.5rem -0.5rem -0.5rem !important;
-        padding: 2.5rem 1.25rem 1.5rem !important;
+        margin: 2.5rem 0.25rem 0.75rem 0.25rem !important;
+        padding: 2rem 1.25rem 1.5rem !important;
+        border-radius: 16px !important;
     }
 
     /* Stacking KPI metrics single column */
@@ -7944,16 +7940,20 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.45rem 0.9rem;
+    padding: 0.45rem 0.95rem;
     border-radius: var(--radius-full);
-    background: rgba(139, 92, 246, 0.1);
-    color: var(--accent-primary);
-    border: 1px solid rgba(139, 92, 246, 0.2);
+    background: #7c3aed !important;
+    color: #ffffff !important;
+    border: none !important;
     font-size: 0.78rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     width: fit-content;
+}
+
+.about-badge-top i {
+    color: #ffffff !important;
 }
 
 .about-title-wrapper {
@@ -8167,16 +8167,20 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.45rem 0.9rem;
+    padding: 0.45rem 0.95rem;
     border-radius: var(--radius-full);
-    background: rgba(139, 92, 246, 0.1);
-    color: var(--accent-primary);
-    border: 1px solid rgba(139, 92, 246, 0.2);
+    background: #7c3aed !important;
+    color: #ffffff !important;
+    border: none !important;
     font-size: 0.78rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     width: fit-content;
+}
+
+.contact-badge-top i {
+    color: #ffffff !important;
 }
 
 .contact-title-wrapper {
@@ -15826,17 +15830,139 @@ body.light-mode .info-tooltip .tooltip-text,
     z-index: 50 !important;
 }
 
-/* Dedicated Solid Light Section Surface for Footer */
+/* Dedicated Floating Hardware Card Surface for Footer */
 body.light-mode .app-footer {
-    background: #f1f5f9 !important;
-    border-top: 1.5px solid #cbd5e1 !important;
+    background: #f4f4f5 !important;
+    border: 1.5px solid #d4d4d8 !important;
+    border-radius: 20px !important;
+    margin: 3.5rem 0.75rem 1.25rem 0.75rem !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    box-shadow: none !important;
+    box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff !important;
+    padding: 3rem 2.5rem 2rem !important;
 }
 
 body.light-mode .app-footer .footer-inner {
-    border-bottom: 1px solid #cbd5e1 !important;
+    border-bottom: 1px solid #d4d4d8 !important;
+    padding-bottom: 2.25rem !important;
+}
+
+body.light-mode .app-footer .footer-heading {
+    color: #09090b !important;
+    margin-bottom: 0.45rem;
+    letter-spacing: 0.11em;
+}
+
+body.light-mode .app-footer .footer-link {
+    padding: 0.32rem 0.65rem;
+    margin-left: -0.65rem;
+    border-radius: 8px;
+}
+
+body.light-mode .app-footer .footer-link:hover {
+    background: #ffffff !important;
+    color: #09090b !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.07);
+    transform: translateX(2px);
+}
+
+body.light-mode .app-footer .social-btn {
+    background: #ffffff !important;
+    border: 1px solid #d4d4d8 !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05) !important;
+}
+
+body.light-mode .app-footer .social-btn:hover {
+    border-color: #a1a1aa !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1) !important;
+    transform: translateY(-2px);
+}
+
+body.light-mode .app-footer .footer-bottom,
+body.light-mode .app-footer .footer-bottom span {
+    color: #3f3f46 !important;
+}
+
+/* Solid High-Contrast Back to Dashboard Buttons across secondary views */
+#privacyBackBtn,
+#termsBackBtn,
+#hiwBackBtn,
+#featuresBackBtn,
+#pricingBackBtn,
+#aboutBackBtn,
+#contactBackBtn {
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.65rem 1.3rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28) !important;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+#privacyBackBtn i,
+#termsBackBtn i,
+#hiwBackBtn i,
+#featuresBackBtn i,
+#pricingBackBtn i,
+#aboutBackBtn i,
+#contactBackBtn i {
+    color: #ffffff !important;
+}
+
+#privacyBackBtn:hover,
+#termsBackBtn:hover,
+#hiwBackBtn:hover,
+#featuresBackBtn:hover,
+#pricingBackBtn:hover,
+#aboutBackBtn:hover,
+#contactBackBtn:hover {
+    background: #4338ca !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.36) !important;
+}
+
+/* Light Mode Contact Form Inputs & Submit Button */
+body.light-mode #contactForm label {
+    color: #0f172a !important;
+    font-weight: 600 !important;
+}
+
+body.light-mode #contactForm input,
+body.light-mode #contactForm textarea {
+    background: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
+    color: #0f172a !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+body.light-mode #contactForm input::placeholder,
+body.light-mode #contactForm textarea::placeholder {
+    color: #64748b !important;
+    opacity: 1 !important;
+}
+
+body.light-mode #contactForm input:focus,
+body.light-mode #contactForm textarea:focus {
+    border-color: #4f46e5 !important;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14) !important;
+    outline: none !important;
+}
+
+body.light-mode #contactSubmitBtn {
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28) !important;
+}
+
+body.light-mode #contactSubmitBtn:hover {
+    background: #4338ca !important;
+    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.36) !important;
 }
 
 /* ===================================================================   INVENTORY PAGE ONLY — Apple Liquid XDR & Pearl Design System

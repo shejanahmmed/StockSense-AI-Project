@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=93">
+    <link rel="stylesheet" href="style.css?v=105">
     <script>
         window.handleIconError = function (img) {
             img.style.display = 'none';
@@ -4045,8 +4045,7 @@ body:not(.light-mode) #dashboardView .chip {
                 <div class="about-team-section">
                     <div class="about-title-wrapper"
                         style="align-items: center; text-align: center; margin-bottom: 3rem;">
-                        <div class="about-badge-top"
-                            style="background: rgba(139, 92, 246, 0.12); color: var(--accent-primary); border-color: rgba(139, 92, 246, 0.25);">
+                        <div class="about-badge-top">
                             <i class="fa-solid fa-users-gear"></i> Creators
                         </div>
                         <h2 class="gradient-text" style="font-size: 2rem; margin-top: 0.5rem;">The Minds Behind the
@@ -4133,7 +4132,7 @@ body:not(.light-mode) #dashboardView .chip {
                     <!-- Left: Contact info panel -->
                     <div class="contact-info-container glass-panel"
                         style="padding: 2.5rem; display: flex; flex-direction: column; gap: 2rem;">
-                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <div style="display: flex; gap: 0.65rem; align-items: center;">
                             <i class="fa-solid fa-circle-info"
                                 style="color: var(--accent-primary); font-size: 1.25rem;"></i>
                             <h2 style="font-size: 1.4rem; margin: 0;">Contact Information</h2>
@@ -4144,9 +4143,9 @@ body:not(.light-mode) #dashboardView .chip {
                         </p>
 
                         <div class="contact-details-list"
-                            style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 0.5rem;">
+                            style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 0.25rem;">
                             <!-- Detail 1: Email -->
-                            <div class="contact-detail-item" style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <div class="contact-detail-item" style="display: flex; align-items: center; gap: 1rem;">
                                 <div class="contact-detail-icon"
                                     style="width: 44px; height: 44px; border-radius: 12px; background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.2); display: flex; align-items: center; justify-content: center; color: var(--accent-primary); font-size: 1.1rem; flex-shrink: 0;">
                                     <i class="fa-solid fa-envelope"></i>
@@ -4163,7 +4162,7 @@ body:not(.light-mode) #dashboardView .chip {
                             </div>
 
                             <!-- Detail 2: Location -->
-                            <div class="contact-detail-item" style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <div class="contact-detail-item" style="display: flex; align-items: center; gap: 1rem;">
                                 <div class="contact-detail-icon"
                                     style="width: 44px; height: 44px; border-radius: 12px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); display: flex; align-items: center; justify-content: center; color: var(--status-success); font-size: 1.1rem; flex-shrink: 0;">
                                     <i class="fa-solid fa-map-location-dot"></i>
@@ -4178,7 +4177,7 @@ body:not(.light-mode) #dashboardView .chip {
                             </div>
 
                             <!-- Detail 3: Working Hours -->
-                            <div class="contact-detail-item" style="display: flex; align-items: flex-start; gap: 1rem;">
+                            <div class="contact-detail-item" style="display: flex; align-items: center; gap: 1rem;">
                                 <div class="contact-detail-icon"
                                     style="width: 44px; height: 44px; border-radius: 12px; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2); display: flex; align-items: center; justify-content: center; color: var(--status-info); font-size: 1.1rem; flex-shrink: 0;">
                                     <i class="fa-solid fa-clock"></i>
@@ -4195,7 +4194,7 @@ body:not(.light-mode) #dashboardView .chip {
 
                         <!-- Social Links -->
                         <div class="contact-socials-wrapper"
-                            style="margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                            style="margin-top: auto; border-top: 1px solid rgba(148, 163, 184, 0.28); padding-top: 1.5rem; display: flex; flex-direction: column; gap: 0.85rem;">
                             <span
                                 style="font-size: 0.85rem; font-weight: 600; color: var(--text-primary); letter-spacing: 0.02em;">Connect
                                 With Us</span>
@@ -4410,22 +4409,18 @@ body:not(.light-mode) #dashboardView .chip {
                         <h4 class="footer-heading">System Status</h4>
                         <div class="footer-status-item">
                             <span class="status-dot success-dot"></span>
-                            <i class="fa-solid fa-microchip" style="color: #7c3aed;"></i>
                             <span>Forecasting Engine</span>
                         </div>
                         <div class="footer-status-item">
                             <span class="status-dot success-dot"></span>
-                            <i class="fa-solid fa-server" style="color: #0284c7;"></i>
                             <span>API Gateway</span>
                         </div>
                         <div class="footer-status-item">
                             <span class="status-dot success-dot"></span>
-                            <i class="fa-solid fa-database" style="color: #059669;"></i>
                             <span>Database</span>
                         </div>
                         <div class="footer-status-item">
                             <span class="status-dot" id="footerCsvStatus"></span>
-                            <i class="fa-solid fa-file-csv" style="color: #ea580c;"></i>
                             <span id="footerCsvLabel">No CSV Uploaded</span>
                         </div>
                     </div>
