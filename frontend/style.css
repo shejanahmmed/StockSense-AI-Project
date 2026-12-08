@@ -1673,9 +1673,10 @@ body.light-mode #uploadCsvBtn:active {
 
 @media (min-width: 769px) {
     #insightsView .chat-container {
-        height: 680px !important;
-        min-height: 680px !important;
-        max-height: 680px !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        flex: 1 !important;
     }
 }
 
@@ -6227,22 +6228,31 @@ body.light-mode .promo-card:nth-child(3n) .footer-sku-code {
 }
 
 .features-badge {
-    padding: 0.35rem 0.75rem;
+    padding: 0.42rem 0.9rem;
     border-radius: var(--radius-full);
-    font-size: 0.75rem;
+    font-size: 0.76rem;
     font-weight: 600;
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    background: rgba(139, 92, 246, 0.15);
-    color: var(--accent-primary);
-    border: 1px solid rgba(139, 92, 246, 0.3);
+    gap: 0.4rem;
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+.features-badge i {
+    color: #ffffff !important;
 }
 
 .features-badge.secured-badge {
-    background: rgba(16, 185, 129, 0.15);
-    color: var(--status-success);
-    border-color: rgba(16, 185, 129, 0.3);
+    background: #059669 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+.features-badge:nth-child(3) {
+    background: #0284c7 !important;
+    color: #ffffff !important;
 }
 
 /* Features Grid */
@@ -6496,10 +6506,19 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
 }
 
 .feature-status-tag.active-tag {
-    background: rgba(16, 185, 129, 0.1);
-    color: var(--status-success);
-    border-color: rgba(16, 185, 129, 0.2);
+    background: #059669 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
 }
+
+.feature-card[data-feature="forecast"] .feature-status-tag.active-tag      { background: #4f46e5 !important; }
+.feature-card[data-feature="database"] .feature-status-tag.active-tag      { background: #059669 !important; }
+.feature-card[data-feature="assistant"] .feature-status-tag.active-tag     { background: #7c3aed !important; }
+.feature-card[data-feature="campaign"] .feature-status-tag.active-tag      { background: #ea580c !important; }
+.feature-card[data-feature="multicurrency"] .feature-status-tag.active-tag { background: #0284c7 !important; }
+.feature-card[data-feature="csv"] .feature-status-tag.active-tag           { background: #0d9488 !important; }
 
 /* Card Content */
 .feature-card-body {
@@ -6619,17 +6638,21 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.4rem 1rem;
+    padding: 0.42rem 1rem;
     border-radius: var(--radius-full);
-    background: rgba(139, 92, 246, 0.12);
-    border: 1px solid rgba(139, 92, 246, 0.25);
-    color: var(--accent-primary);
+    background: #7c3aed !important;
+    border: none !important;
+    color: #ffffff !important;
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     width: fit-content;
     margin: 0;
+}
+
+.hiw-hero-badge i {
+    color: #ffffff !important;
 }
 
 .hiw-main-title {
@@ -7212,16 +7235,20 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.4rem 1rem;
+    padding: 0.42rem 1rem;
     border-radius: var(--radius-full);
-    background: rgba(16, 185, 129, 0.12);
-    border: 1px solid rgba(16, 185, 129, 0.25);
-    color: var(--status-success);
+    background: #059669 !important;
+    border: none !important;
+    color: #ffffff !important;
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     margin-bottom: 0.5rem;
+}
+
+.pricing-badge-top i {
+    color: #ffffff !important;
 }
 
 .pricing-grid {
@@ -8581,12 +8608,19 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
 #dailyVsForecastModal .sku-modal-container,
 #cashFlowModal .sku-modal-container,
 #demandTrendModal .sku-modal-container,
-#avgMarginModal .sku-modal-container {
+#avgMarginModal .sku-modal-container,
+#unifiedKpiModal .sku-modal-container {
+    width: min(1280px, 95vw) !important;
+    max-width: 95vw !important;
     max-height: 90vh;
     overflow: hidden;
     /* Do not scroll container itself */
     display: flex;
     flex-direction: column;
+}
+
+.sku-modal-container .sku-table code {
+    white-space: nowrap;
 }
 
 .bi-modal-body {
@@ -11196,7 +11230,7 @@ body.light-mode .theme-toggle-btn:hover {
 /* Make AI Insights view full screen */
 #insightsView {
     position: fixed;
-    top: 70px;
+    top: 76px;
     /* navbar height */
     left: 0;
     right: 0;
@@ -11209,7 +11243,7 @@ body.light-mode .theme-toggle-btn:hover {
     padding: 0 !important;
     margin: 0 !important;
     max-width: none !important;
-    height: calc(100vh - 70px) !important;
+    height: calc(100vh - 76px) !important;
 }
 
 body.light-mode #insightsView {
@@ -11602,11 +11636,13 @@ body.light-mode #insightsView .chat-messages {
 }
 
 #insightsView .message {
-    max-width: 100% !important;
+    max-width: 1080px !important;
     width: 100% !important;
+    margin: 0 auto !important;
+    display: flex;
 }
 
-/* Assistant Messages (ChatGPT Text-Only Style) */
+/* Assistant Messages (Aligned left within 1080px conversation column) */
 #insightsView .message.assistant {
     justify-content: flex-start;
 }
@@ -11615,11 +11651,13 @@ body.light-mode #insightsView .chat-messages {
     background: transparent !important;
     color: #ececec !important;
     border: none !important;
-    padding: 0.2rem 0 0.2rem 3rem !important;
-    border-radius: 0 !important;
-    max-width: 800px;
+    padding: 0.75rem 1.35rem 0.75rem 3.35rem !important;
+    border-radius: 14px !important;
+    min-height: 46px;
+    display: block;
+    max-width: 100%;
     width: 100%;
-    margin: 0 auto;
+    margin: 0;
     font-size: 0.95rem;
     line-height: 1.6;
     position: relative;
@@ -11636,8 +11674,8 @@ body.light-mode #insightsView .message.assistant .msg-bubble {
     font-family: 'Font Awesome 6 Free';
     font-weight: 900;
     position: absolute;
-    left: 0;
-    top: 0.15rem;
+    left: 0.65rem;
+    top: 0.65rem;
     width: 32px;
     height: 32px;
     border-radius: 50%;
@@ -11690,9 +11728,9 @@ body.light-mode #insightsView .message.user .msg-bubble {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    max-width: 768px;
-    width: calc(100% - 3rem);
-    margin: 1.5rem auto 1rem auto !important;
+    max-width: 1080px;
+    width: calc(100% - 4rem);
+    margin: 0.75rem auto 0.35rem auto !important;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3) !important;
     transition: all 0.3s ease;
 }
@@ -11834,9 +11872,9 @@ body.light-mode #insightsView .chat-chip:hover {
     font-size: 0.7rem;
     color: var(--text-muted);
     text-align: center;
-    margin: 0 auto 1.5rem auto;
-    max-width: 768px;
-    width: calc(100% - 3rem);
+    margin: 0 auto 0.55rem auto;
+    max-width: 1080px;
+    width: calc(100% - 4rem);
     opacity: 0.7;
 }
 
@@ -13721,53 +13759,33 @@ body.light-mode #kpiUnifiedCard .kpi-unified-header {
     background: linear-gradient(90deg, rgba(139, 92, 246, 0.16) 0%, rgba(139, 92, 246, 0.04) 40%, rgba(255, 255, 255, 0.03) 100%) !important;
 }
 
-/* Light mode overrides for table row tints (solid pastel themes for high visibility) */
-body.light-mode .sku-table tbody tr.status-leader {
-    background: #e6f4ea !important;
-}
-
-body.light-mode .sku-table tbody tr.status-leader td {
-    border-bottom: 1px solid rgba(52, 168, 83, 0.2) !important;
-}
-
-body.light-mode .sku-table tbody tr.status-leader:hover {
-    background: #d2edd9 !important;
-}
-
-body.light-mode .sku-table tbody tr.status-risk {
-    background: #fce8e6 !important;
-}
-
-body.light-mode .sku-table tbody tr.status-risk td {
-    border-bottom: 1px solid rgba(234, 67, 53, 0.2) !important;
-}
-
-body.light-mode .sku-table tbody tr.status-risk:hover {
-    background: #fad2cf !important;
-}
-
-body.light-mode .sku-table tbody tr.status-warning {
-    background: #fef7e0 !important;
-}
-
-body.light-mode .sku-table tbody tr.status-warning td {
-    border-bottom: 1px solid rgba(251, 188, 5, 0.2) !important;
-}
-
-body.light-mode .sku-table tbody tr.status-warning:hover {
-    background: #fdf0c2 !important;
-}
-
+/* Neutral single-color white table rows in light mode (status pills remain colorful) */
+body.light-mode .sku-table tbody tr.status-leader,
+body.light-mode .sku-table tbody tr.status-risk,
+body.light-mode .sku-table tbody tr.status-warning,
 body.light-mode .sku-table tbody tr.status-healthy {
-    background: #e8f0fe !important;
+    background: #ffffff !important;
 }
 
+body.light-mode .sku-table tbody tr.status-leader td,
+body.light-mode .sku-table tbody tr.status-risk td,
+body.light-mode .sku-table tbody tr.status-warning td,
 body.light-mode .sku-table tbody tr.status-healthy td {
-    border-bottom: 1px solid rgba(66, 133, 244, 0.2) !important;
+    border-bottom: 1px solid #e2e8f0 !important;
 }
 
+body.light-mode .sku-table tbody tr.status-leader td:first-child,
+body.light-mode .sku-table tbody tr.status-risk td:first-child,
+body.light-mode .sku-table tbody tr.status-warning td:first-child,
+body.light-mode .sku-table tbody tr.status-healthy td:first-child {
+    border-left: none !important;
+}
+
+body.light-mode .sku-table tbody tr.status-leader:hover,
+body.light-mode .sku-table tbody tr.status-risk:hover,
+body.light-mode .sku-table tbody tr.status-warning:hover,
 body.light-mode .sku-table tbody tr.status-healthy:hover {
-    background: #d2e3fc !important;
+    background: #f8fafc !important;
 }
 
 /* Light mode modal container — pure white, clean border, soft shadow */
@@ -14664,11 +14682,11 @@ body.light-mode #financialsView .fin-roi-card .fin-meta-tag {
     color: #15803d;
 }
 
-/* Charts Grid */
+/* Charts Grid (Stacked full-width so Capital Allocation + Supplier Spend Velocity have generous room) */
 #financialsView .financials-charts-grid {
     display: grid;
-    grid-template-columns: 1fr 1.55fr;
-    gap: 1.15rem;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
     margin-bottom: 0;
 }
 
@@ -14678,10 +14696,13 @@ body.light-mode #financialsView .fin-roi-card .fin-meta-tag {
 }
 
 #financialsView .fin-chart-doughnut-wrap {
+    height: auto !important;
+    min-height: 235px;
     display: flex;
     align-items: center;
-    justify-content: space-evenly;
-    gap: 1.5rem;
+    justify-content: flex-start;
+    gap: 2.25rem;
+    flex-wrap: wrap;
 }
 
 #financialsView .fin-doughnut-canvas-box {
@@ -14695,9 +14716,12 @@ body.light-mode #financialsView .fin-roi-card .fin-meta-tag {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
+    flex: 1;
+    min-width: 260px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 0.6rem 1.35rem;
+    align-content: center;
 }
 
 #financialsView .fin-doughnut-legend-item {
@@ -14724,11 +14748,11 @@ body.light-mode #financialsView .fin-roi-card .fin-meta-tag {
     flex-shrink: 0;
 }
 
-/* Bottom Matrix + ROI Grid */
+/* Bottom Matrix + ROI Grid (Stacked full-width so 7-column SKU Matrix has plenty of horizontal room) */
 #financialsView .financials-bottom-grid {
     display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    gap: 1.15rem;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
     margin-bottom: 0;
 }
 
@@ -14763,8 +14787,8 @@ body.light-mode #financialsView .fin-roi-card .fin-meta-tag {
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: #111111 !important;
-    background: #e0f2fe !important;
-    border-bottom: 1.5px solid #bae6fd !important;
+    background: #f8fafc !important;
+    border-bottom: 1.5px solid #e2e8f0 !important;
 }
 
 #financialsView .fin-matrix-table tbody td {
@@ -15748,8 +15772,8 @@ body.light-mode #financialsView .financials-charts-grid .fin-chart-card.glass-pa
 }
 
 body.light-mode #financialsView .fin-matrix-card.glass-panel {
-    background: #f0f9ff !important;
-    border-color: #bae6fd !important;
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
 }
 
 body.light-mode #financialsView .fin-roi-card.glass-panel {
@@ -15963,6 +15987,81 @@ body.light-mode #contactSubmitBtn {
 body.light-mode #contactSubmitBtn:hover {
     background: #4338ca !important;
     box-shadow: 0 8px 22px rgba(79, 70, 229, 0.36) !important;
+}
+
+/* Light Mode Privacy Policy & Legal Document Views (Matching Enterprise Card Layout) */
+body.light-mode .privacy-document-body,
+body.light-mode .legal-document-body {
+    background: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 18px !important;
+    padding: 2.5rem !important;
+    box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.08) !important;
+    gap: 2.25rem !important;
+}
+
+body.light-mode .privacy-doc-subtitle,
+body.light-mode .legal-doc-subtitle {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: #0f172a !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+}
+
+body.light-mode .privacy-doc-para,
+body.light-mode .legal-doc-para,
+body.light-mode .privacy-doc-list,
+body.light-mode .legal-doc-list {
+    color: #334155 !important;
+}
+
+body.light-mode .privacy-doc-para strong,
+body.light-mode .legal-doc-para strong,
+body.light-mode .privacy-doc-list strong,
+body.light-mode .legal-doc-list strong {
+    color: #0f172a !important;
+}
+
+body.light-mode .privacy-section-divider,
+body.light-mode .legal-section-divider {
+    border-top: 1px solid #e2e8f0 !important;
+}
+
+body.light-mode .privacy-quote-block,
+body.light-mode .legal-quote-block {
+    border-left: 3.5px solid #4f46e5 !important;
+    background: #eef2ff !important;
+}
+
+body.light-mode .privacy-quote-block p,
+body.light-mode .legal-quote-block p {
+    color: #1e293b !important;
+}
+
+body.light-mode .privacy-toc-sidebar,
+body.light-mode .legal-toc-sidebar {
+    background: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 16px !important;
+}
+
+body.light-mode .privacy-toc-sidebar .toc-title,
+body.light-mode .legal-toc-sidebar .toc-title {
+    color: #0f172a !important;
+}
+
+body.light-mode .privacy-toc-sidebar .toc-link,
+body.light-mode .legal-toc-sidebar .toc-link {
+    color: #334155 !important;
+}
+
+body.light-mode .privacy-toc-sidebar .toc-link.active,
+body.light-mode .legal-toc-sidebar .toc-link.active {
+    background: #eef2ff !important;
+    color: #4f46e5 !important;
+    font-weight: 600 !important;
 }
 
 /* ===================================================================   INVENTORY PAGE ONLY — Apple Liquid XDR & Pearl Design System
@@ -16273,13 +16372,13 @@ body.light-mode #inventoryView #kpiReorderUrgencyCard .inv-kpi-glyph {
 }
 
 body.light-mode #inventoryView .inv-catalog-card.glass-panel {
-    background: #f0f9ff !important;
-    border: 1.5px solid #bae6fd !important;
+    background: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
 }
 
 body.light-mode #inventoryView .inv-ledger-card.glass-panel {
-    background: #faf5ff !important;
-    border: 1.5px solid #d8b4fe !important;
+    background: #ffffff !important;
+    border: 1.5px solid #cbd5e1 !important;
 }
 
 #inventoryView .inv-section-header {
@@ -16653,13 +16752,13 @@ body.light-mode #inventoryView .inv-table-wrapper {
 
 body.light-mode #inventoryView .inv-data-table thead th {
     color: #111111 !important;
-    background: #e0f2fe !important;
-    border-bottom: 1.5px solid #bae6fd !important;
+    background: #f8fafc !important;
+    border-bottom: 1.5px solid #e2e8f0 !important;
 }
 
 body.light-mode #inventoryView .inv-ledger-card .inv-data-table thead th {
-    background: #f3e8ff !important;
-    border-bottom: 1.5px solid #d8b4fe !important;
+    background: #f8fafc !important;
+    border-bottom: 1.5px solid #e2e8f0 !important;
 }
 
 #inventoryView .inv-data-table tbody td {
@@ -16995,20 +17094,99 @@ body.light-mode #pricingView .pricing-hero h1 {
 }
 
 body.light-mode #pricingView .pricing-card {
-    background: rgba(255, 255, 255, 0.78) !important;
-    border: 1px solid rgba(255, 255, 255, 0.9) !important;
-    box-shadow: 0 10px 36px rgba(80, 90, 150, 0.08) !important;
-    backdrop-filter: blur(24px) !important;
+    border-radius: 20px !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
 }
 
 body.light-mode #pricingView .pricing-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 18px 44px rgba(99, 102, 241, 0.14) !important;
 }
 
-body.light-mode #pricingView .pricing-card.featured {
-    border: 2px solid var(--color-indigo) !important;
-    box-shadow: 0 14px 40px rgba(99, 102, 241, 0.18) !important;
+/* Card 1: Starter — Crisp Sky Blue */
+body.light-mode #pricingView .pricing-card:nth-child(1) {
+    background: #eff6ff !important;
+    border: 1.5px solid #93c5fd !important;
+    box-shadow: 0 10px 28px -12px rgba(37, 99, 235, 0.22) !important;
+}
+body.light-mode #pricingView .pricing-card:nth-child(1) .pricing-amount,
+body.light-mode #pricingView .pricing-card:nth-child(1) .price-value {
+    color: #1d4ed8 !important;
+}
+body.light-mode #pricingView .pricing-card:nth-child(1) .pricing-features i {
+    color: #0284c7 !important;
+}
+body.light-mode #pricingView .pricing-card:nth-child(1) .pricing-btn {
+    background: #0284c7 !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28) !important;
+}
+body.light-mode #pricingView .pricing-card:nth-child(1) .pricing-btn:hover {
+    background: #0369a1 !important;
+}
+
+/* Card 2: Professional — Crisp Indigo (Most Popular) */
+body.light-mode #pricingView .pricing-card:nth-child(2),
+body.light-mode #pricingView .pricing-card.pricing-highlight {
+    background: #eef2ff !important;
+    border: 2px solid #6366f1 !important;
+    box-shadow: 0 14px 36px -12px rgba(79, 70, 229, 0.30) !important;
+}
+body.light-mode #pricingView .pricing-card:nth-child(2) .pricing-popular-badge {
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35) !important;
+}
+body.light-mode #pricingView .pricing-card:nth-child(2) .pricing-amount,
+body.light-mode #pricingView .pricing-card:nth-child(2) .price-value {
+    color: #4338ca !important;
+}
+body.light-mode #pricingView .pricing-card:nth-child(2) .pricing-features i {
+    color: #4f46e5 !important;
+}
+body.light-mode #pricingView .pricing-card:nth-child(2) .pricing-btn {
+    background: #4f46e5 !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.32) !important;
+}
+body.light-mode #pricingView .pricing-card:nth-child(2) .pricing-btn:hover {
+    background: #4338ca !important;
+}
+
+/* Card 3: Enterprise — Crisp Emerald */
+body.light-mode #pricingView .pricing-card:nth-child(3) {
+    background: #ecfdf5 !important;
+    border: 1.5px solid #6ee7b7 !important;
+    box-shadow: 0 10px 28px -12px rgba(16, 185, 129, 0.22) !important;
+}
+body.light-mode #pricingView .pricing-card:nth-child(3) .pricing-amount,
+body.light-mode #pricingView .pricing-card:nth-child(3) .price-value {
+    color: #047857 !important;
+}
+body.light-mode #pricingView .pricing-card:nth-child(3) .pricing-features i {
+    color: #059669 !important;
+}
+body.light-mode #pricingView .pricing-card:nth-child(3) .pricing-btn {
+    background: #059669 !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28) !important;
+}
+body.light-mode #pricingView .pricing-card:nth-child(3) .pricing-btn:hover {
+    background: #047857 !important;
+}
+
+body.light-mode #pricingView .pricing-card-header h3 {
+    color: #0f172a !important;
+}
+body.light-mode #pricingView .pricing-card-header p,
+body.light-mode #pricingView .pricing-features li,
+body.light-mode #pricingView .currency-symbol,
+body.light-mode #pricingView .price-period {
+    color: #334155 !important;
 }
 
 body.light-mode #pricingView .pricing-name,
@@ -17335,7 +17513,7 @@ body.light-mode #dashboardView #kpiUnifiedCard #kpiItemAtRisk .kpi-unified-icon 
     color: #ffffff !important;
 }
 body.light-mode #dashboardView #kpiUnifiedCard #kpiItemAtRisk .kpi-unified-value {
-    color: #c2410c !important;
+    color: #9a3412 !important;
 }
 
 /* Row 5: Inventory Health (Violet) */
@@ -17351,24 +17529,43 @@ body.light-mode #dashboardView #kpiUnifiedCard #kpiItemHealth .kpi-unified-icon 
     color: #6b21a8 !important;
 }
 body.light-mode #dashboardView #kpiUnifiedCard #kpiItemHealth .kpi-unified-value {
-    color: #6b21a8 !important;
+    color: #5b21b6 !important;
+}
+
+body.light-mode #dashboardView #kpiUnifiedCard .kpi-unified-item {
+    padding: 0.68rem 0.85rem !important;
+    gap: 0.5rem !important;
+}
+
+body.light-mode #dashboardView #kpiUnifiedCard .kpi-unified-left {
+    gap: 0.6rem !important;
+    min-width: 0 !important;
+}
+
+body.light-mode #dashboardView #kpiUnifiedCard .kpi-unified-right {
+    gap: 0.5rem !important;
+    flex-shrink: 0 !important;
 }
 
 body.light-mode #dashboardView #kpiUnifiedCard .kpi-unified-label {
-    font-size: 0.86rem !important;
-    font-weight: 600 !important;
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
     text-transform: none !important;
     letter-spacing: -0.01em !important;
     color: #18181b !important;
+    white-space: nowrap !important;
+    -webkit-text-stroke: 0 !important;
 }
 
 body.light-mode #dashboardView #kpiUnifiedCard .kpi-unified-value,
 body.light-mode #dashboardView #kpiUnifiedCard .kpi-unified-val {
-    font-size: 1.25rem !important;
-    font-weight: 700 !important;
+    font-size: 1.05rem !important;
+    font-weight: 600 !important;
     font-variant-numeric: tabular-nums !important;
-    letter-spacing: -0.025em !important;
-    color: #000000 !important;
+    letter-spacing: -0.02em !important;
+    color: #0f172a !important;
+    white-space: nowrap !important;
+    -webkit-text-stroke: 0 !important;
 }
 
 body.light-mode #dashboardView #kpiUnifiedCard .kpi-unified-sub,
@@ -17378,13 +17575,18 @@ body.light-mode #dashboardView #kpiUnifiedCard #kpi-total-units-sub,
 body.light-mode #dashboardView #kpiUnifiedCard #kpi-demand-change,
 body.light-mode #dashboardView #kpiUnifiedCard #kpi-order-sub,
 body.light-mode #dashboardView #kpiUnifiedCard #kpi-stockout-sub {
-    font-size: 0.72rem !important;
-    font-weight: 700 !important;
-    padding: 0.24rem 0.65rem !important;
+    font-size: 0.69rem !important;
+    font-weight: 600 !important;
+    padding: 0.2rem 0.52rem !important;
     border-radius: 999px !important;
     background: #ffffff !important;
     color: #334155 !important;
     border: 1px solid #cbd5e1 !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.28rem !important;
+    -webkit-text-stroke: 0 !important;
 }
 
 body.light-mode #dashboardView #kpiUnifiedCard .kpi-unified-right .trend.positive,
@@ -17399,6 +17601,12 @@ body.light-mode #dashboardView .kpi-card .trend.positive {
     border: 1px solid #86efac !important;
 }
 
+body.light-mode #dashboardView #kpiUnifiedCard .kpi-unified-right .trend.positive i,
+body.light-mode #dashboardView #kpiUnifiedCard #kpi-demand-change.positive i,
+body.light-mode #dashboardView .kpi-card .trend.positive i {
+    color: #166534 !important;
+}
+
 body.light-mode #dashboardView #kpiUnifiedCard .kpi-unified-right .trend.negative,
 body.light-mode #dashboardView #kpiUnifiedCard #kpi-stock-sub.negative,
 body.light-mode #dashboardView #kpiUnifiedCard #kpi-total-units-sub.negative,
@@ -17409,6 +17617,12 @@ body.light-mode #dashboardView .kpi-card .trend.negative {
     background: #fee2e2 !important;
     color: #991b1b !important;
     border: 1px solid #fca5a5 !important;
+}
+
+body.light-mode #dashboardView #kpiUnifiedCard .kpi-unified-right .trend.negative i,
+body.light-mode #dashboardView #kpiUnifiedCard #kpi-demand-change.negative i,
+body.light-mode #dashboardView .kpi-card .trend.negative i {
+    color: #991b1b !important;
 }
 
 body.light-mode #dashboardView #kpiUnifiedCard .kpi-unified-right .trend.warning,
@@ -17423,6 +17637,11 @@ body.light-mode #dashboardView .kpi-card .trend.warning {
     border: 1px solid #fdba74 !important;
 }
 
+body.light-mode #dashboardView #kpiUnifiedCard .kpi-unified-right .trend.warning i,
+body.light-mode #dashboardView .kpi-card .trend.warning i {
+    color: #9a3412 !important;
+}
+
 body.light-mode #dashboardView #kpiUnifiedCard .kpi-unified-right .trend.neutral,
 body.light-mode #dashboardView #kpiUnifiedCard #kpi-stock-sub.neutral,
 body.light-mode #dashboardView #kpiUnifiedCard #kpi-total-units-sub.neutral,
@@ -17435,6 +17654,11 @@ body.light-mode #dashboardView .kpi-card .trend.neutral {
     border: 1px solid #cbd5e1 !important;
 }
 
+body.light-mode #dashboardView #kpiUnifiedCard .kpi-unified-right .trend.neutral i,
+body.light-mode #dashboardView .kpi-card .trend.neutral i {
+    color: #334155 !important;
+}
+
 /* 3. Demand Forecast Chart Card (Sky Matrix Tint) */
 body.light-mode #dashboardView #demandForecastCard {
     background: #f0f9ff !important;
@@ -17444,6 +17668,8 @@ body.light-mode #dashboardView #demandForecastCard {
 
 body.light-mode #dashboardView #demandForecastCard .section-header {
     border-bottom: 1px solid #bae6fd !important;
+    padding-bottom: 1rem !important;
+    margin-bottom: 1.5rem !important;
 }
 
 body.light-mode #dashboardView #demandForecastCard h2,
@@ -18479,4 +18705,691 @@ body.light-mode .auth-security-badge {
 
 body.light-mode .auth-security-badge i {
     color: #16a34a !important;
+}
+
+/* ==========================================================================
+   STOCKSENSE PAY — Stripe / Nothing OS Enterprise Checkout Modal
+   ========================================================================== */
+.pay-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    background: rgba(9, 9, 11, 0.65);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    overflow-y: auto;
+}
+
+.pay-modal-shell {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    background: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 20px;
+    box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    color: #09090b;
+}
+
+.pay-modal-close {
+    position: absolute;
+    top: 1.15rem;
+    right: 1.15rem;
+    z-index: 5;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #e4e4e7;
+    background: #ffffff;
+    color: #52525b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.18s ease;
+}
+
+.pay-modal-close:hover {
+    background: #09090b;
+    color: #ffffff;
+    border-color: #09090b;
+}
+
+.pay-modal-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+}
+
+/* Left Summary Pane: Clean Light Indigo-Pearl Panel */
+.pay-summary-pane {
+    background: #eef2ff;
+    color: #0f172a;
+    padding: 2.25rem 1.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+    border-right: 1px solid #c7d2fe;
+}
+
+.pay-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.pay-brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #4f46e5;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.pay-brand-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+}
+
+.pay-sandbox-pill {
+    display: inline-block;
+    margin-top: 3px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: #3730a3;
+    background: #e0e7ff;
+    border: 1px solid #a5b4fc;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.pay-plan-card {
+    background: #ffffff;
+    border: 1.5px solid #c7d2fe;
+    border-radius: 14px;
+    padding: 1.2rem;
+    box-shadow: 0 4px 14px -6px rgba(79, 70, 229, 0.14);
+}
+
+.pay-plan-eyebrow {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #64748b;
+    margin-bottom: 0.35rem;
+}
+
+.pay-plan-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.pay-plan-title-row h3 {
+    margin: 0;
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.pay-plan-cycle-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: #eef2ff;
+    color: #4f46e5;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+}
+
+.pay-plan-desc {
+    margin: 0.4rem 0 0.85rem;
+    font-size: 0.82rem;
+    color: #475569;
+    line-height: 1.45;
+}
+
+.pay-plan-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: #334155;
+}
+
+.pay-plan-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pay-plan-features i {
+    color: #059669;
+    font-size: 0.76rem;
+}
+
+.pay-billing-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.3rem;
+    background: #e0e7ff;
+    border: 1px solid #c7d2fe;
+    padding: 0.28rem;
+    border-radius: 10px;
+}
+
+.pay-cycle-btn {
+    border: none;
+    background: transparent;
+    color: #4338ca;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.5rem 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.pay-cycle-btn.active {
+    background: #4f46e5;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+}
+
+.pay-save-tag {
+    background: #059669;
+    color: #ffffff;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    margin-left: 4px;
+}
+
+.pay-totals {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    border-top: 1px solid #c7d2fe;
+    padding-top: 1rem;
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+.pay-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pay-total-grand {
+    border-top: 1px solid #c7d2fe;
+    padding-top: 0.75rem;
+    margin-top: 0.2rem;
+    font-size: 0.96rem;
+    color: #0f172a;
+}
+
+.pay-total-grand strong {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #4f46e5;
+    letter-spacing: -0.02em;
+}
+
+.pay-trust-strip {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #475569;
+    padding-top: 0.5rem;
+}
+
+.pay-trust-strip i {
+    color: #059669;
+    margin-right: 4px;
+}
+
+/* Right Form Pane: Clean Stripe-Grade Checkout */
+.pay-form-pane {
+    padding: 2.25rem 2.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    background: #ffffff;
+}
+
+.pay-form-header h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #09090b;
+    letter-spacing: -0.02em;
+}
+
+.pay-form-header p {
+    margin: 0.25rem 0 0;
+    font-size: 0.84rem;
+    color: #71717a;
+}
+
+.pay-method-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.35rem;
+    background: #f4f4f5;
+    border: 1px solid #e4e4e7;
+    padding: 0.3rem;
+    border-radius: 11px;
+}
+
+.pay-tab-btn {
+    border: none;
+    background: transparent;
+    color: #52525b;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.55rem 0.65rem;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    transition: all 0.18s ease;
+}
+
+.pay-tab-btn:hover {
+    color: #09090b;
+}
+
+.pay-tab-btn.active {
+    background: #4f46e5;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+}
+
+.pay-tab-btn.active:hover {
+    color: #ffffff;
+}
+
+.pay-error-banner {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.65rem 0.85rem;
+    border-radius: 9px;
+}
+
+.pay-tab-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.pay-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.pay-test-helpers {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+}
+
+.pay-test-label {
+    color: #71717a;
+    font-weight: 500;
+}
+
+.pay-test-chip {
+    border: 1px solid #e4e4e7;
+    background: #fafafa;
+    color: #3f3f46;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.16rem 0.52rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.pay-test-chip:hover {
+    background: #09090b;
+    color: #ffffff;
+    border-color: #09090b;
+}
+
+/* Stripe-style Unified Card Input Box */
+.pay-card-group {
+    border: 1.5px solid #d4d4d8;
+    border-radius: 11px;
+    overflow: hidden;
+    background: #ffffff;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pay-card-group:focus-within {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.pay-card-group input {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0.76rem 0.95rem !important;
+}
+
+.pay-card-num-row {
+    position: relative;
+    border-bottom: 1px solid #e4e4e7;
+}
+
+.pay-card-num-row input {
+    padding-right: 6.5rem !important;
+}
+
+.pay-inline-brands {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    pointer-events: none;
+}
+
+.pay-brand-chip {
+    font-size: 1.25rem;
+    color: #a1a1aa;
+    opacity: 0.55;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+}
+
+.pay-brand-chip.active {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.pay-brand-chip[data-brand="visa"].active       { color: #1a1f71; }
+.pay-brand-chip[data-brand="mastercard"].active { color: #eb001b; }
+.pay-brand-chip[data-brand="amex"].active       { color: #006fcf; }
+
+.pay-card-split-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.pay-card-split-row input:first-child {
+    border-right: 1px solid #e4e4e7 !important;
+}
+
+.pay-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.pay-field label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #18181b;
+}
+
+.pay-field input,
+.pay-field select {
+    width: 100%;
+    padding: 0.72rem 0.92rem;
+    border-radius: 10px;
+    border: 1.5px solid #d4d4d8;
+    background: #ffffff;
+    color: #09090b;
+    font-size: 0.9rem;
+    font-family: inherit;
+    box-sizing: border-box;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.pay-field input:focus,
+.pay-field select:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.pay-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+}
+
+.pay-provider-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+}
+
+.pay-provider-card {
+    position: relative;
+    border: 1.5px solid #e4e4e7;
+    background: #ffffff;
+    border-radius: 11px;
+    padding: 0.75rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.22rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s ease;
+}
+
+.pay-provider-card:hover {
+    border-color: #a1a1aa;
+}
+
+.pay-provider-card strong {
+    font-size: 0.86rem;
+    color: #09090b;
+}
+
+.pay-provider-card small {
+    font-size: 0.7rem;
+    color: #71717a;
+}
+
+.pay-prov-monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: var(--prov-color, #4f46e5);
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.15rem;
+}
+
+.pay-wallet-icon {
+    font-size: 1.35rem;
+    color: var(--prov-color, #111111);
+    margin-bottom: 0.15rem;
+}
+
+.pay-provider-card.active {
+    border-color: var(--prov-color, #4f46e5);
+    background: #fafafa;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--prov-color, #4f46e5) 20%, transparent);
+}
+
+.pay-submit-btn {
+    margin-top: 0.25rem;
+    width: 100%;
+    padding: 0.88rem 1.25rem;
+    border: none;
+    border-radius: 11px;
+    background: #4f46e5;
+    color: #ffffff;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
+    transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.pay-submit-btn:hover {
+    background: #4338ca;
+    transform: translateY(-1px);
+}
+
+.pay-state-view {
+    padding: 3.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.9rem;
+}
+
+.pay-spinner {
+    width: 46px;
+    height: 46px;
+    border: 3.5px solid #e0e7ff;
+    border-top-color: #4f46e5;
+    border-radius: 50%;
+    animation: paySpin 0.8s linear infinite;
+}
+
+@keyframes paySpin {
+    to { transform: rotate(360deg); }
+}
+
+.pay-success-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #059669;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 10px 25px rgba(5, 150, 105, 0.28);
+}
+
+.pay-receipt-card {
+    width: 100%;
+    max-width: 440px;
+    background: #fafafa;
+    border: 1px solid #e4e4e7;
+    border-radius: 14px;
+    padding: 1.05rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin: 0.5rem 0;
+}
+
+.pay-receipt-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #52525b;
+}
+
+.pay-receipt-row strong {
+    color: #09090b;
+}
+
+.pay-status-paid {
+    background: #dcfce7;
+    color: #166534;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.pay-receipt-actions {
+    display: flex;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 440px;
+}
+
+.pay-btn-secondary {
+    flex: 1;
+    padding: 0.85rem 1rem;
+    border-radius: 11px;
+    border: 1.5px solid #d4d4d8;
+    background: #ffffff;
+    color: #09090b;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+.pay-btn-secondary:hover {
+    background: #f4f4f5;
+}
+
+.pay-receipt-actions .pay-submit-btn {
+    flex: 1;
+    margin-top: 0;
+}
+
+@media (max-width: 820px) {
+    .pay-modal-grid {
+        grid-template-columns: 1fr;
+    }
+    .pay-summary-pane {
+        border-right: none;
+        border-bottom: 1px solid #c7d2fe;
+    }
+    .pay-provider-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }

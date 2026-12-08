@@ -3223,6 +3223,17 @@ async function sendChatMessage() {
         currentInventoryContext = { info: "SME Electronics Store Inventory" };
     }
 
+    const chatMessagesEl = document.getElementById('chatMessages');
+    const sendBtn = document.getElementById('sendChatBtn');
+    const typingEl = document.createElement('div');
+    typingEl.className = 'message assistant chat-typing-placeholder';
+    typingEl.innerHTML = '<div class="msg-bubble"><em>Analyzing inventory &amp; demand data...</em></div>';
+    if (chatMessagesEl) {
+        chatMessagesEl.appendChild(typingEl);
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+    }
+    if (sendBtn) sendBtn.disabled = true;
+
     try {
         const token = localStorage.getItem('stockSense_jwt');
         const currency = localStorage.getItem('stockSense_cfgCurrency') || 'BDT';
@@ -3243,8 +3254,13 @@ async function sendChatMessage() {
             })
         });
 
+        typingEl.remove();
+        if (response.status === 401) {
+            if (typeof handleAuthExpired === 'function') handleAuthExpired();
+            return;
+        }
         const result = await response.json();
-        if (result.status === 'success') {
+        if (response.ok && result.status === 'success' && result.response && String(result.response).trim()) {
             appendMessage('assistant', result.response);
             chatHistory.push({ role: 'user', content: text });
             chatHistory.push({ role: 'assistant', content: result.response });
@@ -3269,10 +3285,16 @@ async function sendChatMessage() {
                 localStorage.setItem('stockSense_chatSessions', JSON.stringify(chatSessions));
                 renderSessionsList();
             }
+        } else {
+            const errMsg = (result && (result.detail || result.message)) || 'Unable to generate an AI response right now.';
+            appendMessage('assistant', errMsg);
         }
     } catch (error) {
+        typingEl.remove();
         console.error("Chat Error:", error);
         appendMessage('assistant', "I'm sorry, I encountered an error connecting to the AI server. Please try again.");
+    } finally {
+        if (sendBtn) sendBtn.disabled = false;
     }
 }
 
@@ -3367,6 +3389,8 @@ function parseChatMessageContent(content) {
     });
     
     // Standard conversions
+    processed = processed.replace(/^###\s+(.*)$/gm, '<h3 style="margin:0 0 0.5rem 0;font-size:1.05rem;font-weight:700;">$1</h3>');
+    processed = processed.replace(/`([^`]+)`/g, '<code style="font-size:0.84em;padding:0.12rem 0.38rem;border-radius:5px;background:rgba(99,102,241,0.1);">$1</code>');
     processed = processed.replace(/\n/g, '<br>');
     processed = processed.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
     processed = processed.replace(/⚠️/g, '<i class="fa-solid fa-triangle-exclamation" style="color: var(--status-danger);"></i>');
@@ -3377,6 +3401,10 @@ function parseChatMessageContent(content) {
 function appendMessage(role, content) {
     const chatMessages = document.getElementById('chatMessages');
     if (!chatMessages) return;
+    if (content === null || content === undefined || String(content).trim() === '') {
+        content = role === 'assistant' ? 'No response was returned. Please try again.' : '';
+        if (!content) return;
+    }
     
     // If welcome screen is showing, clear it and render the default greeting bubble first
     if (chatMessages.querySelector('.chat-welcome-container')) {
@@ -4615,7 +4643,7 @@ function updateBIMetrics(metrics) {
                     sku = found.sku;
                 }
             }
-            const skuSpan = sku ? `<span class="timeline-sku" style="font-weight: normal; color: var(--text-secondary); font-family: monospace; font-size: 0.82rem; margin-left: 0.4rem; padding: 0.1rem 0.35rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 4px;">${sku}</span>` : '';
+            const skuSpan = sku ? `<span class="timeline-sku" style="font-weight: normal; color: var(--text-secondary); font-family: monospace; font-size: 0.82rem; margin-left: 0; padding: 0.12rem 0.42rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 4px;">${sku}</span>` : '';
             
             const poBtnHtml = (item.urgency === 'Critical' || item.urgency === 'Plan') ? `
                 <button class="primary-btn timeline-po-btn" style="padding: 0.25rem 0.6rem; font-size: 0.72rem; height: 26px; margin-left: 0.5rem; display: inline-flex; align-items: center; gap: 0.25rem; font-family: 'Outfit', sans-serif;" onclick="openDraftPO('${sku}', '${item.name.replace(/'/g, "\\'")}', ${item.stock})">
@@ -4626,11 +4654,9 @@ function updateBIMetrics(metrics) {
             return `
                 <li style="display: flex; align-items: center; gap: 1rem; position: relative;">
                     <div style="width: 12px; height: 12px; border-radius: 50%; background: ${colorVar}; box-shadow: 0 0 10px ${colorVar};"></div>
-                    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
-                        <strong style="color: var(--text-primary); display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem;">
-                            ${item.name}${skuSpan}
-                        </strong>
-                        ${textHtml}
+                    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.25rem; min-width: 0;">
+                        <strong style="color: var(--text-primary); line-height: 1.3;">${item.name}</strong>
+                        ${skuSpan ? `<div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">${skuSpan}${textHtml}</div>` : textHtml}
                     </div>
                     <div style="display: flex; align-items: center; gap: 1rem; margin-left: auto;">
                         <span style="font-weight: normal; color: var(--text-muted); font-size: 0.85rem; white-space: nowrap;">(${item.stock} left)</span>
@@ -4728,17 +4754,18 @@ function updateBIMetrics(metrics) {
                     sku = found.sku;
                 }
             }
-            const skuSpan = sku ? `<span class="profit-sku" style="font-weight: normal; color: var(--text-secondary); font-family: monospace; font-size: 0.82rem; margin-left: 0.4rem; padding: 0.1rem 0.35rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 4px;">${sku}</span>` : '';
+            const skuSpan = sku ? `<span class="profit-sku" style="font-weight: normal; color: var(--text-secondary); font-family: monospace; font-size: 0.78rem; padding: 0.12rem 0.42rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 4px; width: fit-content; white-space: nowrap;">${sku}</span>` : '';
             
             html += `
-                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: rgba(255,255,255,0.02); border-radius: 8px; border-left: 3px solid ${borderColor};">
-                    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-                        <span style="font-weight: bold; color: var(--text-secondary); width: 20px;">${idx + 1}</span>
-                        <span style="color: var(--text-primary); font-weight: 500; display: flex; align-items: center; gap: 0.25rem;">
-                            ${prod.name}${skuSpan}
-                        </span>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.75rem; background: rgba(255,255,255,0.02); border-radius: 8px; border-left: 3px solid ${borderColor};">
+                    <div style="display: flex; align-items: center; gap: 0.75rem; flex: 1; min-width: 0;">
+                        <span style="font-weight: 700; color: var(--text-secondary); width: 22px; flex-shrink: 0; text-align: center;">${idx + 1}</span>
+                        <div style="display: flex; flex-direction: column; gap: 0.28rem; min-width: 0;">
+                            <span style="color: var(--text-primary); font-weight: 500; line-height: 1.3;">${prod.name}</span>
+                            ${skuSpan}
+                        </div>
                     </div>
-                    <span style="color: var(--status-success); font-weight: 600; font-size: 0.9rem;">${prod.margin}</span>
+                    <span style="color: var(--status-success); font-weight: 600; font-size: 0.9rem; white-space: nowrap; flex-shrink: 0;">${prod.margin}</span>
                 </div>
             `;
         });
@@ -10740,23 +10767,25 @@ function updateFinancialsUI() {
             categoryData.push(0);
         }
         
+        const capitalPalette = [
+            '#2563eb', '#7c3aed', '#059669', '#0284c7', '#ea580c',
+            '#db2777', '#4f46e5', '#0d9488', '#d97706', '#e11d48',
+            '#0891b2', '#65a30d', '#9333ea', '#0369a1', '#dc2626',
+            '#16a34a'
+        ];
+        const slicePalette = categoryLabels.map((_, idx) => capitalPalette[idx % capitalPalette.length]);
+
         financialsCategoryChartInstance = new Chart(categoryCtx, {
             type: 'doughnut',
             data: {
                 labels: categoryLabels,
                 datasets: [{
                     data: categoryData,
-                    backgroundColor: [
-                        '#0a84ff',
-                        '#5e5ce6',
-                        '#30d158',
-                        '#64d2ff',
-                        '#ff9f0a'
-                    ],
+                    backgroundColor: slicePalette,
                     borderColor: document.body.classList.contains('light-mode') ? '#f0fdf4' : '#111114',
-                    borderWidth: 2,
-                    borderRadius: 4,
-                    spacing: 2,
+                    borderWidth: 1,
+                    borderRadius: 2,
+                    spacing: 0,
                     hoverOffset: 4
                 }]
             },
@@ -11485,3 +11514,393 @@ document.addEventListener('DOMContentLoaded', () => {
 window.openAccuracyScorecardModal = openAccuracyScorecardModal;
 window.closeAccuracyScorecardModal = closeAccuracyScorecardModal;
 window.fetchAccuracyScorecard = fetchAccuracyScorecard;
+
+
+// ==========================================================================
+// StockSense Pay — International & Bangladesh Demo Payment Gateway
+// ==========================================================================
+(function initDemoPaymentGateway() {
+    const modal = document.getElementById('paymentGatewayModal');
+    if (!modal) return;
+
+    const checkoutView = document.getElementById('payCheckoutView');
+    const processingView = document.getElementById('payProcessingView');
+    const successView = document.getElementById('paySuccessView');
+    const errorBanner = document.getElementById('payErrorBanner');
+    const closeBtn = document.getElementById('payModalCloseBtn');
+
+    const cardInput = document.getElementById('payCardNumber');
+    const expiryInput = document.getElementById('payCardExpiry');
+    const cvcInput = document.getElementById('payCardCvc');
+    const holderInput = document.getElementById('payCardHolder');
+    const detectedBrandEl = document.getElementById('payDetectedBrand');
+
+    const bdPhoneInput = document.getElementById('payBdPhone');
+    const bdPinInput = document.getElementById('payBdPin');
+    const walletEmailInput = document.getElementById('payWalletEmail');
+
+    let state = {
+        planName: 'Professional',
+        planDesc: '',
+        features: [],
+        currency: '৳',
+        monthlyPrice: 1600,
+        cycle: 'monthly',
+        bdProvider: 'bKash',
+        walletProvider: 'Apple Pay',
+        lastReceipt: null
+    };
+
+    const TEST_CARDS = {
+        visa:       { num: '4111 1111 1111 1111', exp: '12 / 28', cvc: '424', holder: 'Shakil Ahmmed' },
+        mastercard: { num: '5500 0000 0000 0004', exp: '10 / 28', cvc: '888', holder: 'Shakil Ahmmed' },
+        amex:       { num: '3782 822463 10005',   exp: '08 / 29', cvc: '1234', holder: 'Shakil Ahmmed' }
+    };
+
+    function showError(msg) {
+        if (!errorBanner) return;
+        errorBanner.textContent = msg;
+        errorBanner.style.display = 'block';
+    }
+
+    function clearError() {
+        if (!errorBanner) return;
+        errorBanner.style.display = 'none';
+        errorBanner.textContent = '';
+    }
+
+    function detectCardBrand(digits) {
+        if (/^4/.test(digits)) return 'visa';
+        if (/^(5[1-5]|2(2[2-9][1-9]|2[3-9]\d|[3-6]\d{2}|7([01]\d|20)))/.test(digits)) return 'mastercard';
+        if (/^3[47]/.test(digits)) return 'amex';
+        return 'unknown';
+    }
+
+    function isValidLuhn(digits) {
+        if (!/^\d{13,19}$/.test(digits)) return false;
+        let sum = 0;
+        let shouldDouble = false;
+        for (let i = digits.length - 1; i >= 0; i--) {
+            let d = parseInt(digits.charAt(i), 10);
+            if (shouldDouble) {
+                d *= 2;
+                if (d > 9) d -= 9;
+            }
+            sum += d;
+            shouldDouble = !shouldDouble;
+        }
+        return sum % 10 === 0;
+    }
+
+    function formatCardNumber(digits, brand) {
+        if (brand === 'amex') {
+            const p1 = digits.slice(0, 4);
+            const p2 = digits.slice(4, 10);
+            const p3 = digits.slice(10, 15);
+            return [p1, p2, p3].filter(Boolean).join(' ');
+        }
+        return digits.slice(0, 19).replace(/(.{4})/g, '$1 ').trim();
+    }
+
+    function updateBrandUI(brand) {
+        document.querySelectorAll('.pay-brand-chip').forEach(chip => {
+            chip.classList.toggle('active', chip.getAttribute('data-brand') === brand);
+        });
+        if (!detectedBrandEl) return;
+        const icons = {
+            visa: '<i class="fa-brands fa-cc-visa"></i>',
+            mastercard: '<i class="fa-brands fa-cc-mastercard"></i>',
+            amex: '<i class="fa-brands fa-cc-amex"></i>',
+            unknown: '<i class="fa-solid fa-credit-card"></i>'
+        };
+        detectedBrandEl.innerHTML = icons[brand] || icons.unknown;
+        if (cvcInput) {
+            cvcInput.maxLength = brand === 'amex' ? 4 : 3;
+            cvcInput.placeholder = brand === 'amex' ? '1234' : '123';
+        }
+    }
+
+    function computeTotal() {
+        const base = Number(state.monthlyPrice) || 0;
+        if (state.cycle === 'annual') {
+            return Math.round(base * 12 * 0.8);
+        }
+        return base;
+    }
+
+    function updateSummaryUI() {
+        const total = computeTotal();
+        const formatted = state.currency + total.toLocaleString();
+        const cycleLabel = state.cycle === 'annual' ? 'Annual (20% Off)' : 'Monthly';
+
+        document.getElementById('payPlanName').textContent = state.planName;
+        document.getElementById('payPlanDesc').textContent = state.planDesc;
+        document.getElementById('payCycleBadge').textContent = cycleLabel;
+        document.getElementById('paySubtotal').textContent = formatted;
+        document.getElementById('payTotalDue').textContent = formatted;
+
+        const featList = document.getElementById('payPlanFeatures');
+        if (featList) {
+            featList.innerHTML = state.features.map(f => '<li><i class="fa-solid fa-check"></i> ' + f + '</li>').join('');
+        }
+
+        document.getElementById('payCardBtnText').textContent = 'Pay ' + formatted;
+        document.getElementById('payBdBtnText').textContent = 'Pay ' + formatted + ' with ' + state.bdProvider;
+        document.getElementById('payWalletBtnText').textContent = 'Pay ' + formatted + ' with ' + state.walletProvider;
+    }
+
+    function openGatewayForCard(cardEl) {
+        const nameEl = cardEl.querySelector('.pricing-card-header h3');
+        const descEl = cardEl.querySelector('.pricing-card-header p');
+        const symEl = cardEl.querySelector('.currency-symbol');
+        const priceEl = cardEl.querySelector('.price-value');
+        const featEls = cardEl.querySelectorAll('.pricing-features li');
+
+        state.planName = nameEl ? nameEl.textContent.trim() : 'Plan';
+        state.planDesc = descEl ? descEl.textContent.trim() : '';
+        state.currency = symEl ? symEl.textContent.trim() : '৳';
+        state.monthlyPrice = priceEl ? parseFloat(priceEl.textContent.replace(/[^0-9.]/g, '')) || 0 : 0;
+        state.features = Array.from(featEls).map(li => li.textContent.trim());
+
+        clearError();
+        checkoutView.style.display = 'grid';
+        processingView.style.display = 'none';
+        successView.style.display = 'none';
+        updateSummaryUI();
+        modal.style.setProperty('display', 'flex', 'important');
+    }
+
+    function closeGateway() {
+        modal.style.setProperty('display', 'none', 'important');
+    }
+
+    window.openStockSenseCheckout = function (btnEl) {
+        const card = btnEl && btnEl.closest ? btnEl.closest('.pricing-card') : null;
+        if (card) openGatewayForCard(card);
+    };
+
+    function applyActivePlanBadges() {
+        try {
+            const saved = JSON.parse(localStorage.getItem('stockSense_subscription') || 'null');
+            if (!saved || !saved.plan) return;
+            document.querySelectorAll('#pricingView .pricing-card').forEach(card => {
+                const title = card.querySelector('.pricing-card-header h3')?.textContent.trim();
+                const btn = card.querySelector('.pricing-btn');
+                if (!btn) return;
+                if (title === saved.plan) {
+                    btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Active Plan (' + saved.cycle + ')';
+                }
+            });
+        } catch (e) { /* ignore storage parse errors */ }
+    }
+
+    function finalizeDemoPayment(methodLabel) {
+        clearError();
+        checkoutView.style.display = 'none';
+        processingView.style.display = 'flex';
+        document.getElementById('payProcessingSub').textContent = 'Authorizing via ' + methodLabel + '...';
+
+        setTimeout(() => {
+            const total = computeTotal();
+            const amountStr = state.currency + total.toLocaleString() + (state.cycle === 'annual' ? ' / yr' : ' / mo');
+            const txnId = 'TXN-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+
+            state.lastReceipt = {
+                txnId,
+                plan: state.planName,
+                cycle: state.cycle,
+                method: methodLabel,
+                amount: amountStr,
+                date: new Date().toISOString()
+            };
+
+            try {
+                localStorage.setItem('stockSense_subscription', JSON.stringify(state.lastReceipt));
+            } catch (e) { /* ignore storage quota errors */ }
+
+            document.getElementById('payRecTxn').textContent = txnId;
+            document.getElementById('payRecPlan').textContent = state.planName + ' (' + (state.cycle === 'annual' ? 'Annual' : 'Monthly') + ')';
+            document.getElementById('payRecMethod').textContent = methodLabel;
+            document.getElementById('payRecAmount').textContent = amountStr;
+
+            processingView.style.display = 'none';
+            successView.style.display = 'flex';
+            applyActivePlanBadges();
+        }, 1100);
+    }
+
+    document.addEventListener('click', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('#pricingView .pricing-btn') : null;
+        if (btn) {
+            e.preventDefault();
+            window.openStockSenseCheckout(btn);
+        }
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeGateway);
+    document.getElementById('payDoneBtn')?.addEventListener('click', closeGateway);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeGateway();
+    });
+
+    document.querySelectorAll('.pay-cycle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.pay-cycle-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state.cycle = btn.getAttribute('data-cycle') || 'monthly';
+            updateSummaryUI();
+        });
+    });
+
+    document.querySelectorAll('.pay-tab-btn').forEach(tab => {
+        tab.addEventListener('click', () => {
+            clearError();
+            document.querySelectorAll('.pay-tab-btn').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const target = tab.getAttribute('data-pay-tab');
+            document.getElementById('payCardForm').style.display = target === 'card' ? 'flex' : 'none';
+            document.getElementById('payBdForm').style.display = target === 'bd' ? 'flex' : 'none';
+            document.getElementById('payWalletForm').style.display = target === 'wallet' ? 'flex' : 'none';
+        });
+    });
+
+    if (cardInput) {
+        cardInput.addEventListener('input', () => {
+            const digits = cardInput.value.replace(/\D/g, '');
+            const brand = detectCardBrand(digits);
+            cardInput.value = formatCardNumber(digits, brand);
+            updateBrandUI(brand);
+        });
+    }
+
+    if (expiryInput) {
+        expiryInput.addEventListener('input', () => {
+            const digits = expiryInput.value.replace(/\D/g, '').slice(0, 4);
+            expiryInput.value = digits.length > 2 ? digits.slice(0, 2) + ' / ' + digits.slice(2) : digits;
+        });
+    }
+
+    if (cvcInput) {
+        cvcInput.addEventListener('input', () => {
+            cvcInput.value = cvcInput.value.replace(/\D/g, '').slice(0, 4);
+        });
+    }
+
+    document.querySelectorAll('.pay-test-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            const preset = TEST_CARDS[chip.getAttribute('data-test-brand')];
+            if (!preset) return;
+            cardInput.value = preset.num;
+            expiryInput.value = preset.exp;
+            cvcInput.value = preset.cvc;
+            holderInput.value = preset.holder;
+            updateBrandUI(detectCardBrand(preset.num.replace(/\D/g, '')));
+            clearError();
+        });
+    });
+
+    document.querySelectorAll('#payBdProviders .pay-provider-card').forEach(card => {
+        card.addEventListener('click', () => {
+            document.querySelectorAll('#payBdProviders .pay-provider-card').forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            state.bdProvider = card.getAttribute('data-provider') || 'bKash';
+            updateSummaryUI();
+            clearError();
+        });
+    });
+
+    document.querySelectorAll('#payWalletProviders .pay-provider-card').forEach(card => {
+        card.addEventListener('click', () => {
+            document.querySelectorAll('#payWalletProviders .pay-provider-card').forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            state.walletProvider = card.getAttribute('data-provider') || 'Apple Pay';
+            updateSummaryUI();
+            clearError();
+        });
+    });
+
+    document.getElementById('payCardForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const digits = (cardInput.value || '').replace(/\D/g, '');
+        const brand = detectCardBrand(digits);
+        if (brand === 'unknown' || !isValidLuhn(digits)) {
+            showError('Please enter a valid Visa, Mastercard, or American Express card number (Luhn verified).');
+            return;
+        }
+        const expMatch = (expiryInput.value || '').replace(/\s/g, '').match(/^(\d{2})\/(\d{2})$/);
+        if (!expMatch) {
+            showError('Please enter a valid expiration date in MM / YY format.');
+            return;
+        }
+        const month = parseInt(expMatch[1], 10);
+        const year = 2000 + parseInt(expMatch[2], 10);
+        const now = new Date();
+        if (month < 1 || month > 12 || year < now.getFullYear() || (year === now.getFullYear() && month < now.getMonth() + 1)) {
+            showError('The card expiration date is invalid or expired.');
+            return;
+        }
+        const cvcDigits = (cvcInput.value || '').replace(/\D/g, '');
+        const expectedCvc = brand === 'amex' ? 4 : 3;
+        if (cvcDigits.length < expectedCvc) {
+            showError('Please enter a valid ' + expectedCvc + '-digit CVC security code.');
+            return;
+        }
+        if (!(holderInput.value || '').trim()) {
+            showError('Please enter the cardholder name.');
+            return;
+        }
+        const brandNames = { visa: 'Visa', mastercard: 'Mastercard', amex: 'American Express' };
+        finalizeDemoPayment(brandNames[brand] + ' •••• ' + digits.slice(-4));
+    });
+
+    document.getElementById('payBdForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phone = (bdPhoneInput.value || '').replace(/\D/g, '');
+        if (!/^01[3-9]\d{8}$/.test(phone)) {
+            showError('Please enter a valid 11-digit Bangladesh mobile number (e.g. 017XXXXXXXX).');
+            return;
+        }
+        const pin = (bdPinInput.value || '').trim();
+        if (!/^\d{4,6}$/.test(pin)) {
+            showError('Please enter a 4 to 6 digit demo PIN / verification code.');
+            return;
+        }
+        finalizeDemoPayment(state.bdProvider + ' (' + phone.slice(0, 3) + '••••' + phone.slice(-3) + ')');
+    });
+
+    document.getElementById('payWalletForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = (walletEmailInput.value || '').trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showError('Please enter a valid billing email address.');
+            return;
+        }
+        finalizeDemoPayment(state.walletProvider + ' (' + email + ')');
+    });
+
+    document.getElementById('payDownloadReceiptBtn')?.addEventListener('click', () => {
+        if (!state.lastReceipt) return;
+        const r = state.lastReceipt;
+        const txt = [
+            'StockSense Pay — Demo Payment Receipt',
+            '=====================================',
+            'Transaction ID : ' + r.txnId,
+            'Plan           : ' + r.plan + ' (' + r.cycle + ')',
+            'Method         : ' + r.method,
+            'Amount Paid    : ' + r.amount,
+            'Status         : PAID (DEMO SANDBOX)',
+            'Timestamp      : ' + r.date
+        ].join('\n');
+        const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = r.txnId + '_receipt.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    });
+
+    applyActivePlanBadges();
+})();

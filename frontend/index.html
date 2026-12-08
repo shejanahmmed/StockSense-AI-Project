@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=105">
+    <link rel="stylesheet" href="style.css?v=125">
     <script>
         window.handleIconError = function (img) {
             img.style.display = 'none';
@@ -3219,7 +3219,7 @@ body:not(.light-mode) #dashboardView .chip {
                         <h1 class="gradient-text hiw-main-title">How StockSense AI Works</h1>
                         <div class="hiw-hero-badge"><i class="fa-solid fa-gears"></i> Step-by-Step Guide</div>
                         <p class="subtitle hiw-subtitle">Everything you need to know to go from zero to AI-powered
-                            inventory intelligence â€” in under 5 minutes.</p>
+                            inventory intelligence &mdash; in under 5 minutes.</p>
                     </div>
                 </div>
 
@@ -3921,8 +3921,9 @@ body:not(.light-mode) #dashboardView .chip {
                             <li><i class="fa-solid fa-check"></i> 30-Day Forecasting</li>
                             <li><i class="fa-solid fa-check"></i> Standard Support</li>
                         </ul>
-                        <button class="secondary-btn pricing-btn" style="width: 100%; margin-top: auto;">Get
-                            Started</button>
+                        <button type="button" class="secondary-btn pricing-btn" style="width: 100%; margin-top: auto;"
+                            onclick="if(window.openStockSenseCheckout)window.openStockSenseCheckout(this)"><i
+                                class="fa-solid fa-credit-card" style="margin-right: 0.45rem;"></i> Buy Starter</button>
                     </div>
 
                     <!-- Pro Plan -->
@@ -3943,8 +3944,10 @@ body:not(.light-mode) #dashboardView .chip {
                             <li><i class="fa-solid fa-check"></i> Priority Support</li>
                             <li><i class="fa-solid fa-check"></i> Advanced Analytics</li>
                         </ul>
-                        <button class="primary-btn pricing-btn" style="width: 100%; margin-top: auto;">Start Free
-                            Trial</button>
+                        <button type="button" class="primary-btn pricing-btn" style="width: 100%; margin-top: auto;"
+                            onclick="if(window.openStockSenseCheckout)window.openStockSenseCheckout(this)"><i
+                                class="fa-solid fa-credit-card" style="margin-right: 0.45rem;"></i> Buy
+                            Professional</button>
                     </div>
 
                     <!-- Enterprise Plan -->
@@ -3964,8 +3967,10 @@ body:not(.light-mode) #dashboardView .chip {
                             <li><i class="fa-solid fa-check"></i> 24/7 Dedicated Support</li>
                             <li><i class="fa-solid fa-check"></i> API Access & Integrations</li>
                         </ul>
-                        <button class="secondary-btn pricing-btn" style="width: 100%; margin-top: auto;">Contact
-                            Sales</button>
+                        <button type="button" class="secondary-btn pricing-btn" style="width: 100%; margin-top: auto;"
+                            onclick="if(window.openStockSenseCheckout)window.openStockSenseCheckout(this)"><i
+                                class="fa-solid fa-credit-card" style="margin-right: 0.45rem;"></i> Buy
+                            Enterprise</button>
                     </div>
                 </div>
             </div>
@@ -5006,9 +5011,270 @@ body:not(.light-mode) #dashboardView .chip {
         </div>
     </div>
 
+    <!-- StockSense Pay: International & BD Demo Payment Gateway Modal -->
+    <div class="pay-modal-overlay" id="paymentGatewayModal" role="dialog" aria-modal="true"
+        aria-labelledby="payModalTitle" style="display: none;">
+        <div class="pay-modal-shell">
+            <button type="button" class="pay-modal-close" id="payModalCloseBtn" aria-label="Close checkout">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Checkout View -->
+            <div class="pay-modal-grid" id="payCheckoutView">
+                <!-- Left: Order Summary -->
+                <aside class="pay-summary-pane">
+                    <div class="pay-brand-row">
+                        <div class="pay-brand-badge"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div>
+                            <div class="pay-brand-name">StockSense Pay</div>
+                            <div class="pay-sandbox-pill">DEMO SANDBOX GATEWAY</div>
+                        </div>
+                    </div>
+
+                    <div class="pay-plan-card">
+                        <div class="pay-plan-eyebrow">Selected Subscription</div>
+                        <div class="pay-plan-title-row">
+                            <h3 id="payPlanName">Professional</h3>
+                            <span class="pay-plan-cycle-badge" id="payCycleBadge">Monthly</span>
+                        </div>
+                        <p class="pay-plan-desc" id="payPlanDesc">For growing businesses with complex needs.</p>
+                        <ul class="pay-plan-features" id="payPlanFeatures"></ul>
+                    </div>
+
+                    <div class="pay-billing-toggle" role="group" aria-label="Billing Cycle">
+                        <button type="button" class="pay-cycle-btn active" data-cycle="monthly">Monthly</button>
+                        <button type="button" class="pay-cycle-btn" data-cycle="annual">Annual <span class="pay-save-tag">Save 20%</span></button>
+                    </div>
+
+                    <div class="pay-totals">
+                        <div class="pay-total-row">
+                            <span>Plan Subtotal</span>
+                            <span id="paySubtotal">—</span>
+                        </div>
+                        <div class="pay-total-row">
+                            <span>Gateway Fee (Demo)</span>
+                            <span>0.00</span>
+                        </div>
+                        <div class="pay-total-row pay-total-grand">
+                            <span>Total Due Today</span>
+                            <strong id="payTotalDue">—</strong>
+                        </div>
+                    </div>
+
+                    <div class="pay-trust-strip">
+                        <span><i class="fa-solid fa-lock"></i> 256-bit TLS</span>
+                        <span><i class="fa-solid fa-globe"></i> Global &amp; BD</span>
+                        <span><i class="fa-solid fa-bolt"></i> Instant Demo</span>
+                    </div>
+                </aside>
+
+                <!-- Right: Payment Methods -->
+                <section class="pay-form-pane">
+                    <div class="pay-form-header">
+                        <h2 id="payModalTitle">Complete Subscription Payment</h2>
+                        <p>Choose an international card, Bangladesh MFS wallet, or global digital wallet.</p>
+                    </div>
+
+                    <div class="pay-method-tabs" role="tablist">
+                        <button type="button" class="pay-tab-btn active" data-pay-tab="card" role="tab">
+                            <i class="fa-solid fa-credit-card"></i> Cards
+                        </button>
+                        <button type="button" class="pay-tab-btn" data-pay-tab="bd" role="tab">
+                            <i class="fa-solid fa-mobile-screen-button"></i> BD MFS &amp; Local
+                        </button>
+                        <button type="button" class="pay-tab-btn" data-pay-tab="wallet" role="tab">
+                            <i class="fa-solid fa-wallet"></i> Global Wallets
+                        </button>
+                    </div>
+
+                    <div class="pay-error-banner" id="payErrorBanner" style="display: none;"></div>
+
+                    <!-- TAB 1: International Cards -->
+                    <form id="payCardForm" class="pay-tab-panel active" novalidate>
+                        <div class="pay-field">
+                            <div class="pay-label-row">
+                                <label for="payCardNumber">Card Information</label>
+                                <div class="pay-test-helpers">
+                                    <span class="pay-test-label">Demo fill:</span>
+                                    <button type="button" class="pay-test-chip" data-test-brand="visa">Visa</button>
+                                    <button type="button" class="pay-test-chip" data-test-brand="mastercard">Mastercard</button>
+                                    <button type="button" class="pay-test-chip" data-test-brand="amex">Amex</button>
+                                </div>
+                            </div>
+                            <div class="pay-card-group">
+                                <div class="pay-input-wrap pay-card-num-row">
+                                    <input type="text" id="payCardNumber" inputmode="numeric" autocomplete="cc-number"
+                                        placeholder="1234 1234 1234 1234" maxlength="23" required>
+                                    <div class="pay-inline-brands">
+                                        <span class="pay-brand-chip" data-brand="visa" title="Visa"><i class="fa-brands fa-cc-visa"></i></span>
+                                        <span class="pay-brand-chip" data-brand="mastercard" title="Mastercard"><i class="fa-brands fa-cc-mastercard"></i></span>
+                                        <span class="pay-brand-chip" data-brand="amex" title="American Express"><i class="fa-brands fa-cc-amex"></i></span>
+                                        <span class="pay-detected-brand" id="payDetectedBrand" style="display: none;"></span>
+                                    </div>
+                                </div>
+                                <div class="pay-card-split-row">
+                                    <input type="text" id="payCardExpiry" inputmode="numeric" autocomplete="cc-exp"
+                                        placeholder="MM / YY" maxlength="7" aria-label="Expiration date" required>
+                                    <input type="text" id="payCardCvc" inputmode="numeric" autocomplete="cc-csc"
+                                        placeholder="CVC" maxlength="4" aria-label="Security code" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pay-field">
+                            <label for="payCardHolder">Cardholder Name</label>
+                            <input type="text" id="payCardHolder" autocomplete="cc-name"
+                                placeholder="e.g. Shakil Ahmmed" required>
+                        </div>
+
+                        <div class="pay-field">
+                            <label for="payCardCountry">Billing Country / Region</label>
+                            <select id="payCardCountry">
+                                <option value="BD">Bangladesh (BD)</option>
+                                <option value="US">United States (US)</option>
+                                <option value="GB">United Kingdom (UK)</option>
+                                <option value="CA">Canada (CA)</option>
+                                <option value="SG">Singapore (SG)</option>
+                                <option value="AE">United Arab Emirates (UAE)</option>
+                                <option value="DE">Germany (DE)</option>
+                                <option value="AU">Australia (AU)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="pay-submit-btn" id="payCardSubmitBtn">
+                            <i class="fa-solid fa-lock"></i> <span id="payCardBtnText">Pay Now</span>
+                        </button>
+                    </form>
+
+                    <!-- TAB 2: Bangladesh MFS & Local Gateways -->
+                    <form id="payBdForm" class="pay-tab-panel" style="display: none;" novalidate>
+                        <div class="pay-provider-grid" id="payBdProviders">
+                            <button type="button" class="pay-provider-card active" data-provider="bKash" style="--prov-color: #e2136e;">
+                                <span class="pay-prov-monogram">bK</span>
+                                <strong>bKash</strong>
+                                <small>MFS Wallet</small>
+                            </button>
+                            <button type="button" class="pay-provider-card" data-provider="Nagad" style="--prov-color: #f6921e;">
+                                <span class="pay-prov-monogram">NG</span>
+                                <strong>Nagad</strong>
+                                <small>Digital Payment</small>
+                            </button>
+                            <button type="button" class="pay-provider-card" data-provider="Rocket" style="--prov-color: #8c3494;">
+                                <span class="pay-prov-monogram">RK</span>
+                                <strong>Rocket</strong>
+                                <small>DBBL Mobile</small>
+                            </button>
+                            <button type="button" class="pay-provider-card" data-provider="Upay" style="--prov-color: #0066b3;">
+                                <span class="pay-prov-monogram">UP</span>
+                                <strong>Upay</strong>
+                                <small>UCB Fintech</small>
+                            </button>
+                            <button type="button" class="pay-provider-card" data-provider="NexusPay" style="--prov-color: #059669;">
+                                <span class="pay-prov-monogram">NX</span>
+                                <strong>NexusPay</strong>
+                                <small>Local Bank</small>
+                            </button>
+                            <button type="button" class="pay-provider-card" data-provider="SSLCommerz" style="--prov-color: #1e40af;">
+                                <span class="pay-prov-monogram">SSL</span>
+                                <strong>SSLCommerz</strong>
+                                <small>BD Gateway</small>
+                            </button>
+                        </div>
+
+                        <div class="pay-field">
+                            <label for="payBdPhone">Bangladesh Mobile / Account Number</label>
+                            <input type="tel" id="payBdPhone" inputmode="numeric" placeholder="017XXXXXXXX" maxlength="11" required>
+                        </div>
+
+                        <div class="pay-field-row">
+                            <div class="pay-field">
+                                <label for="payBdPin">Demo PIN / Verification Code</label>
+                                <input type="password" id="payBdPin" inputmode="numeric" placeholder="4-6 digits (e.g. 1234)" maxlength="6" required>
+                            </div>
+                            <div class="pay-field">
+                                <label for="payBdEmail">Receipt Email</label>
+                                <input type="email" id="payBdEmail" placeholder="billing@company.com">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="pay-submit-btn" id="payBdSubmitBtn">
+                            <i class="fa-solid fa-shield-check"></i> <span id="payBdBtnText">Authorize with bKash</span>
+                        </button>
+                    </form>
+
+                    <!-- TAB 3: Global Digital Wallets -->
+                    <form id="payWalletForm" class="pay-tab-panel" style="display: none;" novalidate>
+                        <div class="pay-provider-grid" id="payWalletProviders">
+                            <button type="button" class="pay-provider-card active" data-provider="Apple Pay" style="--prov-color: #111111;">
+                                <i class="fa-brands fa-apple-pay pay-wallet-icon"></i>
+                                <strong>Apple Pay</strong>
+                                <small>Express Checkout</small>
+                            </button>
+                            <button type="button" class="pay-provider-card" data-provider="Google Pay" style="--prov-color: #2563eb;">
+                                <i class="fa-brands fa-google-pay pay-wallet-icon"></i>
+                                <strong>Google Pay</strong>
+                                <small>Instant Pay</small>
+                            </button>
+                            <button type="button" class="pay-provider-card" data-provider="PayPal" style="--prov-color: #003087;">
+                                <i class="fa-brands fa-paypal pay-wallet-icon"></i>
+                                <strong>PayPal</strong>
+                                <small>Global Account</small>
+                            </button>
+                            <button type="button" class="pay-provider-card" data-provider="SWIFT / Wire" style="--prov-color: #0d9488;">
+                                <i class="fa-solid fa-building-columns pay-wallet-icon"></i>
+                                <strong>SWIFT / Wire</strong>
+                                <small>Enterprise Bank</small>
+                            </button>
+                        </div>
+
+                        <div class="pay-field">
+                            <label for="payWalletEmail">Account Email / Organization Reference</label>
+                            <input type="email" id="payWalletEmail" placeholder="finance@company.com" required>
+                        </div>
+
+                        <button type="submit" class="pay-submit-btn" id="payWalletSubmitBtn">
+                            <i class="fa-solid fa-bolt"></i> <span id="payWalletBtnText">Continue with Apple Pay</span>
+                        </button>
+                    </form>
+                </section>
+            </div>
+
+            <!-- Processing State -->
+            <div class="pay-state-view" id="payProcessingView" style="display: none;">
+                <div class="pay-spinner"></div>
+                <h3>Authorizing Payment...</h3>
+                <p id="payProcessingSub">Connecting securely to demo payment network</p>
+            </div>
+
+            <!-- Success Receipt State -->
+            <div class="pay-state-view" id="paySuccessView" style="display: none;">
+                <div class="pay-success-icon"><i class="fa-solid fa-check"></i></div>
+                <h3>Payment Authorized &amp; Plan Activated</h3>
+                <p class="pay-success-sub">Your StockSense AI demo subscription is now active.</p>
+
+                <div class="pay-receipt-card">
+                    <div class="pay-receipt-row"><span>Transaction ID</span><strong id="payRecTxn">—</strong></div>
+                    <div class="pay-receipt-row"><span>Plan Activated</span><strong id="payRecPlan">—</strong></div>
+                    <div class="pay-receipt-row"><span>Payment Method</span><strong id="payRecMethod">—</strong></div>
+                    <div class="pay-receipt-row"><span>Amount Paid</span><strong id="payRecAmount">—</strong></div>
+                    <div class="pay-receipt-row"><span>Status</span><span class="pay-status-paid">PAID (DEMO)</span></div>
+                </div>
+
+                <div class="pay-receipt-actions">
+                    <button type="button" class="pay-btn-secondary" id="payDownloadReceiptBtn">
+                        <i class="fa-solid fa-download"></i> Download Receipt
+                    </button>
+                    <button type="button" class="pay-submit-btn" id="payDoneBtn">
+                        <i class="fa-solid fa-circle-check"></i> Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- html2pdf Library for premium PO document exports -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <script src="app.js?v=50"></script>
+    <script src="app.js?v=57"></script>
 </body>
 
 </html>

@@ -567,20 +567,29 @@ Guidelines:
     env = os.environ.get("DEPLOYMENT_ENV", "local").lower()
     
     if env == "production" and Groq is not None:
-        try:
-            client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
-            response = client.chat.completions.create(
-                messages=messages,
-                model="llama-3.3-70b-versatile",
-                temperature=0.7,
-                max_tokens=400,
-            )
-            return response.choices[0].message.content.strip()
-        except Exception as e:
-            logger.error(f"Chat Groq Error: {e}")
-            # Fall through to local Ollama if Groq fails
+        api_key = os.environ.get("GROQ_API_KEY")
+        if api_key:
+            client = Groq(api_key=api_key)
+            candidate_models = []
+            for m in [os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"), "llama-3.1-8b-instant", "gemma2-9b-it"]:
+                if m and m not in candidate_models:
+                    candidate_models.append(m)
+            for groq_model in candidate_models:
+                try:
+                    response = client.chat.completions.create(
+                        messages=messages,
+                        model=groq_model,
+                        temperature=0.7,
+                        max_tokens=400,
+                    )
+                    content = response.choices[0].message.content
+                    if content and content.strip():
+                        return content.strip()
+                except Exception as e:
+                    logger.error(f"Chat Groq Error ({groq_model}): {e}")
+            # Fall through to local Ollama / structured inventory fallback if Groq fails
 
-    else:
+    if True:
         # Local Ollama assistant
         if ollama is not None:
             try:
