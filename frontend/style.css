@@ -2603,33 +2603,59 @@ body.light-mode #profitDriversCard .profit-sku {
 }
 
 .filter-pill-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
 }
 
 .filter-pill {
-    padding: 0.25rem 0.65rem;
+    padding: 0.34rem 0.55rem;
     border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 500;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.76rem;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.04);
     color: var(--text-secondary);
     cursor: pointer;
-    transition: all 0.15s ease;
+    text-align: center;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .filter-pill:hover {
-    border-color: rgba(67, 191, 254, 0.4);
-    color: #43bffe;
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #ffffff;
 }
 
 .filter-pill.active {
-    background: rgba(67, 191, 254, 0.2);
-    border-color: #43bffe;
-    color: #43bffe;
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #09090b;
     font-weight: 600;
+}
+
+body.light-mode .chart-filter-panel {
+    background: #ffffff !important;
+    border: 1.5px solid #d4d4d8 !important;
+    box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.14) !important;
+}
+
+body.light-mode .filter-pill {
+    background: #ffffff !important;
+    border: 1px solid #d4d4d8 !important;
+    color: #18181b !important;
+}
+
+body.light-mode .filter-pill:hover {
+    background: #f4f4f5 !important;
+    border-color: #09090b !important;
+    color: #09090b !important;
+}
+
+body.light-mode .filter-pill.active {
+    background: #09090b !important;
+    border-color: #09090b !important;
+    color: #ffffff !important;
 }
 
 /* Forecast Only Toggle */
@@ -2692,13 +2718,13 @@ body.light-mode .filter-toggle-track::after {
 }
 
 body.light-mode .filter-toggle-switch input:checked+.filter-toggle-track {
-    background: #43bffe;
-    border-color: #43bffe;
+    background: #09090b;
+    border-color: #09090b;
 }
 
 .filter-toggle-switch input:checked+.filter-toggle-track::after {
     transform: translateX(18px);
-    background: #43bffe;
+    background: #ffffff;
 }
 
 body.light-mode .filter-toggle-switch input:checked+.filter-toggle-track::after {
@@ -2707,14 +2733,14 @@ body.light-mode .filter-toggle-switch input:checked+.filter-toggle-track::after 
 }
 
 .filter-apply-btn {
-    background: #43bffe !important;
-    border-color: rgba(67, 191, 254, 0.4) !important;
+    background: #09090b !important;
+    border: 1px solid #09090b !important;
     color: #ffffff !important;
     transition: background-color 0.2s ease !important;
 }
 
 .filter-apply-btn:hover {
-    background: #25a4eb !important;
+    background: #27272a !important;
 }
 
 /* Chart scroll architecture â€” defined below in the scroll section */
@@ -8609,9 +8635,10 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
 #cashFlowModal .sku-modal-container,
 #demandTrendModal .sku-modal-container,
 #avgMarginModal .sku-modal-container,
+#holidayCalendarModal .sku-modal-container,
 #unifiedKpiModal .sku-modal-container {
-    width: min(1280px, 95vw) !important;
-    max-width: 95vw !important;
+    width: min(1480px, 97vw) !important;
+    max-width: 97vw !important;
     max-height: 90vh;
     overflow: hidden;
     /* Do not scroll container itself */
