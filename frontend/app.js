@@ -5625,6 +5625,10 @@ function checkAuth() {
         document.documentElement.removeAttribute('data-auth-required');
         if (authScreen) authScreen.style.display = 'none';
         if (appContainer) appContainer.style.display = 'flex';
+        if (typeof updateNavIndicator === 'function') {
+            requestAnimationFrame(updateNavIndicator);
+            setTimeout(updateNavIndicator, 80);
+        }
         
         // Restore user data
         const savedRole = localStorage.getItem('stockSense_industry') || 'Electronics';
