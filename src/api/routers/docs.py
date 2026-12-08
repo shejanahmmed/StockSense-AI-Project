@@ -428,88 +428,162 @@ Guidelines:
         messages.append({"role": "user", "content": request.message})
         
         env = os.environ.get("DEPLOYMENT_ENV", "local").lower()
-        
+
+        def _build_docs_fallback_answer(user_query: str, doc_rows: list) -> str:
+            q_lower = (user_query or "").lower()
+
+            if any(k in q_lower for k in ("profile", "picture", "avatar", "photo", "logo")):
+                return (
+                    "**Changing Your Profile Picture / Organization Logo**\n\n"
+                    "1. Open **Settings** from the top navigation bar (you'll land on the **Organization** tab).\n"
+                    "2. Under **Organization Logo**, click **Choose File** and select a JPG, PNG, or GIF image (max 2MB, recommended 256×256px).\n"
+                    "3. Click **Save Changes** in the top-right corner of Settings to update your profile avatar across the header and app."
+                )
+            if any(k in q_lower for k in ("strategy", "conservative", "balanced", "aggressive")):
+                return (
+                    "**Changing Your Forecasting Strategy**\n\n"
+                    "1. Open **Settings** from the top navigation bar and select the **AI Engine** tab.\n"
+                    "2. Choose between **Conservative** (higher safety buffers, minimal stockout risk), "
+                    "**Balanced** (optimal trade-off between cash flow and availability), or "
+                    "**Aggressive** (leaner stock, higher sales velocity).\n"
+                    "3. Click **Save Changes** to apply the strategy across forecasts and replenishment alerts."
+                )
+            if any(k in q_lower for k in ("service level", "safety stock", "safety buffer", "rop", "reorder point")):
+                return (
+                    "**Configuring Target Service Level & Safety Buffer**\n\n"
+                    "1. Go to **Settings → AI Engine → Target Service Level & Safety Buffer**.\n"
+                    "2. Pick **90% Lean**, **95% Standard**, **98% High**, or **99% Ultra Secure**.\n"
+                    "3. Click **Save Changes** to recalculate dynamic reorder points (`SS = Z × √(Lead Time) × σ_demand`) across your inventory."
+                )
+            if any(k in q_lower for k in ("alert", "weekly report", "pdf", "notification")):
+                return (
+                    "**Managing Alerts & Weekly PDF Reports**\n\n"
+                    "Open **Settings → Alerts** to toggle **Critical Stockout Alerts** (warns when items fall below 5 days of stock) "
+                    "or click **Generate PDF** under **Weekly Report** to download an AI forecast summary."
+                )
+            if "shap" in q_lower or "driver" in q_lower:
+                return (
+                    "**Understanding SHAP Demand Drivers**\n\n"
+                    "SHAP (SHapley Additive exPlanations) breaks down why Prophet predicts a demand spike or dip — "
+                    "showing the exact unit impact of upcoming public holidays, weekend seasonality, and recent sales momentum "
+                    "inside the **Demand Drivers** card on your Dashboard."
+                )
+            if "csv" in q_lower or "upload" in q_lower:
+                return (
+                    "**Uploading Inventory & Sales CSV Data**\n\n"
+                    "1. Click **Upload CSV** in the top navigation bar.\n"
+                    "2. Drop or select your sales history CSV (dates, SKUs, product names, quantities, prices).\n"
+                    "3. Review the staging preview and confirm to train Prophet forecasts and refresh all Dashboard, Inventory, and Financials metrics."
+                )
+            if any(k in q_lower for k in ("privacy", "security", "sqlite", "sha-256", "password", "delete")):
+                return (
+                    "**Privacy, Security & Data Custody**\n\n"
+                    "StockSense AI stores your inventory and forecasts locally in an isolated **SQLite** database with **SHA-256** credential hashing and JWT authentication. "
+                    "You can also purge or reset workspace data anytime under **Settings → Danger Zone**."
+                )
+
+            stop_words = {"how", "what", "when", "where", "why", "the", "and", "for", "with", "can", "you", "use", "change", "set", "edit", "update", "make", "get", "app", "stocksense", "does", "work"}
+            tokens = [w for w in q_lower.replace("?", "").split() if len(w) > 2 and w not in stop_words]
+            best_row = None
+            best_score = 0
+            for r in doc_rows:
+                hay = f"{r['title']} {r['category']} {r['content']}".lower()
+                score = sum(1 for t in tokens if t in hay)
+                if score > best_score:
+                    best_score = score
+                    best_row = r
+            if best_row and best_score >= 2:
+                snippet = (best_row["content"] or "").strip()
+                if len(snippet) > 650:
+                    snippet = snippet[:647].rsplit(" ", 1)[0] + "..."
+                return f"**{best_row['title']}**\n\n{snippet}"
+            return (
+                "**StockSense AI Guide**\n\n"
+                "I can help you with:\n"
+                "• **Profile & Organization**: **Settings → Organization** (logo, store name, currency, region)\n"
+                "• **Forecasting & Safety Stock**: **Settings → AI Engine** (strategy & service level)\n"
+                "• **Alerts & PDF Reports**: **Settings → Alerts**\n"
+                "• **Data Upload**: Click **Upload CSV** in the top navigation bar"
+            )
+
         if env == "production":
             try:
                 from groq import Groq
             except ImportError:
-                raise HTTPException(status_code=500, detail="Groq library not installed in production.")
-                
+                Groq = None
+
             api_key = os.environ.get("GROQ_API_KEY")
-            if not api_key:
-                raise HTTPException(status_code=500, detail="GROQ_API_KEY not configured in production.")
-                
-            client = Groq(api_key=api_key)
-            
-            def groq_stream_generator():
-                try:
-                    response = client.chat.completions.create(
-                        messages=messages,
-                        model="llama-3.1-8b-instant",
-                        temperature=0.3,
-                        max_tokens=600,
-                        stream=True
-                    )
-                    for chunk in response:
-                        content = chunk.choices[0].delta.content
-                        if content:
-                            yield f"data: {json.dumps({'token': content})}\n\n"
-                    yield "data: [DONE]\n\n"
-                except Exception as e:
-                    yield f"data: {json.dumps({'error': str(e)})}\n\n"
-                    
-            return StreamingResponse(groq_stream_generator(), media_type="text/event-stream")
-            
-        else:
-            # Local/offline mode
-            try:
-                import ollama
-            except ImportError:
-                ollama = None
-                
-            if ollama is not None:
-                def ollama_safe_stream_generator():
-                    try:
-                        response = ollama.chat(
-                            model='llama3.1',
-                            messages=messages,
-                            stream=True
-                        )
-                        for chunk in response:
-                            content = chunk['message']['content']
-                            if content:
-                                yield f"data: {json.dumps({'token': content})}\n\n"
-                        yield "data: [DONE]\n\n"
-                    except Exception:
-                        fallback_text = (
-                            f"**Hello!** I received your question about StockSense AI:\n\n"
-                            f"> *\"{request.message}\"*\n\n"
-                            f"Since your local Ollama instance is currently offline or unreachable, "
-                            f"please ensure Ollama is running (`ollama run llama3.1`) to utilize the local AI model.\n\n"
-                            f"Alternatively, you can add your `GROQ_API_KEY` to the `.env` file and set "
-                            f"`DEPLOYMENT_ENV=production` to instantly connect to our blazingly fast, "
-                            f"permanently free `llama-3.1-8b-instant` chatbot guide on Groq!"
-                        )
-                        for word in fallback_text.split(" "):
-                            yield f"data: {json.dumps({'token': word + ' '})}\n\n"
-                        yield "data: [DONE]\n\n"
-                
-                return StreamingResponse(ollama_safe_stream_generator(), media_type="text/event-stream")
-            else:
-                def mock_stream_generator():
-                    fallback_text = (
-                        f"**Welcome to the StockSense AI Guide!**\n\n"
-                        f"I see you are asking about: *\"{request.message}\"*\n\n"
-                        f"To enable active AI support, please set up your environment:\n"
-                        f"1. **Production (Recommended):** Add `GROQ_API_KEY` to your `.env` and set `DEPLOYMENT_ENV=production` for blazingly fast, free `llama-3.1-8b-instant` search guides.\n"
-                        f"2. **Local:** Install Ollama and pull `llama3.1` to enjoy 100% private, free support offline.\n\n"
-                        f"Let me know if you would like help setting this up!"
-                    )
+            if Groq is not None and api_key:
+                client = Groq(api_key=api_key)
+
+                def groq_stream_generator():
+                    models_to_try = []
+                    for m in [os.environ.get("GROQ_GUIDE_MODEL", "llama-3.1-8b-instant"), "llama-3.3-70b-versatile", "gemma2-9b-it"]:
+                        if m and m not in models_to_try:
+                            models_to_try.append(m)
+                    streamed_any = False
+                    for groq_model in models_to_try:
+                        try:
+                            response = client.chat.completions.create(
+                                messages=messages,
+                                model=groq_model,
+                                temperature=0.3,
+                                max_tokens=600,
+                                stream=True
+                            )
+                            for chunk in response:
+                                content = chunk.choices[0].delta.content
+                                if content:
+                                    streamed_any = True
+                                    yield f"data: {json.dumps({'token': content})}\n\n"
+                            if streamed_any:
+                                yield "data: [DONE]\n\n"
+                                return
+                        except Exception:
+                            if streamed_any:
+                                yield "data: [DONE]\n\n"
+                                return
+                    fallback_text = _build_docs_fallback_answer(request.message, rows)
                     for word in fallback_text.split(" "):
                         yield f"data: {json.dumps({'token': word + ' '})}\n\n"
                     yield "data: [DONE]\n\n"
-                
-                return StreamingResponse(mock_stream_generator(), media_type="text/event-stream")
+
+                return StreamingResponse(groq_stream_generator(), media_type="text/event-stream")
+
+        # Local/offline mode or missing Groq credentials: try Ollama, else docs fallback
+        try:
+            import ollama
+        except ImportError:
+            ollama = None
+
+        if ollama is not None:
+            def ollama_safe_stream_generator():
+                try:
+                    response = ollama.chat(
+                        model='llama3.1',
+                        messages=messages,
+                        stream=True
+                    )
+                    for chunk in response:
+                        content = chunk['message']['content']
+                        if content:
+                            yield f"data: {json.dumps({'token': content})}\n\n"
+                    yield "data: [DONE]\n\n"
+                except Exception:
+                    fallback_text = _build_docs_fallback_answer(request.message, rows)
+                    for word in fallback_text.split(" "):
+                        yield f"data: {json.dumps({'token': word + ' '})}\n\n"
+                    yield "data: [DONE]\n\n"
+
+            return StreamingResponse(ollama_safe_stream_generator(), media_type="text/event-stream")
+
+        def docs_fallback_stream_generator():
+            fallback_text = _build_docs_fallback_answer(request.message, rows)
+            for word in fallback_text.split(" "):
+                yield f"data: {json.dumps({'token': word + ' '})}\n\n"
+            yield "data: [DONE]\n\n"
+
+        return StreamingResponse(docs_fallback_stream_generator(), media_type="text/event-stream")
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

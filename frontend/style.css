@@ -8637,7 +8637,7 @@ body.light-mode .chart-scroll-wrapper::-webkit-scrollbar-thumb:hover {
 #avgMarginModal .sku-modal-container,
 #holidayCalendarModal .sku-modal-container,
 #unifiedKpiModal .sku-modal-container {
-    width: min(1480px, 97vw) !important;
+    width: min(1580px, 97vw) !important;
     max-width: 97vw !important;
     max-height: 90vh;
     overflow: hidden;
@@ -17048,8 +17048,8 @@ body.light-mode #insightsView .chat-input-area {
 
 /* ── 4. Enterprise Settings & Profile Management (Page 4) ──────────────────── */
 body.light-mode #settingsView .settings-hero {
-    background: rgba(255, 255, 255, 0.75) !important;
-    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.28) !important;
     box-shadow: 0 10px 32px rgba(80, 90, 150, 0.07) !important;
     border-radius: var(--radius-lg);
 }
@@ -17078,10 +17078,14 @@ body.light-mode #settingsView .settings-tab.active {
 }
 
 body.light-mode #settingsView .settings-section-card {
-    background: rgba(255, 255, 255, 0.75) !important;
-    border: 1px solid rgba(255, 255, 255, 0.9) !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.28) !important;
     box-shadow: 0 8px 28px rgba(80, 90, 150, 0.06) !important;
     border-radius: var(--radius-lg);
+}
+
+body.light-mode #settingsView .settings-toggle-row {
+    border: 1px solid rgba(0, 0, 0, 0.18) !important;
 }
 
 body.light-mode #settingsView .settings-section-header h3 {

@@ -315,7 +315,7 @@ function resetDashboardToEmpty() {
     }
 
     // Top products section → clear
-    const topProducts = document.getElementById('topProductsList');
+    const topProducts = document.getElementById('metric-top-products');
     if (topProducts) {
         topProducts.innerHTML = '<p style="color: var(--text-muted); font-size: 0.85rem;">No data yet. Upload a CSV file.</p>';
     }
@@ -539,9 +539,6 @@ function setupNavigation() {
         } else if (view === 'insights') {
             navInsights.classList.add('active');
             insightsView.style.display = 'flex';
-            if (typeof updateInsightsCockpitMetrics === 'function') {
-                updateInsightsCockpitMetrics();
-            }
         } else if (view === 'settings') {
             navSettings.classList.add('active');
             settingsView.style.display = 'flex';
@@ -718,7 +715,7 @@ function setupNavigation() {
                         showToast('📈 Navigating to Demand & Holiday Forecasts...', 'info');
                         switchView('dashboard');
                         setTimeout(() => {
-                            const target = document.getElementById('dailyDemandForecast') || document.getElementById('forecastChart');
+                            const target = document.getElementById('forecastChart');
                             if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
                         }, 350);
                         break;
@@ -2134,25 +2131,6 @@ function initChat() {
         }
     });
 
-    // Wire up Clear Chat button
-    const clearChatBtn = document.getElementById('clearChatBtn');
-    if (clearChatBtn) {
-        if (!isFileUploaded()) {
-            clearChatBtn.disabled = true;
-            clearChatBtn.style.opacity = '0.5';
-            clearChatBtn.style.cursor = 'not-allowed';
-        } else {
-            clearChatBtn.disabled = false;
-            clearChatBtn.style.opacity = '1';
-            clearChatBtn.style.cursor = 'pointer';
-            clearChatBtn.addEventListener('click', async () => {
-                showConfirm('Clear your entire chat history? This cannot be undone.', async () => {
-                    await clearChatHistoryFrontend();
-                }, { title: 'Clear Chat History', variant: 'danger', confirmLabel: 'Clear All' });
-            });
-        }
-    }
-
     // Wire up strategy selectors
     const strategyButtons = ['chatStrategyConservative', 'chatStrategyBalanced', 'chatStrategyAggressive'];
     const cachedStrategy = localStorage.getItem('stockSense_cfgStrategy') || 'balanced';
@@ -3440,34 +3418,6 @@ function appendMessage(role, content) {
                 chatMessages.scrollTop = chatMessages.scrollHeight;
             }
         });
-    }
-}
-
-function updateInsightsCockpitMetrics() {
-    const totalSkusEl = document.getElementById('chatMiniTotalSKUs');
-    const lowStockEl = document.getElementById('chatMiniLowStock');
-    const outStockEl = document.getElementById('chatMiniOutStock');
-    const healthEl = document.getElementById('chatMiniHealth');
-    
-    if (!totalSkusEl || !currentInventoryContext || !Array.isArray(currentInventoryContext)) return;
-    
-    const total = currentInventoryContext.length;
-    const low = currentInventoryContext.filter(i => i.status === 'Low Stock').length;
-    const out = currentInventoryContext.filter(i => i.status === 'Out of Stock').length;
-    const healthy = total - low - out;
-    const healthPct = total > 0 ? Math.round((healthy / total) * 100) : 0;
-    
-    totalSkusEl.textContent = total.toLocaleString();
-    lowStockEl.textContent = low.toLocaleString();
-    outStockEl.textContent = out.toLocaleString();
-    healthEl.textContent = `${healthPct}%`;
-    
-    if (healthPct >= 85) {
-        healthEl.style.color = 'var(--status-success)';
-    } else if (healthPct >= 60) {
-        healthEl.style.color = 'var(--status-warning)';
-    } else {
-        healthEl.style.color = 'var(--status-danger)';
     }
 }
 
@@ -6622,11 +6572,12 @@ async function showUnifiedKpiModal() {
                     <thead>
                         <tr>
                             <th style="width: 15%; text-align: center; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;">SKU / ID</th>
-                            <th style="width: 30%; text-align: center; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;">Product Details</th>
-                            <th style="width: 11%; text-align: center; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;">Total Units</th>
-                            <th style="width: 11%; text-align: center; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;">Stock Available</th>
-                            <th style="width: 11%; text-align: center; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;">Unit Sold</th>
-                            <th style="width: 11%; text-align: center; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;">Unit Price</th>
+                            <th style="width: 25%; text-align: center; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;">Product Details</th>
+                            <th style="width: 9%; text-align: center; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;">Total Units</th>
+                            <th style="width: 10%; text-align: center; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;">Stock Available</th>
+                            <th style="width: 9%; text-align: center; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;">Unit Sold</th>
+                            <th style="width: 11%; text-align: center; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;">Forecast</th>
+                            <th style="width: 10%; text-align: center; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;">Unit Price</th>
                             <th style="width: 11%; text-align: center; font-size: 0.8rem; font-weight: 600; text-transform: uppercase;">Status</th>
                         </tr>
                     </thead>
@@ -6700,7 +6651,7 @@ function renderUnifiedKpiModalRows(items) {
     if (!items || items.length === 0) {
         return `
             <tr>
-                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 2rem; font-size: 0.8rem;">
+                <td colspan="8" style="text-align: center; color: var(--text-muted); padding: 2rem; font-size: 0.8rem;">
                     <i class="fa-solid fa-box-open" style="font-size: 1.5rem; display: block; margin-bottom: 0.5rem; color: var(--text-muted);"></i>
                     No matching products found.
                 </td>
@@ -6763,6 +6714,9 @@ function renderUnifiedKpiModalRows(items) {
                 </td>
                 <td style="text-align: center; font-size: 0.82rem; color: #94a3b8; vertical-align: middle;">
                     ${sold.toLocaleString()}
+                </td>
+                <td style="text-align: center; font-size: 0.84rem; font-weight: 700; color: #2563eb; vertical-align: middle;">
+                    ${(item.forecasted_demand !== undefined && item.forecasted_demand !== null) ? Number(item.forecasted_demand).toLocaleString() : '—'}
                 </td>
                 <td style="text-align: center; font-size: 0.84rem; font-weight: 600; color: #a78bfa; vertical-align: middle;">
                     ${price}
@@ -9221,12 +9175,35 @@ function initHelpChat() {
     // Render initial history
     renderActiveHistory();
 
+    function formatHelpMarkdownAsPlainList(raw) {
+        const tableRegex = /\|([^\n]+)\|\r?\n\|[ :\-|\r\n]+\|((?:\r?\n\|[^\n]+\|)+)/g;
+        let out = String(raw).replace(tableRegex, (match) => {
+            const rows = match.trim().split(/\r?\n/);
+            if (rows.length < 3) return match;
+            const headers = rows[0].split('|').map(h => h.trim()).filter((_, idx, arr) => idx > 0 && idx < arr.length - 1);
+            const lines = [];
+            for (let i = 2; i < rows.length; i++) {
+                const cols = rows[i].split('|').map(c => c.replace(/`/g, '').trim()).filter((_, idx, arr) => idx > 0 && idx < arr.length - 1);
+                if (cols.length === 0) continue;
+                const pairs = cols.map((val, idx) => {
+                    const h = headers[idx] || '';
+                    return h ? `${h}: ${val}` : val;
+                });
+                lines.push(`• ${pairs.join(' · ')}`);
+            }
+            return lines.join('\n');
+        });
+        out = out.replace(/^###\s+(.*)$/gm, '**$1**').replace(/`([^`]+)`/g, '$1');
+        return out;
+    }
+
     function appendHelpMessage(role, content) {
         if (!content) return;
         const div = document.createElement('div');
         div.className = `ai-help-message ${role}`;
         
-        let renderedContent = content
+        const normalized = role === 'assistant' ? formatHelpMarkdownAsPlainList(content) : content;
+        let renderedContent = normalized
             .replace(/\n/g, '<br>')
             .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
             .replace(/^\s*[-*]\s+(.*)$/gm, '<li>$1</li>');
@@ -9464,8 +9441,8 @@ function initHelpChat() {
                                     fullResponseText += jsonPayload.token;
                                     queueRender();
                                 } else if (jsonPayload.error) {
+                                    fullResponseText += (fullResponseText ? '\n\n' : '') + `⚠️ Error: ${jsonPayload.error}`;
                                     queueRender(true);
-                                    bubbleElement.innerHTML += `<br>⚠️ *Error: ${jsonPayload.error}*`;
                                 }
                             } catch (e) {
                                 console.warn('Error parsing stream token:', e, cleanedLine);
@@ -10944,6 +10921,7 @@ function simulateROI() {
     }
     
     if (additionalCapital < 0) additionalCapital = Math.max(-baseCapital * 0.3, additionalCapital);
+    if (Math.abs(additionalCapital) < 0.005) additionalCapital = 0;
     
     let recoveredRevenue = 0;
     if (baseRisk > 0) {
@@ -10962,7 +10940,10 @@ function simulateROI() {
     
     const capReqElem = document.getElementById('roiCapitalRequired');
     if (capReqElem) {
-        if (additionalCapital >= 0) {
+        if (additionalCapital === 0) {
+            capReqElem.innerText = formatCurrency(0);
+            capReqElem.style.color = 'var(--text-primary)';
+        } else if (additionalCapital > 0) {
             capReqElem.innerText = `+${formatCurrency(additionalCapital)}`;
             capReqElem.style.color = 'var(--text-primary)';
         } else {
