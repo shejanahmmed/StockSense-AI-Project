@@ -15,7 +15,7 @@ from src.pipeline.feature_engineering import create_date_features, create_lag_fe
 from src.models.prophet_model import DemandProphetModel
 from src.api.insight_generator import generate_insight, generate_what_if_insight
 
-from src.api.database import get_db_connection
+from src.api.database import get_db_connection, DATA_DIR
 from src.api.auth_utils import get_current_user
 from fastapi.responses import FileResponse
 from fpdf import FPDF
@@ -33,7 +33,7 @@ def _sanitize_pdf_text(text: str) -> str:
 
 router = APIRouter()
 project_root = Path(__file__).resolve().parent.parent.parent.parent
-models_dir = project_root / "data" / "models"
+models_dir = DATA_DIR / "models"
 models_dir.mkdir(parents=True, exist_ok=True)
 
 
@@ -682,7 +682,7 @@ async def predict_demand(
     user: dict = Depends(get_current_user)
 ):
     org_name = user.get("sub", "Unknown")
-    raw_dir = project_root / "data" / "raw"
+    raw_dir = DATA_DIR / "raw"
     csv_save_path = raw_dir / f"{org_name}_uploaded.csv"
 
     if file is not None:

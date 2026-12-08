@@ -5091,7 +5091,7 @@ async function fetchDefaultInsight() {
         console.error('Error fetching insight:', error);
         // Fallback error state showing exact error to debug
         const container = document.getElementById('ai-insight-text');
-        container.innerHTML = `<p class="animated-text" style="color: var(--status-danger);">Failed to load AI insights. Error: ${error.message}. <br>Make sure you are at http://127.0.0.1:8000/ and NOT file:///C:/...</p>`;
+        container.innerHTML = `<p class="animated-text" style="color: var(--status-danger);">Failed to load AI insights. Error: ${error.message}. <br>Make sure you are accessing the app via the server URL and NOT file:///...</p>`;
         document.getElementById('drivers-list').innerHTML = '<p style="color: var(--text-muted);">Drivers unavailable</p>';
     }
 }

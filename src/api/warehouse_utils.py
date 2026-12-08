@@ -4,11 +4,13 @@ from pathlib import Path
 import pandas as pd
 import duckdb
 
+from src.api.database import DATA_DIR
+
 logger = logging.getLogger(__name__)
 
 # Resolve local lakehouse storage path
 project_root = Path(__file__).resolve().parent.parent.parent
-LAKEHOUSE_DIR = project_root / "data" / "lakehouse"
+LAKEHOUSE_DIR = DATA_DIR / "lakehouse"
 
 def get_parquet_path(org_name: str) -> Path:
     """Returns the absolute path of the Parquet transactions store for an organization."""

@@ -3,7 +3,7 @@ import pandas as pd
 from pathlib import Path
 from fastapi import APIRouter, Depends, HTTPException, Query
 from src.api.auth_utils import get_current_user
-from src.api.database import get_db_connection
+from src.api.database import get_db_connection, DATA_DIR
 
 # Resolves to the project root (4 levels up from this file)
 _project_root = Path(__file__).resolve().parent.parent.parent.parent
@@ -134,7 +134,7 @@ async def add_inventory(item: dict, user: dict = Depends(get_current_user)):
         csv_updated    = False
 
         if avg_daily_sales > 0:
-            csv_path = _project_root / "data" / "raw" / f"{org_name}_uploaded.csv"
+            csv_path = DATA_DIR / "raw" / f"{org_name}_uploaded.csv"
             if csv_path.exists():
                 try:
                     existing_df = pd.read_csv(csv_path)

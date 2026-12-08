@@ -1,9 +1,10 @@
+import os
 import jwt
 import datetime
 import hashlib
 from fastapi import Depends, Header, HTTPException
 
-SECRET_KEY = "StockSenseEnterpriseSecret2026_Key"
+SECRET_KEY = os.environ.get("SECRET_KEY", "StockSenseEnterpriseSecret2026_Key")
 ALGORITHM = "HS256"
 
 def create_access_token(data: dict):

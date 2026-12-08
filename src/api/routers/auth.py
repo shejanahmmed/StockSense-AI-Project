@@ -5,7 +5,7 @@ import shutil
 import os
 from pathlib import Path
 from src.api.auth_utils import get_current_user, create_access_token, hash_password
-from src.api.database import DB_PATH
+from src.api.database import DB_PATH, DATA_DIR
 
 router = APIRouter()
 project_root = Path(__file__).resolve().parent.parent.parent.parent
@@ -243,7 +243,7 @@ async def purge_org_data(user: dict = Depends(get_current_user)):
         conn.close()
 
         # Wipe cached Prophet model files so stale predictions don't persist
-        models_dir = project_root / "data" / "models"
+        models_dir = DATA_DIR / "models"
         if models_dir.exists():
             for model_file in models_dir.glob("*.json"):
                 try:

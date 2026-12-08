@@ -1,12 +1,14 @@
+import os
 import sqlite3
 from pathlib import Path
 
 project_root = Path(__file__).resolve().parent.parent.parent
-DB_PATH = project_root / "data" / "users.db"
+DATA_DIR = Path(os.environ.get("DATA_DIR", str(project_root / "data")))
+DB_PATH = DATA_DIR / "users.db"
 
 def init_db():
     # Ensure data directory exists
-    (project_root / "data").mkdir(exist_ok=True)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(DB_PATH))
     cursor = conn.cursor()
     cursor.execute('''

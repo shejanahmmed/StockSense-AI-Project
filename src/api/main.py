@@ -1,9 +1,12 @@
 import sys
 import logging
 from pathlib import Path
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+
+load_dotenv()
 
 # Add project root to sys.path to resolve imports
 project_root = Path(__file__).resolve().parent.parent.parent
@@ -47,6 +50,11 @@ app.include_router(analytics.router)
 app.include_router(docs.router)
 app.include_router(po.router)
 app.include_router(financials.router)
+
+@app.get("/health")
+async def health_check():
+    """Lightweight health check endpoint for Render and uptime monitors."""
+    return {"status": "ok"}
 
 # Mount the frontend directory to serve the UI at the root
 frontend_path = project_root / "frontend"
