@@ -3,10 +3,12 @@ from pydantic import BaseModel
 import pandas as pd
 import numpy as np
 import io
+import gc
 import hashlib
 from pathlib import Path
 import json
 import logging
+from starlette.concurrency import run_in_threadpool
 
 logger = logging.getLogger(__name__)
 
@@ -196,6 +198,8 @@ def _forecast_for_product(product_df: pd.DataFrame, local_holidays, strategy: st
     residual_std = residuals_14.std() if len(residuals_14) > 1 else 1.0
 
     forecast = model.predict(processed_future_df)
+    del model
+    gc.collect()
     forecast_result = forecast.rename(columns={
         'ds': 'date', 'yhat': 'predicted_sales',
         'yhat_lower': 'lower_bound', 'yhat_upper': 'upper_bound'
@@ -682,15 +686,37 @@ async def predict_demand(
     user: dict = Depends(get_current_user)
 ):
     org_name = user.get("sub", "Unknown")
-    raw_dir = DATA_DIR / "raw"
-    csv_save_path = raw_dir / f"{org_name}_uploaded.csv"
-
+    contents = None
     if file is not None:
         if not file.filename.endswith(".csv"):
             raise HTTPException(status_code=400, detail="Only CSV files are supported.")
-
         try:
             contents = await file.read()
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=f"Failed to read uploaded CSV: {str(e)}")
+
+    return await run_in_threadpool(
+        _run_predict_pipeline,
+        contents,
+        strategy,
+        deep_learning,
+        region,
+        org_name,
+    )
+
+
+def _run_predict_pipeline(
+    contents: bytes | None,
+    strategy: str,
+    deep_learning: bool,
+    region: str,
+    org_name: str,
+):
+    raw_dir = DATA_DIR / "raw"
+    csv_save_path = raw_dir / f"{org_name}_uploaded.csv"
+
+    if contents is not None:
+        try:
             raw_dir.mkdir(parents=True, exist_ok=True)
             with open(csv_save_path, "wb") as _f:
                 _f.write(contents)
