@@ -10355,11 +10355,11 @@ async function renderDrawerChart(sku) {
                     scales: {
                         x: {
                             grid: { display: false },
-                            ticks: { color: 'rgba(255, 255, 255, 0.4)', font: { size: 9 } }
+                            ticks: { color: document.body.classList.contains('light-mode') ? 'rgba(15, 23, 42, 0.65)' : 'rgba(255, 255, 255, 0.6)', font: { size: 9 } }
                         },
                         y: {
-                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
-                            ticks: { color: 'rgba(255, 255, 255, 0.4)', font: { size: 9 } }
+                            grid: { color: document.body.classList.contains('light-mode') ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.08)' },
+                            ticks: { color: document.body.classList.contains('light-mode') ? 'rgba(15, 23, 42, 0.65)' : 'rgba(255, 255, 255, 0.6)', font: { size: 9 } }
                         }
                     }
                 }
@@ -10370,7 +10370,7 @@ async function renderDrawerChart(sku) {
         // Render a clean fallback label if no forecast was loaded
         const ctx = canvas.getContext('2d');
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+        ctx.fillStyle = document.body.classList.contains('light-mode') ? 'rgba(15, 23, 42, 0.65)' : 'rgba(255, 255, 255, 0.65)';
         ctx.font = '12px "Outfit", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';

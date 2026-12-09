@@ -10189,7 +10189,7 @@ body.light-mode .ai-help-input:focus {
     /* Hidden by default */
     width: 400px;
     height: 100vh;
-    z-index: 999;
+    z-index: 1200;
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
     box-sizing: border-box;
 }
@@ -16943,6 +16943,27 @@ body.light-mode .product-telemetry-drawer .drawer-inner {
 
 body.light-mode .product-telemetry-drawer .drawer-title {
     color: var(--color-text-primary) !important;
+}
+
+body.light-mode .product-telemetry-drawer .drawer-close-btn {
+    color: #0f172a !important;
+    background: rgba(15, 23, 42, 0.06) !important;
+    border: 1px solid rgba(15, 23, 42, 0.14) !important;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.light-mode .product-telemetry-drawer .drawer-close-btn:hover {
+    background: rgba(15, 23, 42, 0.12) !important;
+    color: #000000 !important;
+}
+
+body.light-mode .product-telemetry-drawer #drawerCycleDemand {
+    color: var(--color-text-primary, #0f172a) !important;
 }
 
 body.light-mode .product-telemetry-drawer .drawer-stat-card {
